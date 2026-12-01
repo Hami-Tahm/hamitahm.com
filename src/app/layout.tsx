@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { AttributionCapture } from "@/components/AttributionCapture";
 import { CtaTracker } from "@/components/CtaTracker";
 import { CalBookingEmbed } from "@/components/CalBookingEmbed";
+import { StickyCheckerCta } from "@/components/StickyCheckerCta";
 import { CANONICAL_DESCRIPTOR } from "@/lib/identity";
 
 const GA_ID = "G-Z1L4M2SD14";
@@ -425,6 +426,7 @@ export default function RootLayout({
         <Nav />
         <main>{children}</main>
         <Footer />
+        <StickyCheckerCta />
       </body>
     </html>
   );

@@ -345,3 +345,28 @@ a { color: inherit; text-decoration: none; }
 /* EngagementFacts rows: label beside value on desktop, stacked on mobile */
 .facts-row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; }
 @media (max-width: 560px) { .facts-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Sticky free-checker CTA (src/components/StickyCheckerCta.tsx), 2026-12-01.
+   Desktop: pill bottom-right. Mobile: full-width bar on the bottom edge. */
+.sticky-checker {
+  position: fixed; right: 24px; bottom: 24px; z-index: 40;
+  display: flex; align-items: center; gap: 6px;
+  transition: opacity .25s, transform .25s;
+}
+.sticky-checker[data-visible="false"] { opacity: 0; transform: translateY(16px); pointer-events: none; }
+.sticky-checker-btn { box-shadow: 0 12px 32px -12px rgba(24,23,21,.45); }
+.sticky-checker-close {
+  width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--panel); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+}
+@media (max-width: 760px) {
+  .sticky-checker {
+    left: 0; right: 0; bottom: 0; gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(246,241,232,.94); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+  .sticky-checker-btn { flex: 1; justify-content: center; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-checker { transition: none; } }
+@media print { .sticky-checker { display: none; } }
