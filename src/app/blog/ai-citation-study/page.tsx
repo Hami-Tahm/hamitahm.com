@@ -150,10 +150,9 @@ export default function Page() {
 
               <H2>The setup</H2>
               <p>
-                I run two sites. Same owner, same three months, same measurement. They
-                produced almost identical citation totals and{" "}
-                <strong>completely opposite results.</strong>{" "}That accident is the whole
-                study.
+                I run two sites. Same owner, same three months, same measurement.
+                HomeCalc earned about twice as many citations as HamiTahm.com, and
+                the two sites had <strong>different citation patterns.</strong>
               </p>
 
               <Table
@@ -168,9 +167,9 @@ export default function Page() {
               />
 
               <p>
-                Roughly the same number of citations. One is spread across{" "}
-                {SITES.homecalc.pagesCited} pages and climbing. The other is dominated by
-                one page and flat.{" "}
+                HomeCalc&rsquo;s citations grew over the window and reached{" "}
+                {SITES.homecalc.pagesCited} pages. HamiTahm.com stayed flat, with most of
+                its citations going to one page.{" "}
                 <strong style={{ color: "var(--ink)" }}>
                   Total citation count, on its own, tells you almost nothing.
                 </strong>
@@ -204,10 +203,9 @@ export default function Page() {
               />
 
               <p>
-                Four of the top six are <strong>calculators</strong>; the other two are
-                practical how-to guides. Not essays, not opinion pieces, not thought
-                leadership. Every one of them either computes a number or walks through
-                concrete steps a person actually needed.
+                In this April-to-July snapshot, four <strong>calculators</strong> and
+                two practical how-to guides made up the top six. Each page either
+                computes a number or walks the reader through a concrete task.
               </p>
               <p>
                 An answer engine is trying to answer a question. A tool that produces the

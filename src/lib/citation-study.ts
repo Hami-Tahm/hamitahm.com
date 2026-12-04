@@ -17,8 +17,6 @@
  * $1,500 audit. The dataset is the marketing; the method is the product.
  */
 
-import { HOMECALC_CITED_PAGES } from "@/lib/homecalc-proof";
-
 /** "1.7K" -> 1700, "876" -> 876. Used only for the bar chart's relative width,
  *  never displayed directly, so it can't imply more precision than the console gave. */
 function citationsToNumber(v: string): number {
@@ -99,25 +97,28 @@ export const SITES = {
 /**
  * HomeCalc: which pages actually earned the citations.
  *
- * SOURCED FROM HOMECALC_CITED_PAGES in homecalc-proof.ts; do not hand-maintain a
- * second copy of this table. An earlier version of this file kept its own July-14
- * pull (833 / 542 / 523...) which drifted out of sync once the headline figure was
- * refreshed to 14,600+ on July 25, the exact kind of internal contradiction this
- * study's credibility depends on not having. `citations` here is a parsed numeric
- * estimate used only for the bar chart's relative width; `display` carries the
- * console's own rounded string (e.g. "1.7K") so the rendered number never implies
- * more precision than Bing actually showed.
+ * Frozen April 25 to July 25 snapshot from 02_homecalc_most_cited_pages.csv
+ * in Zenodo v1.0 (10.5281/zenodo.21651568). The launch case study's page
+ * table uses a later window. Display Bing's original counts and convert them
+ * to numbers only for bar widths.
  */
+const HOMECALC_STUDY_PAGES = [
+  { label: "How to Qualify for a Mortgage", type: "Guide", display: "1.7K" },
+  { label: "Mortgage Affordability Calculator", type: "Tool", display: "1.4K" },
+  { label: "Closing Cost Calculator", type: "Tool", display: "1.3K" },
+  { label: "Mortgage Amortization Calculator", type: "Tool", display: "876" },
+  { label: "Mortgage Qualifier Calculator", type: "Tool", display: "656" },
+  { label: "Down Payment on a House in Canada", type: "Guide", display: "644" },
+] as const;
+
 export const HOMECALC_PAGES: readonly {
   label: string;
   type: "Tool" | "Guide";
   citations: number;
   display: string;
-}[] = HOMECALC_CITED_PAGES.map((p) => ({
-  label: p.label,
-  type: p.path.startsWith("tools/") ? ("Tool" as const) : ("Guide" as const),
-  citations: citationsToNumber(p.citations),
-  display: p.citations,
+}[] = HOMECALC_STUDY_PAGES.map((p) => ({
+  ...p,
+  citations: citationsToNumber(p.display),
 }));
 
 /**

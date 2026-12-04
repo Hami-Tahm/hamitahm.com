@@ -25,7 +25,8 @@ export const RESEARCH = {
   /** The Zenodo record page. Fill in with the DOI. */
   zenodoUrl: "https://zenodo.org/records/21651568" as string | null,
   /** Public GitHub mirror of the same files. Fill in once the repo exists. */
-  githubUrl: null as string | null,
+  githubUrl: "https://github.com/Hami-Tahm/ai-citation-dataset" as string | null,
+  kaggleUrl: "https://www.kaggle.com/datasets/dimahtahmasebi/bing-ai-citations-two-sites-three-months",
   license: "CC BY 4.0",
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   /** Where the raw CSV lives today: served from this site, always available. */

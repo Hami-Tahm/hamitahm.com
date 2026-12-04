@@ -186,9 +186,10 @@ export default function ResearchPage() {
 
           <RevealSection delay={0.12}>
             <p style={pStyle}>
-              Roughly comparable totals. One is spread across{" "}
-              {SITES.homecalc.pagesCited} pages and climbing; the other is dominated
-              by a single page and flat.{" "}
+              HomeCalc earned about twice as many citations as HamiTahm.com and
+              grew across the window, with citations across{" "}
+              {SITES.homecalc.pagesCited} pages. HamiTahm.com stayed flat, with
+              most of its citations going to a single page.{" "}
               <b style={bStyle}>
                 A citation total, on its own, tells you almost nothing.
               </b>
@@ -278,6 +279,10 @@ export default function ResearchPage() {
                     </a>
                   </>
                 )}
+                {" "}&middot; dataset on{" "}
+                <a href={RESEARCH.kaggleUrl} style={linkStyle}>
+                  Kaggle
+                </a>
                 .
               </p>
             </RevealSection>
