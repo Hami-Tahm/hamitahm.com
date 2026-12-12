@@ -4,6 +4,7 @@ import { RevealSection } from "@/components/Reveal";
 import AgencyPartnerForm from "@/components/AgencyPartnerForm";
 import { AUDIT_PLATFORMS, AUDIT_PLATFORM_COUNT_WORD, BOOKING_URL } from "@/lib/offers";
 import EngagementFacts from "@/components/EngagementFacts";
+import PageFit from "@/components/PageFit";
 import { cta } from "@/lib/cta";
 
 /**
@@ -244,6 +245,9 @@ export default function ForAgencies() {
           </RevealSection>
           <RevealSection delay={0.2}>
             <EngagementFacts variant="agency" ctaPage="agencies" />
+          </RevealSection>
+          <RevealSection delay={0.22}>
+            <PageFit current="agencies" />
           </RevealSection>
         </div>
       </header>

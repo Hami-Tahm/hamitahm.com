@@ -10,6 +10,7 @@ import {
 import { OFFERS, AUDIT_PRICE_DISPLAY, ACTION_PLAN_PRICE_DISPLAY, BOOKING_URL, AUDIT_CTA_LABEL } from "@/lib/offers";
 import { ShortlistReasons } from "@/components/ShortlistReasons";
 import EngagementFacts from "@/components/EngagementFacts";
+import PageFit from "@/components/PageFit";
 import { cta } from "@/lib/cta";
 
 const SLUG = "/ai-visibility/ai-visibility-consultant-toronto/";
@@ -348,6 +349,9 @@ export default async function AIVisibilityConsultantToronto() {
           </RevealSection>
           <RevealSection delay={0.2}>
             <EngagementFacts ctaPage="toronto" />
+          </RevealSection>
+          <RevealSection delay={0.22}>
+            <PageFit current="toronto" />
           </RevealSection>
         </div>
       </header>

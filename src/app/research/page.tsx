@@ -3,6 +3,8 @@ import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
 import { RESEARCH, RESEARCH_FILES, RESEARCH_LIMITS } from "@/lib/research";
 import { STUDY, SITES } from "@/lib/citation-study";
+import { API_BENCHMARK as AB } from "@/lib/ai-answer-benchmark-2026-10";
+import { cta } from "@/lib/cta";
 
 const SLUG = "/research/";
 
@@ -77,6 +79,21 @@ const structuredData = {
           contentUrl: `https://hamitahm.com${RESEARCH.csvPath}`,
         },
       ],
+    },
+    {
+      "@type": "Dataset",
+      "@id": `https://hamitahm.com${SLUG}#ai-answer-benchmark`,
+      name: "AI answer benchmark: HomeCalc.ca across two AI APIs, October 13, 2026",
+      description:
+        "Ten questions about website calculators for Canadian mortgage brokers and realtors, each sent 15 times to the Perplexity Agent API and the OpenAI API with web search. One row per attempt, failed attempts included, with whether HomeCalc was named and whether homecalc.ca was cited.",
+      url: `https://hamitahm.com${SLUG}#ai-answer-benchmark`,
+      creator: { "@id": "https://hamitahm.com/#hami-tahm" },
+      license: RESEARCH.licenseUrl,
+      isAccessibleForFree: true,
+      temporalCoverage: "2026-10-13",
+      spatialCoverage: "Canada",
+      variableMeasured: ["Brand named in answer", "Brand domain cited", "Cited domains"],
+      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `https://hamitahm.com${AB.csv}` }],
     },
   ],
 };
@@ -198,11 +215,162 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      {/* 02. Files */}
+      {/* 02. AI answer benchmark (added 2026-12-12): findings in open HTML so they can be quoted */}
+      <section id="ai-answer-benchmark" style={{ padding: "40px 0", scrollMarginTop: 90 }}>
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <RevealSection>
+            <SectionLabel number="02" text="Second dataset: AI answer benchmark, October 13, 2026" />
+          </RevealSection>
+          <RevealSection delay={0.06}>
+            <h2 style={h2Style}>Cited is not named, and two AI engines disagree completely.</h2>
+            <p style={pStyle}>
+              Ten questions a Canadian mortgage broker or realtor would ask about website calculators,
+              each sent {AB.prompts[0].perplexity.valid} times to two AI APIs on one day, about my own
+              product, HomeCalc.ca. Perplexity cited homecalc.ca in{" "}
+              <b style={bStyle}>{AB.engines.perplexity.cited} of {AB.engines.perplexity.valid}</b> answers
+              but named HomeCalc in only{" "}
+              <b style={bStyle}>{AB.engines.perplexity.named}</b>. The OpenAI API, with web search, did
+              neither: <b style={bStyle}>{AB.engines.openai.cited} of {AB.engines.openai.valid}</b>.
+            </p>
+          </RevealSection>
+
+          <RevealSection delay={0.08}>
+            <div style={{ overflowX: "auto", marginTop: 22 }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14.5 }}>
+                <caption style={capTop}>Results by engine</caption>
+                <thead>
+                  <tr>
+                    {["Engine", "Attempts", "Valid answers", "Attempt errors", "Named HomeCalc", "Cited homecalc.ca"].map((h) => (
+                      <th key={h} style={th}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {([
+                    ["Perplexity Agent API", AB.engines.perplexity],
+                    ["OpenAI API, web search", AB.engines.openai],
+                  ] as const).map(([name, e]) => (
+                    <tr key={name}>
+                      <td style={td}>{name}</td>
+                      <td style={tdNum}>{e.attempts}</td>
+                      <td style={tdNum}>{e.valid}</td>
+                      <td style={tdNum}>{e.errors}</td>
+                      <td style={tdNum}>{e.named} of {e.valid}</td>
+                      <td style={tdNum}>{e.cited} of {e.valid}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={recorded}>{RECORDED}</p>
+          </RevealSection>
+
+          <RevealSection delay={0.06}>
+            <h3 style={h3Style}>The exact questions</h3>
+            <div style={{ overflowX: "auto", marginTop: 10 }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                <caption style={capTop}>Named / cited, out of {AB.prompts[0].perplexity.valid} valid answers per engine</caption>
+                <thead>
+                  <tr>
+                    {["#", "Question, verbatim", "Perplexity named", "Perplexity cited", "OpenAI named", "OpenAI cited"].map((h) => (
+                      <th key={h} style={th}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {AB.prompts.map((p) => (
+                    <tr key={p.id}>
+                      <td style={tdNum}>{p.id}</td>
+                      <td style={{ ...td, color: "var(--ink)" }}>{p.text}</td>
+                      <td style={tdNum}>{p.perplexity.named}</td>
+                      <td style={tdNum}>{p.perplexity.cited}</td>
+                      <td style={tdNum}>{p.openai.named}</td>
+                      <td style={tdNum}>{p.openai.cited}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={recorded}>{RECORDED}</p>
+          </RevealSection>
+
+          <RevealSection delay={0.06}>
+            <h3 style={h3Style}>Where the engines disagree</h3>
+            <div style={{ overflowX: "auto", marginTop: 10 }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+                <caption style={capTop}>Most-cited domains, number of valid answers citing each (out of {AB.engines.perplexity.valid} per engine)</caption>
+                <thead>
+                  <tr>
+                    {["Rank", "Perplexity Agent API", "OpenAI API, web search"].map((h) => (
+                      <th key={h} style={th}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {AB.topDomains.perplexity.map((d, i) => (
+                    <tr key={d.domain}>
+                      <td style={tdNum}>{i + 1}</td>
+                      <td style={td}>{d.domain} ({d.answers})</td>
+                      <td style={td}>{AB.topDomains.openai[i].domain} ({AB.topDomains.openai[i].answers})</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={recorded}>{RECORDED}</p>
+            <p style={pStyle}>
+              homecalc.ca URLs the answers cited most:{" "}
+              {AB.topUrls.map((u, i) => (
+                <span key={u.path}>
+                  {i > 0 && ", "}
+                  <span style={{ fontFamily: "var(--mono)", fontSize: 13 }}>{u.path}</span> ({u.answers})
+                </span>
+              ))}
+              , and {AB.urlsAt15} more at 15 answers each. Every run, with its cited URLs, is in the{" "}
+              <a href={AB.csv} download style={linkStyle}>CSV ({AB.totals.attempts} rows, failed attempts included)</a>.
+            </p>
+          </RevealSection>
+
+          <RevealSection delay={0.06}>
+            <div style={{ ...card, borderLeftColor: "var(--accent)", marginTop: 26 }}>
+              <span style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)" }}>
+                What this changes for a mortgage broker&rsquo;s website
+              </span>
+              <p style={{ fontSize: 14.5, color: "var(--muted)", lineHeight: 1.65, marginTop: 8 }}>
+                Question {AB.example.promptId} (&ldquo;{AB.prompts[AB.example.promptId - 1].text}&rdquo;) shows the
+                pattern. Perplexity used two homecalc.ca pages as sources in {AB.example.cited} of {AB.example.runs} answers and
+                named the brand in {AB.example.named}. A broker who sees that on their own site should not write another
+                article: they should put their name inside the passage the engine already lifts, then re-run the same
+                questions to check. And because the OpenAI API cited a different set of sites entirely, a result from one
+                engine cannot be used to plan for the other.
+              </p>
+              <div style={{ marginTop: 14, display: "flex", gap: 14, flexWrap: "wrap" }}>
+                <Link {...cta("research", "agencies", "benchmark")} href="/for-agencies/" className="btn btn-primary">
+                  Run this benchmark for one client <span className="arr">&rarr;</span>
+                </Link>
+                <Link {...cta("research", "methodology", "benchmark")} href={RESEARCH.methodologyPath} className="btn btn-ghost">
+                  How the checks are run
+                </Link>
+              </div>
+            </div>
+          </RevealSection>
+
+          <RevealSection delay={0.06}>
+            <p style={{ ...pStyle, fontSize: 14 }}>
+              Limits: one day, ten questions, two APIs. API answers are not the same as the consumer ChatGPT
+              or Perplexity apps. OpenAI requests carried an approximate Toronto location; the Perplexity Agent API
+              accepted none. {AB.totals.errors} OpenAI attempts failed (rate limit) and were retried; they are kept in
+              the CSV and excluded from every rate. HomeCalc.ca is my own product.
+            </p>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* 03. Files */}
       <section style={{ padding: "40px 0" }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
           <RevealSection>
-            <SectionLabel number="02" text="Files in the package" />
+            <SectionLabel number="03" text="Files in the package" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
@@ -254,7 +422,7 @@ export default function ResearchPage() {
         <section style={{ padding: "40px 0" }}>
           <div className="wrap" style={{ maxWidth: 820 }}>
             <RevealSection>
-              <SectionLabel number="03" text="How to cite" />
+              <SectionLabel number="04" text="How to cite" />
             </RevealSection>
             <RevealSection delay={0.06}>
               <div style={{ ...card, borderLeftColor: "var(--accent)" }}>
@@ -294,7 +462,7 @@ export default function ResearchPage() {
       <section style={{ padding: "40px 0" }}>
         <div className="wrap" style={{ maxWidth: 760 }}>
           <RevealSection>
-            <SectionLabel number={isPublished ? "04" : "03"} text="Where the numbers come from" />
+            <SectionLabel number={isPublished ? "05" : "04"} text="Where the numbers come from" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
@@ -324,7 +492,7 @@ export default function ResearchPage() {
       <section style={{ padding: "40px 0" }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
           <RevealSection>
-            <SectionLabel number={isPublished ? "05" : "04"} text="What this does not prove" />
+            <SectionLabel number={isPublished ? "06" : "05"} text="What this does not prove" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
@@ -440,6 +608,11 @@ export default function ResearchPage() {
 
 /* ── shared bits ─────────────────────────────────────────────────────── */
 
+const RECORDED = `Recorded by Hami Tahm · October 13, 2026, 15:07 to 18:58 UTC · ${AB.totals.planned} planned checks (10 questions × 2 engines × 15 runs), ${AB.totals.attempts} attempts, ${AB.totals.valid} valid answers · named = "HomeCalc" in the answer text; cited = a homecalc.ca source URL · hamitahm.com/research/`;
+const capTop: React.CSSProperties = { captionSide: "top", textAlign: "left", fontFamily: "var(--mono)", fontSize: 12, color: "var(--faint)", paddingBottom: 8 };
+const recorded: React.CSSProperties = { fontFamily: "var(--mono)", fontSize: 11.5, color: "var(--faint)", lineHeight: 1.6, marginTop: 8 };
+const h3Style: React.CSSProperties = { fontFamily: "var(--serif)", fontWeight: 500, fontSize: 22, color: "var(--ink)", marginTop: 34 };
+
 const h2Style: React.CSSProperties = {
   fontFamily: "var(--serif)",
   fontWeight: 500,
@@ -481,6 +654,7 @@ const td: React.CSSProperties = {
   color: "var(--muted)",
   verticalAlign: "top",
 };
+const tdNum: React.CSSProperties = { ...td, fontFamily: "var(--mono)", fontSize: 13, whiteSpace: "nowrap" };
 
 const eyebrow: React.CSSProperties = {
   fontFamily: "var(--mono)",

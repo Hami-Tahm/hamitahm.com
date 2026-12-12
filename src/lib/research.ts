@@ -84,7 +84,7 @@ export const RESEARCH_LIMITS = [
   },
   {
     head: "One engine, not all of them",
-    body: "This measures Microsoft Copilot and its partners, because that is the only engine that reports citation counts back to publishers. Google Search Console has since added a Generative AI features report, but it gives impressions only, not citations, so it cannot be compared to, or added to, these figures. ChatGPT, Gemini and Perplexity expose nothing. Behaviour there may differ.",
+    body: "This measures Microsoft Copilot and its partners, because that is the only engine that reports citation counts back to publishers. When this study was run (window ending July 25, 2026), Google Search Console's Generative AI features report showed impressions only. Since December 1, 2026 it also reports clicks and average CTR for generative AI features in Search and Discover (Google Search Central blog post of December 1, 2026). It still does not report citations, so it cannot be compared to, or added to, these figures. ChatGPT, Gemini and Perplexity expose nothing. Behaviour there may differ.",
   },
   {
     head: "Same-owner control is a confound",

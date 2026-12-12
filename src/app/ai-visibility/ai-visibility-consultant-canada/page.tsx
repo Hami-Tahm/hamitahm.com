@@ -6,6 +6,8 @@ import { AUDIT_PRICE_DISPLAY, BOOKING_URL } from "@/lib/offers";
 import { ShortlistReasons } from "@/components/ShortlistReasons";
 import EngagementFacts from "@/components/EngagementFacts";
 import { cta } from "@/lib/cta";
+import AnswerEvidenceCard from "@/components/AnswerEvidenceCard";
+import PageFit from "@/components/PageFit";
 
 const AUDIT_URL = "/ai-visibility/ai-visibility-audit/";
 const WALKTHROUGH_MINUTES = 60;
@@ -277,8 +279,20 @@ export default function AIVisibilityConsultantCanada() {
           <RevealSection delay={0.2}>
             <EngagementFacts ctaPage="canada" />
           </RevealSection>
+          <RevealSection delay={0.22}>
+            <PageFit current="canada" />
+          </RevealSection>
         </div>
       </header>
+
+      {/* ── One real check (2026-12-12): what the work looks like, in one glance ── */}
+      <section style={{ padding: "10px 0 30px" }}>
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <RevealSection>
+            <AnswerEvidenceCard />
+          </RevealSection>
+        </div>
+      </section>
 
       {/* ── Intro ── */}
       <section style={{ padding: "60px 0" }}>
