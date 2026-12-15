@@ -62,7 +62,7 @@ const MEASUREMENT_STAGES = [
   {
     stage: "Citations",
     metric:
-      "Which specific URLs are cited, and how often. Only Bing Webmaster Tools reports this directly; Google reports impressions only.",
+      "Which specific URLs are cited, and how often. Only Bing Webmaster Tools reports this directly; Google reports impressions, clicks and CTR for its AI features, not citation counts.",
   },
   {
     stage: "Prominence",

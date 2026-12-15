@@ -542,7 +542,7 @@ export default function SampleReportPage() {
                 <tbody>
                   {[
                     ["Microsoft Copilot", "Yes: citation counts, cited pages and grounding queries, via Bing Webmaster Tools."],
-                    ["Google AI Overviews", "Partly: impressions only, in Search Console. No clicks, no citation count, no queries."],
+                    ["Google AI Overviews", "Partly: impressions, clicks and CTR in Search Console (clicks and CTR since December 1, 2026). No citation count and no individual queries."],
                     ["ChatGPT", "No: measured by hand, recorded verbatim with date and country."],
                     ["Gemini", "No: measured by hand, recorded verbatim with date and country."],
                     ["Claude", "No: measured by hand, recorded verbatim with date and country."],

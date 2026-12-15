@@ -38,7 +38,7 @@ const ARTICLE_TITLE = "Best AI Visibility Tools & Software (2026)";
 const ARTICLE_DESCRIPTION =
   "AI visibility tools and software in 2026: engine coverage and entry pricing taken from each vendor's own documentation, with the source linked for every claim. By an independent consultant with no affiliate relationships.";
 const DATE_PUBLISHED = "2026-06-09";
-const DATE_MODIFIED = "2026-11-15";
+const DATE_MODIFIED = "2026-12-15";
 
 /**
  * ── WHY THIS FILE LOOKS LIKE THIS ──
@@ -916,9 +916,12 @@ export default function BestAIVisibilityToolsPost() {
               Console&rsquo;s &ldquo;AI Overviews data.&rdquo; The report is called{" "}
               <strong style={labelStyle}>Generative AI features</strong>, it is in
               Beta, it covers Google&rsquo;s AI surfaces together rather than AI
-              Overviews alone, and it reports{" "}
-              <strong style={labelStyle}>total impressions only</strong>, no
-              clicks, no CTR, no position, and no query-level breakdown. I use it on my
+              Overviews alone. It reported{" "}
+              <strong style={labelStyle}>total impressions only</strong> until{" "}
+              <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" style={linkStyle}>
+                Google added clicks and average CTR on December 1, 2026
+              </a>
+              . It still has no position and no list of individual queries. I use it on my
               own properties; that is what is in it.
             </p>
             <p style={{ marginBottom: 26 }}>
@@ -957,7 +960,7 @@ export default function BestAIVisibilityToolsPost() {
               <li style={{ marginBottom: 11 }}>
                 <strong style={labelStyle}>Free.</strong>{" "}Search Console&rsquo;s
                 Generative AI features report shows impressions from Google&rsquo;s AI
-                surfaces for your own site (impressions only, AI surfaces combined).
+                surfaces for your own site (impressions, clicks and CTR, AI surfaces combined).
                 Semrush&rsquo;s free plan includes position tracking on Google and AI
                 Overviews, and its free AI visibility checker covers AI Overviews and
                 AI Mode (three checks a day, no signup).

@@ -252,7 +252,7 @@ export default function NutritionSiteGoogleAiFeaturesPage() {
         <ul style={{ ...bodyStyle, paddingLeft: 20 }}>
           <li style={{ marginBottom: 10 }}>
             <strong>Clicks or revenue.</strong> The report counts impressions only, with no clicks,
-            click-through rate or queries, so this page makes no traffic or revenue claim.
+            click-through rate or queries, so this page makes no traffic or revenue claim. (True when these figures were read in November 2026. Since December 1, 2026 the report also shows clicks and CTR; they are not part of this case study.)
           </li>
           <li style={{ marginBottom: 10 }}>
             <strong>Which surface.</strong> AI Overviews and AI Mode are reported together.

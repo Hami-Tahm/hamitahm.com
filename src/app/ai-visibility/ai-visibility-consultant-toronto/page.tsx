@@ -38,7 +38,7 @@ const MEASUREMENT_LAYERS = [
   {
     layer: "Google generative AI",
     reports:
-      "Total impressions only, in the separate Generative AI features report. No clicks, no position, no query-level data.",
+      "Impressions, clicks and average CTR in the separate Generative AI features report (clicks and CTR were added on December 1, 2026). No position and no individual queries; Google is gradually rolling out grouped queries with impression share.",
   },
   {
     layer: "Microsoft Copilot",

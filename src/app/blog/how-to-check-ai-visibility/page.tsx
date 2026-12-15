@@ -31,7 +31,7 @@ const DATE_PUBLISHED = "2026-06-09";
 // This is the date every product description below was last checked against the
 // vendor's own documentation. Bump it whenever you re-verify, not when you edit prose.
 const DATE_FACT_CHECKED = "2026-10-03";
-const DATE_MODIFIED = "2026-10-03";
+const DATE_MODIFIED = "2026-12-15";
 // 2026-10-03: full re-verification against vendor docs. Amplitude now HAS a free AI
 // visibility checker, so the old "why Amplitude is not a checker" section was wrong and
 // became a method. Added Bing Webmaster Tools' AI Performance report (the only free
@@ -651,7 +651,8 @@ export default function HowToCheckAIVisibilityPost() {
               <strong style={labelStyle}>What it checks:</strong>{" "}Search Console has a dedicated
               Generative AI performance report, rolled out to all websites worldwide
               as of August 31, 2026. It reports impressions for links shown in Google AI Overviews and AI
-              Mode, broken down by page, country, date and device. That activity is
+              Mode, broken down by page, country, date and device, and since December 1, 2026 also
+              clicks and average CTR. That activity is
               also folded into the wider Web search totals.
             </p>
             <p style={{ marginBottom: 26 }}>
@@ -661,10 +662,14 @@ export default function HowToCheckAIVisibilityPost() {
               query-level citation tracker.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>What it misses:</strong>{" "}Impressions only. Opening this report on
-              one of my own properties on {DATE_FACT_CHECKED}, the only metric
-              offered was Total impressions: no clicks, no CTR, no average
-              position, and no query breakdown. An earlier version of this article
+              <strong style={labelStyle}>What it misses:</strong>{" "}Position and individual queries. When I
+              opened this report on one of my own properties on {DATE_FACT_CHECKED}, the only
+              metric offered was Total impressions. On December 1, 2026{" "}
+              <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" style={linkStyle}>
+                Google added clicks and average CTR
+              </a>
+              ; there is still no average position and no list of individual queries (grouped
+              queries with impression share are rolling out gradually). An earlier version of this article
               described a &ldquo;Search type: AI Overviews&rdquo; filter showing
               impressions and clicks; that is not what the report currently provides,
               and the claim has been corrected. It also will not show you the answer

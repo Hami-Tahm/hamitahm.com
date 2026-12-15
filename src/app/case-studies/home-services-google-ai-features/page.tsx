@@ -213,7 +213,7 @@ export default function HomeServicesGoogleAiFeaturesPage() {
           <li style={{ marginBottom: 10 }}>
             <strong>Clicks, calls or bookings.</strong> The report counts impressions only. It has no
             clicks, no click-through rate and no list of queries, so this page makes no traffic or
-            revenue claim.
+            revenue claim. (True when these figures were read in November 2026. Since December 1, 2026 the report also shows clicks and CTR; they are not part of this case study.)
           </li>
           <li style={{ marginBottom: 10 }}>
             <strong>Which surface.</strong> AI Overviews and AI Mode are reported together, so the split
