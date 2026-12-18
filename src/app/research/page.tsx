@@ -36,11 +36,32 @@ export const metadata: Metadata = {
   alternates: { canonical: `https://hamitahm.com${SLUG}` },
 };
 
+const decemberCsv = "/research/canada-calculator-visibility-2026-12-18.csv";
+const decemberId = "canada-calculators-2026-12";
+const decemberTitle = "Which Canadian mortgage calculators did ChatGPT and Google link to?";
+
 const isPublished = RESEARCH.doi !== null && RESEARCH.zenodoUrl !== null;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": `https://hamitahm.com/research/#${decemberId}-data`,
+      name: decemberTitle,
+      description: "Twenty observations from ten Canadian mortgage broker and real estate agent questions. HomeCalc brand mentions and links to two calculator sites were counted separately.",
+      url: `https://hamitahm.com/research/#${decemberId}`,
+      creator: { "@id": "https://hamitahm.com/#hami-tahm" },
+      license: RESEARCH.licenseUrl,
+      isAccessibleForFree: true,
+      temporalCoverage: "2026-12-18",
+      spatialCoverage: "Canada",
+      distribution: {
+        "@type": "DataDownload",
+        encodingFormat: "text/csv",
+        contentUrl: `https://hamitahm.com${decemberCsv}`,
+      },
+    },
     {
       "@type": "BreadcrumbList",
       "@id": `https://hamitahm.com${SLUG}#breadcrumb`,
@@ -151,7 +172,8 @@ export default function ResearchPage() {
               free to download, re-use and check, under {RESEARCH.license}.
             </p>
             <p style={pStyle}>
-              Also on this page: <a href="#ai-answer-benchmark" style={linkStyle}>
+              See the <a href={`#${decemberId}`} style={linkStyle}>December mortgage calculator study</a> and the October dataset of{" "}
+              <a href="#ai-answer-benchmark" style={linkStyle}>
                 {AB.totals.valid} answers about Canadian real estate tools
               </a>. For consultant selection, see my separate{" "}
               <Link href="/blog/hamitahm-ai-visibility-benchmark/" style={linkStyle}>39-question study</Link>.
@@ -170,6 +192,72 @@ export default function ResearchPage() {
           </RevealSection>
         </div>
       </header>
+
+      <section aria-labelledby={decemberId} style={{ padding: "32px 0 56px" }}>
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <div style={eyebrow}><span style={eyebrowLine} />Canada · December 18, 2026</div>
+          <h2 id={decemberId} style={{ ...h2Style, scrollMarginTop: 110 }}>{decemberTitle}</h2>
+          <p style={pStyle}>
+            I asked ten questions that a Canadian mortgage broker or real estate agent
+            might ask when choosing tools for a website. Google showed an AI Overview
+            for all ten. Eight linked to Canadian Mortgage App. ChatGPT linked to
+            that site in five answers. I own HomeCalc.ca, which received links in
+            three ChatGPT answers, all on broker questions. Google’s overviews gave
+            HomeCalc no links in this run.
+          </p>
+          <div style={{ overflowX: "auto", margin: "24px 0" }}>
+            <table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse", fontSize: 15, lineHeight: 1.55 }}>
+              <caption style={{ textAlign: "left", marginBottom: 12, color: "var(--muted)" }}>
+                Answers containing a link to each domain, out of five per group
+              </caption>
+              <thead><tr>
+                {["Question group", "HomeCalc.ca", "Canadian Mortgage App"].map(label =>
+                  <th key={label} scope="col" style={{ padding: "10px 8px" }}>{label}</th>)}
+              </tr></thead>
+              <tbody>
+                {[
+                  ["Brokers · ChatGPT", "3/5", "4/5"],
+                  ["Brokers · Google AI Overviews", "0/5", "5/5"],
+                  ["Real estate agents · ChatGPT", "0/5", "1/5"],
+                  ["Real estate agents · Google AI Overviews", "0/5", "3/5"],
+                ].map(([label, homecalc, other]) => (
+                  <tr key={label} style={{ borderTop: "1px solid var(--line)" }}>
+                    <th scope="row" style={{ padding: "12px 8px", fontWeight: 500 }}>{label}</th>
+                    <td style={{ padding: 8 }}>{homecalc}</td><td style={{ padding: 8 }}>{other}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3 style={{ fontSize: 23, lineHeight: 1.3 }}>Would a broker see the brand name?</h3>
+          <p style={pStyle}>
+            Only two ChatGPT answers named HomeCalc in the text. Both questions
+            asked about branding a calculator. On the third, “{AB.prompts[3].text}”,
+            ChatGPT linked to the HomeCalc page for realtor websites through a
+            source card. A reader could follow that link, but the advice itself
+            didn’t name HomeCalc. For a broker evaluating a vendor, those are two
+            different kinds of exposure.
+          </p>
+          <p style={pStyle}>
+            I ran the same ten English prompts once each in fresh ChatGPT Instant
+            temporary chats with automatic search and once in personalized Google
+            Search from Toronto. I counted a domain once per answer if a visible
+            link or source card led to it. I excluded regular Google results and
+            counted brand names only in the answer text. The two domains were
+            selected for comparison after review. The file includes example links
+            and my observations. It contains no full transcripts.
+          </p>
+          <p style={pStyle}>
+            This is a single-day sample. It cannot establish market share, traffic
+            or a change since the <a href="#ai-answer-benchmark" style={linkStyle}>October API study</a>,
+            which used different systems and repeated each question. See how I
+            apply the same distinction in a <Link href="/ai-visibility/ai-visibility-for-mortgage-brokers/" style={linkStyle}>brokerage audit</Link>.
+          </p>
+          <a href={decemberCsv} download className="btn btn-ghost" style={{ marginTop: 20 }}>
+            Download all 20 observations (CSV) <span className="arr">&darr;</span>
+          </a>
+        </div>
+      </section>
 
       {/* 01. The headline numbers */}
       <section style={{ padding: "40px 0" }}>

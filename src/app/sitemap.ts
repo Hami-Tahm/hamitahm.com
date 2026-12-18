@@ -206,7 +206,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies/homecalc-ai-benchmark-canada/": "2026-10-20",
     "/case-studies/home-services-google-ai-features/": "2026-11-16",
     "/case-studies/nutrition-site-google-ai-features/": "2026-11-17",
-    "/research/": "2026-08-09",
+    "/research/": "2026-12-18",
     "/methodology/": "2026-08-09",
     // Metadata switched from a hardcoded CAD title to generateMetadata() so
     // it matches the visitor's real currency, same as the body already did.
