@@ -144,10 +144,17 @@ export default function ResearchPage() {
                 lineHeight: 1.65,
               }}
             >
-              Two websites. One owner. The same {STUDY.windowLabel.toLowerCase()},
+              I’m Hami Tahm, the owner of HomeCalc.ca and HamiTahm.com.
+              Two websites. The same {STUDY.windowLabel.toLowerCase()},
               measured the same way. {STUDY.totalCitations} AI citations between
               them, and completely opposite results. Everything below is
               free to download, re-use and check, under {RESEARCH.license}.
+            </p>
+            <p style={pStyle}>
+              Also on this page: <a href="#ai-answer-benchmark" style={linkStyle}>
+                {AB.totals.valid} answers about Canadian real estate tools
+              </a>. For consultant selection, see my separate{" "}
+              <Link href="/blog/hamitahm-ai-visibility-benchmark/" style={linkStyle}>39-question study</Link>.
             </p>
           </RevealSection>
 

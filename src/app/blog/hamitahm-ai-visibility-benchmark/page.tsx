@@ -11,7 +11,7 @@ const SLUG = "hamitahm-ai-visibility-benchmark";
 const ARTICLE_TITLE =
   "Hami Tahm vs. Canada's AI Visibility Agencies: A 39-Prompt AI Search Benchmark";
 const ARTICLE_DESCRIPTION =
-  "I ran my own methodology on my own name. hamitahm.com is the single most-cited domain across a 39-prompt panel of 1,046 competing domains, ahead of every named AI visibility agency's own site, but AI still names someone else as the recommendation almost every time. Full data, full method, and the honest gap.";
+  "Hami Tahm compared domain citations and brand mentions across 39 Canadian AI search prompts, including questions about hiring a consultant, tools and marketing tactics.";
 const DATE_PUBLISHED = "2026-08-31";
 const HUB_URL = "/ai-visibility/";
 const AUDIT_URL = "/ai-visibility/ai-visibility-audit/";
@@ -24,14 +24,14 @@ const B = HAMITAHM_BENCHMARK;
 const FAQ_ITEMS = [
   {
     q: "Does this mean Hami Tahm is Canada's top AI visibility consultant?",
-    a: "No, and this post doesn't claim that. It's a snapshot of one 39-prompt panel, run over one week, through one tracking vendor (Otterly.AI). Within that specific, narrow scope, hamitahm.com was the single most-cited domain out of 1,046 domains that appeared anywhere in the panel. That is a real, sourced result about citations. It is not a claim about who AI recommends most, which the same data shows is a separate and much weaker number: see the next question.",
+    a: "No, and this post doesn't claim that. It's a snapshot of one 39-prompt panel, run over one week, through one tracking vendor (Otterly.AI). Within that specific, narrow scope, hamitahm.com was the single most-cited domain out of 1,046 domains that appeared anywhere in the panel. That is a real, sourced result about citations. The panel did not measure hiring recommendations directly.",
   },
   {
-    q: "If the site is cited the most, why isn't Hami Tahm 'recommended' the most?",
-    a: `Because a citation and a named recommendation are different things, and this dataset shows they don't move together. Being cited means an AI engine's answer linked to a page as a source, ${B.hamitahm.citationCount} times here, more than any competing agency's own domain. Being named means the answer's text actually says "hire this person/company," which happened on exactly ${B.hamitahm.namedMentionPromptCount} of ${B.promptCount} prompts. AI engines are already pulling facts and structure from this site; they aren't yet consistently concluding "so this is who you should hire" from what they find. That gap, not a visibility problem, is the real finding here.`,
+    q: "Can I use citations to estimate how often an AI recommends me?",
+    a: `A citation links to a source. A mention names a brand in the answer. A recommendation goes further and suggests choosing that brand. Otterly recorded ${B.hamitahm.citationCount} citations for my domain and a brand mention on ${B.hamitahm.namedMentionPromptCount} of ${B.promptCount} prompts. The export alone cannot establish a hiring recommendation rate.`,
   },
   {
-    q: "Which prompt actually produced a named recommendation?",
+    q: "Which prompt produced a brand mention?",
     a: `"${B.hamitahm.namedMentionPrompt}", on ${B.hamitahm.namedMentionEngine}, on ${B.hamitahm.namedMentionDate}. It's a specific, local, high-intent phrasing, not a generic "best AI visibility consultant" query. Whether that pattern (specific + local beats generic + national) holds up is worth testing further, and this post says so rather than overstating one data point into a rule.`,
   },
   {
@@ -69,7 +69,7 @@ const structuredData = {
 // Search snippet (<=158 chars). Kept separate from any long on-page/schema
 // description, which can stay longer. Added 2026-10-03.
 const META_DESCRIPTION =
-  "My own site was the most-cited domain across a 39-prompt AI search panel, yet AI still recommended someone else almost every time. Full data and method.";
+  "In a 39-prompt Canadian AI search study, hamitahm.com earned 188 citations. One prompt produced a brand mention. See the results and limitations.";
 // Under ~48 chars so the " | Hami Tahm" suffix still fits a Google title.
 const META_TITLE = "My Site vs Canada's AI Visibility Agencies";
 
@@ -193,11 +193,8 @@ export default function HamitahmAiVisibilityBenchmarkPost() {
                 lineHeight: 1.5,
               }}
             >
-              hamitahm.com is the most-cited domain in a 39-prompt panel of
-              &ldquo;who should I hire for AI visibility&rdquo; questions in
-              Canada, ahead of every named competing agency&rsquo;s own site.
-              AI still recommends someone else by name almost every time.
-              Both things are true, and I&rsquo;m publishing both.
+              My site was the most-cited domain in a mixed panel of {B.promptCount} Canadian
+              search prompts. Only one prompt produced an answer that named Hami Tahm.
             </p>
           </RevealSection>
 
@@ -250,17 +247,14 @@ export default function HamitahmAiVisibilityBenchmarkPost() {
                   margin: 0,
                 }}
               >
-                Across {B.promptCount} real &ldquo;hire an AI visibility
-                consultant&rdquo; prompts and {B.totalCitations.toLocaleString()}{" "}
+                Across {B.promptCount} prompts and {B.totalCitations.toLocaleString()}{" "}
                 recorded citations (Otterly.AI, {B.market}, {B.windowStart}
                 &ndash;{B.windowEnd}), hamitahm.com was cited{" "}
                 {B.hamitahm.citationCount} times: the single most-cited domain
                 out of {B.totalDomains.toLocaleString()} domains that appeared
-                anywhere in the panel. But it was named as the actual
-                recommendation in only {B.hamitahm.namedMentionPromptCount} of{" "}
-                {B.promptCount} prompts. Both numbers are real. Neither one is
-                the whole picture; see &ldquo;What this isn&rsquo;t
-                claiming&rdquo; below.
+                anywhere in the panel. Otterly flagged a brand mention for only{" "}
+                {B.hamitahm.namedMentionPromptCount} of {B.promptCount} prompts.
+                This panel included both informational and hiring questions.
               </p>
             </div>
           </RevealSection>
@@ -281,12 +275,14 @@ export default function HamitahmAiVisibilityBenchmarkPost() {
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 20 }}>
-              {B.promptCount} real buyer-intent prompts about hiring an AI
-              visibility consultant, an AEO agency, or a GEO specialist
-              (&ldquo;Who are the best AI visibility consultants in
-              Canada?&rdquo;, &ldquo;Can you recommend an AI visibility
-              consultant in Toronto?&rdquo;, and 37 more like them) were run
-              through {B.engines.join(", ")}, for the {B.market} market, over
+              The {B.promptCount} prompts mixed questions about hiring a consultant, choosing
+              tools and learning marketing tactics. Some used “GEO” to mean geographic
+              targeting, including “Performance-focused GEO bidding strategy for paid search
+              campaigns.” I kept those prompts in the historical totals. To measure hiring
+              recommendations, I would score only questions asking for a provider.
+            </p>
+            <p style={{ marginBottom: 20 }}>
+              The prompts ran through {B.engines.join(", ")} for the {B.market} market over
               the week of {B.windowStart} to {B.windowEnd}, using Otterly.AI,
               a competitive AI-search tracking tool. Every domain each engine
               cited as a source was logged, along with how many times:{" "}
@@ -397,7 +393,7 @@ export default function HamitahmAiVisibilityBenchmarkPost() {
           </RevealSection>
 
           <RevealSection>
-            <SectionLabel number="03" text="The honest gap: cited, but not recommended" />
+            <SectionLabel number="03" text="Domain citations and brand mentions" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
@@ -470,22 +466,17 @@ export default function HamitahmAiVisibilityBenchmarkPost() {
               in the answer, rarely the very first one.
             </p>
 
-            <h3 style={h3Style}>Where it doesn&rsquo;t show up: named recommendations</h3>
+            <h3 style={h3Style}>Which answer named Hami Tahm?</h3>
             <p style={{ marginBottom: 20 }}>
               Out of {B.promptCount} prompts, hamitahm.com was cited as a
-              source on {B.hamitahm.promptsCitedIn}. It was named as the
-              actual recommendation, the AI&rsquo;s answer explicitly saying
-              to hire this practice, on exactly{" "}
+              source on {B.hamitahm.promptsCitedIn}. Otterly recorded my brand in the
+              answer text for just{" "}
               {B.hamitahm.namedMentionPromptCount}: &ldquo;
               {B.hamitahm.namedMentionPrompt}&rdquo;, on{" "}
               {B.hamitahm.namedMentionEngine}, on{" "}
               {B.hamitahm.namedMentionDate}, at sentiment{" "}
-              {B.hamitahm.namedMentionSentiment}. Every other prompt in the
-              panel, including the generic, high-volume ones like &ldquo;best
-              AI visibility consultants in Canada&rdquo; and &ldquo;AEO
-              implementation guide for transaction-focused landing
-              pages,&rdquo; produced a citation, a competitor&rsquo;s name in
-              the answer, or both, but not this practice&rsquo;s name.
+              {B.hamitahm.namedMentionSentiment}. The export records a brand mention.
+              Verifying a hiring recommendation would require the full answer text.
             </p>
             <p style={{ marginBottom: 20 }}>
               Otterly&rsquo;s separate Brand Ranking table (the filtered
@@ -545,7 +536,7 @@ export default function HamitahmAiVisibilityBenchmarkPost() {
             <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
               {[
                 "It does not claim Hami Tahm is Canada's top, or top-5, AI visibility consultant. This measures citation volume and mention count in one 39-prompt panel, not market share, client roster size, or quality of work.",
-                "It does not claim being cited the most is the same as being recommended the most. This post's whole point is that those two numbers moved in opposite directions for the same site in the same window.",
+                "A citation or brand mention alone cannot show which consultant a buyer would choose.",
                 "It does not claim this holds outside Canada. Every prompt in this panel is Canada-scoped.",
                 "It does not claim this is permanent. AI answers change week to week; this is a one-week window, not a standing rank.",
                 "It does not claim Otterly's crawler, or its 13-prompt filtered dashboard view, is the ground truth. Every figure above that comes from the full 39-prompt export is labeled as such; the Brand Ranking numbers are labeled as coming from the filtered view instead, on purpose.",

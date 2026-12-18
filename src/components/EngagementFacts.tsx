@@ -37,7 +37,7 @@ export default function EngagementFacts({
           ["Prompts tested", "Set with you per client, based on the market and the competitors you want benchmarked"],
           [
             "What you receive",
-            "A report under your brand (my name does not appear) and an action plan your client's developer can ship. Every finding carries the prompt, engine, country and date",
+            "A report under your brand and a prioritized action plan. Each finding includes the prompt, engine, country and date. A detailed page-level roadmap is optional",
           ],
           ["Turnaround", "About 7 business days; the delivery date is agreed with the brief"],
           ["Price", "Confirmed per client on a short call. No minimum, no contract"],
@@ -80,7 +80,9 @@ export default function EngagementFacts({
       >
         <span>{variant === "agency" ? "The white-label audit at a glance" : "The audit at a glance"}</span>
         <span>
-          Last reviewed <time dateTime={FACTS_REVIEWED_ISO}>{REVIEWED_LABEL}</time>
+          Last reviewed <time dateTime={variant === "agency" ? "2026-12-18" : FACTS_REVIEWED_ISO}>
+            {variant === "agency" ? "December 18, 2026" : REVIEWED_LABEL}
+          </time>
         </span>
       </div>
       <dl style={{ margin: "14px 0 0", display: "grid", gap: 0 }}>

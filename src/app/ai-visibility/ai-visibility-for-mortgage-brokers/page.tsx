@@ -70,7 +70,7 @@ const DELIVERABLES = [
 
 const PROOF_STATS = [
   { value: HOMECALC_HEADLINE_STAT.value, label: HOMECALC_HEADLINE_STAT.label },
-  { value: HOMECALC_PROOF.timeframe, label: "Time to lift" },
+  { value: HOMECALC_PROOF.timeframe, label: "Reporting window" },
   { value: "< 3 months", label: "Domain age" },
   { value: "Mortgage", label: "Vertical" },
 ] as const;
@@ -137,8 +137,8 @@ const FAQ_ITEMS: {
     a: "Homebuyers ask AI tools about qualification, rates, and closing costs before they pick a broker. To be in those answers, your brokerage needs consistent, well-structured information across your site, your profiles, and third-party sources. The audit identifies where your name should appear in AI answers and currently does not.",
   },
   {
-    q: "Do Canadian homebuyers really use AI for mortgage research?",
-    a: `Yes. HomeCalc.ca, a Canadian mortgage calculator site, received ${HOMECALC_CLAIMS.overAppearancesInTimeframe}, across queries like "how much mortgage can I afford," "covering closing costs," and "Canada mortgage qualification rules." These are real questions Canadian homebuyers asked AI tools. AI tools answered them. Brokerages who weren't cited weren't in the answer.`,
+    q: "Which mortgage questions have led to citations for a Canadian site?",
+    a: `HomeCalc.ca, my Canadian mortgage calculator site, received ${HOMECALC_CLAIMS.overAppearancesInTimeframe}, across queries like "how much mortgage can I afford," "covering closing costs," and "Canada mortgage qualification rules." The citation total covers ${HOMECALC_PROOF.window}. A brokerage can appear by name even when its site is absent from the sources.`,
   },
   {
     q: "How is this different from my current SEO?",
@@ -150,7 +150,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "How quickly can I see results?",
-    a: `On HomeCalc.ca (a site I own), Copilot citations rose in the weeks after the audit's changes were implemented, with the ${HOMECALC_CLAIMS.fullLiftVisible}. That is one property with no control group, not a promise of timing. Timelines vary by brokerage size, existing content footprint, and which gaps the audit identifies first.`,
+    a: `On HomeCalc.ca (a site I own), Bing recorded ${HOMECALC_PROOF.citations} citations in Microsoft Copilot and partner answers from ${HOMECALC_PROOF.window}. That’s a reporting window. One site with no control group can’t establish how fast changes will work elsewhere. Timelines vary by brokerage size, existing content footprint, and which gaps the audit identifies first.`,
   },
   {
     q: "What exactly do I receive?",
@@ -311,8 +311,7 @@ export default function AIVisibilityMortgageBrokers() {
                 lineHeight: 1.4,
               }}
             >
-              Your clients are asking ChatGPT mortgage questions. Your brokerage
-              probably isn&rsquo;t in the answer.
+              When a buyer asks ChatGPT who can help with a renewal, does it name your brokerage?
             </p>
           </RevealSection>
 
@@ -362,9 +361,9 @@ export default function AIVisibilityMortgageBrokers() {
                 marginBottom: 16,
               }}
             >
-              In May 2026, these are real queries Canadian homebuyers typed into AI
-              tools, and the citations each query produced on HomeCalc.ca, a
-              Canadian mortgage calculator site:
+              In May 2026, I recorded these queries and citation counts for my Canadian
+              mortgage calculator site, HomeCalc.ca. They show where a calculator
+              appeared as a source.
             </p>
             <ul
               style={{
@@ -403,9 +402,17 @@ export default function AIVisibilityMortgageBrokers() {
                 lineHeight: 1.78,
               }}
             >
-              These are not generic searches. These are the questions your clients
-              ask before calling a broker. AI tools answered them. HomeCalc was
-              cited. Your brokerage almost certainly wasn&rsquo;t.
+              To check whether a buyer would find your brokerage, I’d pair “How much
+              can I afford?” with “Which mortgage brokers in Toronto work with
+              self-employed first-time buyers?” I’d record the sources in the first
+              answer and the brokers recommended in the second.
+            </p>
+            <p style={{ marginTop: 18, lineHeight: 1.65 }}>
+              See my <Link href="/case-studies/homecalc-ai-benchmark-canada/" style={{ color: "var(--accent)" }}>
+                50-question Canadian mortgage benchmark
+              </Link>. Many questions asked for tools, so the results favour calculator sites.
+              The <Link href="/research/#ai-answer-benchmark" style={{ color: "var(--accent)" }}>separate 300-answer study</Link>{" "}
+              shows how often a citation included the brand name.
             </p>
           </RevealSection>
         </div>
@@ -575,12 +582,10 @@ export default function AIVisibilityMortgageBrokers() {
                   marginBottom: 20,
                 }}
               >
-                HomeCalc.ca is a Canadian financial calculator platform: mortgage
-                qualifiers, closing-cost estimators, affordability tools. Under
-                three months old at the time of the audit. After an AI visibility
-                audit by Hami Tahm, HomeCalc went from{" "}
-                {HOMECALC_CLAIMS.zeroToAppearances}, across{" "}
-                {HOMECALC_PROOF.pagesCited} pages.
+                I built HomeCalc.ca to help Canadian homebuyers estimate affordability and
+                closing costs. In the period {HOMECALC_PROOF.window}, Bing recorded{" "}
+                {HOMECALC_PROOF.citations} citations across {HOMECALC_PROOF.pagesCited} pages
+                in Microsoft Copilot and partner answers.
               </p>
               <p
                 style={{

@@ -51,9 +51,11 @@ export default function Home() {
                 lineHeight: 1.6,
               }}
             >
-              AI is eating search traffic. If your business isn&rsquo;t
-              showing up in AI answers, you&rsquo;re losing customers you
-              never see leave.
+              I’m Hami Tahm, an independent{" "}
+              <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)" }}>
+                AI visibility consultant in Toronto, Canada
+              </Link>. I test the questions your buyers ask, show who gets recommended
+              and give your team a prioritized action plan.
             </p>
           </RevealSection>
 
@@ -100,7 +102,7 @@ export default function Home() {
                 {HOMECALC_LATEST.citations}
               </span>
               <span style={{ fontFamily: "var(--mono)", fontSize: "12.5px", letterSpacing: ".06em", color: "var(--muted)", textTransform: "uppercase" }}>
-                Microsoft Copilot citations in 3 months ({HOMECALC_LATEST.window}), on my own product
+                Microsoft Copilot citations in 3 months ({HOMECALC_LATEST.window}), on my own site, HomeCalc.ca
               </span>
             </div>
             <Link
@@ -116,8 +118,7 @@ export default function Home() {
                 color: "var(--accent)",
               }}
             >
-              Also: this site was the most-cited domain in a 39-prompt
-              competitive AI visibility benchmark <span>&rarr;</span>
+              188 citations, one answer naming Hami Tahm. Read the 39-question study <span>&rarr;</span>
             </Link>
           </RevealSection>
         </div>

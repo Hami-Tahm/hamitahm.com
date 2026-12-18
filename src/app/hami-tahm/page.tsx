@@ -149,7 +149,7 @@ export default function AboutPage() {
                   on what works.
                 </h1>
                 <p style={{ marginTop: 28, fontSize: "clamp(17px, 2vw, 20px)", color: "var(--muted)", maxWidth: "54ch", lineHeight: 1.65 }}>
-                  Hami Tahm is a Canadian AI visibility consultant and founder, building tools and practices that help businesses appear in AI-powered search. Based in Toronto, Hami runs HamiTahm.com as his AI visibility practice and HomeCalc.ca as a live case study in AI citation growth. He works with <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses across Toronto and the GTA</Link>, and explains <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>how SEO and AI search fit together</Link> for buyers who still search for an SEO expert. He does not sell SEO delivery or implementation. Every result he publishes is traceable to a <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case study</Link>.
+                  Hami Tahm is an independent <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)", fontWeight: 500 }}>AI visibility consultant in Canada</Link> and the founder of HomeCalc.ca. He runs GEO and AEO audits from Toronto and publishes his <Link href="/research/" style={{ color: "var(--accent)", fontWeight: 500 }}>research data and methods</Link>. He works with <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses across Toronto and the GTA</Link>, and explains <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>how SEO and AI search fit together</Link> for buyers who still search for an SEO expert. He does not sell SEO delivery or implementation. Every result he publishes is traceable to a <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case study</Link>.
                 </p>
               </div>
               <div className="portrait">
@@ -276,7 +276,7 @@ export default function AboutPage() {
                 <Link href={CASE_STUDY_URL} style={{ color: "var(--accent)", fontWeight: 500 }}>
                   {HOMECALC_CLAIMS.appearancesInTimeframe}
                 </Link>
-                , competing against banks and major finance brands. I now apply the same playbook where it pays: trust-based local businesses, the kind where a single new client is worth thousands.
+                 ({HOMECALC_PROOF.window}). I also <Link href="/blog/hamitahm-ai-visibility-benchmark/" style={{ color: "var(--accent)", fontWeight: 500 }}>tested my own consulting practice</Link> to see how often a citation came with a mention by name.
               </p>
               <p>
                 For over a decade I&rsquo;ve built and scaled marketplaces and digital products, including a home-services marketplace that grew to serve millions of users, plus ventures across proptech, healthtech, and on-demand services.
@@ -503,7 +503,7 @@ export default function AboutPage() {
                 and law firms) get cited and recommended in AI-generated answers from
                 Google AI Overviews, ChatGPT, Perplexity and Gemini. He is the founder
                 of HomeCalc.ca, which he grew from near-zero to{" "}
-                {HOMECALC_CLAIMS.appearancesInTimeframe}, and a co-founder of Houmse.com. He works
+                {HOMECALC_CLAIMS.appearancesInTimeframe} ({HOMECALC_PROOF.window}), and a co-founder of Houmse.com. He works
                 solo, on flat-fee, fixed-scope engagements rather than open-ended retainers.
               </p>
             </div>

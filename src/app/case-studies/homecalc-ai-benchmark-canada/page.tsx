@@ -278,6 +278,11 @@ export default function HomecalcAiBenchmarkPage() {
           </li>
         </ul>
         <p style={{ ...bodyStyle, marginTop: 18, paddingLeft: 16, borderLeft: "3px solid var(--accent)" }}>
+          <Link href="/ai-visibility/ai-visibility-for-mortgage-brokers/" style={{ color: "var(--accent)" }}>
+            See how I audit a mortgage brokerage
+          </Link>{" "}when the question asks for a professional rather than a calculator.
+        </p>
+        <p style={{ ...bodyStyle, marginTop: 18 }}>
           What I am testing next: off-page signals such as earned media from original data, expert
           mentions and directory presence. Whether they move ChatGPT and Google is an open question; I
           will publish the result either way.

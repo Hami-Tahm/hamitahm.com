@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
-import { HOMECALC_PROOF, HOMECALC_CLAIMS, HOMECALC_LATEST, HOMECALC_LATEST_STAT } from "@/lib/homecalc-proof";
+import { HOMECALC_PROOF, HOMECALC_LATEST, HOMECALC_LATEST_STAT } from "@/lib/homecalc-proof";
 import { AUDIT_PRICE_DISPLAY, BOOKING_URL } from "@/lib/offers";
 import { ShortlistReasons } from "@/components/ShortlistReasons";
 import EngagementFacts from "@/components/EngagementFacts";
@@ -64,7 +64,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How quickly can I see results?",
-    a: `On HomeCalc.ca (a site I own), Copilot citations rose in the weeks after the audit's changes were implemented, with the ${HOMECALC_CLAIMS.fullLiftVisible}. That is one property with no control group, not a promise of timing. Timelines vary by business size, existing content, and which gaps the audit identifies first.`,
+    a: `On HomeCalc.ca (a site I own), Bing recorded ${HOMECALC_PROOF.citations} citations in Microsoft Copilot and partner answers from ${HOMECALC_PROOF.window}. That’s a reporting window. One site with no control group can’t establish how fast changes will work elsewhere. Timelines vary by business size, existing content, and which gaps the audit identifies first.`,
   },
 ] as const;
 
@@ -246,11 +246,9 @@ export default function AIVisibilityConsultantCanada() {
               <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>
                 AI visibility consultant based in Toronto
               </Link>
-              , Canada, helping businesses show up in ChatGPT
-              recommendations and get cited by AI-powered search platforms
-              like Google AI&nbsp;Overviews, Gemini, Claude, and Perplexity.
-              Unlike agency-led services, every audit and strategy is built
-              and delivered by Hami personally.
+              , Canada. He personally runs one-time GEO and AEO audits for businesses
+              and agencies. Each report shows which competitors AI recommends, which
+              sources it cites and what your team should fix first. No retainer is required.
             </p>
           </RevealSection>
 
@@ -401,7 +399,7 @@ export default function AIVisibilityConsultantCanada() {
                     letterSpacing: ".06em",
                   }}
                 >
-                  Time to lift
+                  Reporting window
                 </div>
               </div>
               <div className="tier">
@@ -464,11 +462,14 @@ export default function AIVisibilityConsultantCanada() {
                   lineHeight: 1.65,
                 }}
               >
-                HomeCalc.ca (a Toronto-based Canadian financial calculator
-                site) went from near-zero to{" "}
-                {HOMECALC_CLAIMS.appearancesInTimeframe}{" "}after an AI visibility audit.
-                The domain was {HOMECALC_PROOF.domainAge}. This count is{" "}
-                {HOMECALC_PROOF.combinedSourceLong}.
+                I own HomeCalc.ca. Bing Webmaster Tools recorded {HOMECALC_PROOF.citations} citations
+                for the site in Microsoft Copilot and partner answers from {HOMECALC_PROOF.window}.
+                The later window, {HOMECALC_LATEST.window}, recorded {HOMECALC_LATEST.citations}.
+                These counts measure citations. They don’t tell us how many buyers visited or
+                chose HomeCalc. See the{" "}
+                <Link href="/case-studies/homecalc-ai-benchmark-canada/" style={{ color: "var(--accent)" }}>
+                  separate 50-question Canadian mortgage study
+                </Link> for results by engine.
               </p>
               <blockquote
                 style={{
@@ -706,7 +707,7 @@ export default function AIVisibilityConsultantCanada() {
                   expertise via AI tools.
                 </p>
               </div>
-              <div className="inc">
+              <Link href="/ai-visibility/ai-visibility-for-saas-companies/" className="inc">
                 <h3
                   style={{
                     fontFamily: "var(--sans)",
@@ -727,7 +728,7 @@ export default function AIVisibilityConsultantCanada() {
                   Products whose buyers research options through AI-generated
                   comparisons.
                 </p>
-              </div>
+              </Link>
               <Link
                 href="/ai-visibility/ai-visibility-for-dental-clinics/"
                 className="inc"

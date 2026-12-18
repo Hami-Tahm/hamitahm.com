@@ -62,7 +62,7 @@ function buildTiers() {
     highlight: true,
     includes: [
       "Written report across six AI platforms: Google AI Overviews, ChatGPT, Gemini, Claude, Bing Copilot, Perplexity",
-      "A prioritized action plan ranked by impact and effort",
+      "A short action plan listing what to fix first, ranked by impact and effort",
       "A 60-minute walkthrough call",
       "14 days of follow-up questions",
       "Delivered within 7 business days of booking",
@@ -74,8 +74,8 @@ function buildTiers() {
     price: ACTION_PLAN_PRICE_DISPLAY,
     priceNote: "Fixed scope: your audit fee is credited toward it",
     href: OFFERS.actionPlan.href,
-    role: OFFERS.actionPlan.role,
-    ctaLabel: "See the Action Plan",
+    role: "A detailed roadmap that turns the audit priorities into specific tasks for each page.",
+    ctaLabel: "See the detailed roadmap",
     highlight: false,
     includes: [
       "Scoped in writing from your audit before anything starts",
@@ -128,8 +128,8 @@ function buildFaqItems() {
     a: `Yes, the ${OFFERS.checker.name} is free and there is no card and no call. It is a genuine first read, not a teaser: a real analyst checks how the engines you pick answer for your domain and emails you a personalized report within one business day.`,
   },
   {
-    q: "Do I have to buy the action plan after the audit?",
-    a: "No. The audit is a complete deliverable on its own: the report and action plan are yours to hand to your own team or developer. The Action Plan exists for people who want the findings turned into page-level work their team can pick up without interpreting it, and if you choose it your audit fee is credited toward the price.",
+    q: "What does the optional roadmap add to the audit?",
+    a: "The audit already includes a prioritized action plan. The optional roadmap goes page by page, specifying what to change, in what order and how to check the result. Your team implements it. If you choose this step, I credit the audit fee toward the price.",
   },
   {
     q: "Do you guarantee results for the price?",

@@ -4,6 +4,7 @@ import { RevealSection } from "@/components/Reveal";
 import AgencyPartnerForm from "@/components/AgencyPartnerForm";
 import { AUDIT_PLATFORMS, AUDIT_PLATFORM_COUNT_WORD, BOOKING_URL } from "@/lib/offers";
 import EngagementFacts from "@/components/EngagementFacts";
+import { API_BENCHMARK } from "@/lib/ai-answer-benchmark-2026-10";
 import PageFit from "@/components/PageFit";
 import { cta } from "@/lib/cta";
 
@@ -27,6 +28,10 @@ import { cta } from "@/lib/cta";
  * without a new decision from Hami.
  */
 
+const agencyExamples = API_BENCHMARK.prompts.filter(
+  (p) => p.id === API_BENCHMARK.example.promptId || p.id === 8,
+);
+
 const SLUG = "/for-agencies/";
 const TURNAROUND = "7 business days";
 
@@ -37,7 +42,7 @@ const PAGE_URL = `https://hamitahm.com${SLUG}`;
 // offer (audits on six platforms, start with one client), not a fixed scope.
 const META_TITLE = "White-label AI visibility pilot for agencies";
 const META_DESCRIPTION =
-  "White-label AI visibility audits across six AI platforms, delivered under your brand. Start with one client you already have. Your client stays yours.";
+  "Hami Tahm runs white-label GEO and AEO audits for agencies across six AI platforms. Get a client-ready report and prioritized fixes under your brand.";
 
 /**
  * Static OG image (1200x630 PNG in /public) instead of the root opengraph-image
@@ -89,7 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Who actually does the work?",
-    a: "I do. There is no junior team and nothing is passed down, which is the reason to use a specialist rather than adding a service line you have to staff. It is also the honest limit of this arrangement: capacity is finite, so lead time matters more here than it would with an agency.",
+    a: "I’m Hami Tahm, based in Toronto, Canada. I run every audit personally. Your agency owns the client relationship and presents the report.",
   },
   {
     q: "How long does an audit take?",
@@ -109,7 +114,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Can you implement the fixes as well?",
-    a: "No, and that is deliberate rather than a gap. The action plan is written so your team, or your client's developer, can execute it without interpreting it. Implementation work has unbounded scope, and taking it on is what stops a specialist being available when you need one.",
+    a: "No. The audit includes a prioritized action plan. If your team needs detailed instructions for individual pages, I can prepare a separate roadmap. Your team or your client’s developer makes the changes.",
   },
 ];
 
@@ -128,7 +133,8 @@ function buildStructuredData() {
       {
         "@type": "Service",
         name: "White-Label AI Visibility Audits for Agencies",
-        serviceType: "White-label AI visibility and answer engine optimization",
+        url: `https://hamitahm.com${SLUG}`,
+        serviceType: "White-label AI visibility audits for agencies (GEO and AEO)",
         areaServed: ["Canada", "United States"],
         provider: { "@id": "https://hamitahm.com/#hami-tahm" },
         audience: { "@type": "Audience", audienceType: "Marketing and SEO agencies" },
@@ -207,7 +213,7 @@ export default function ForAgencies() {
                 maxWidth: "20ch",
               }}
             >
-              Your clients are asking about AI search. Answer them without hiring for it.
+              White-label AI visibility audits for agencies
             </h1>
           </RevealSection>
 
@@ -221,9 +227,10 @@ export default function ForAgencies() {
                 lineHeight: 1.65,
               }}
             >
-              I run AI visibility audits across {AUDIT_PLATFORM_COUNT_WORD} AI platforms and deliver
-              them under your brand. You keep the client, the relationship and the margin. I stay
-              behind the scenes and never appear in front of them.
+              I’m Hami Tahm, an independent consultant in Toronto. I run white-label GEO and AEO
+              audits across {AUDIT_PLATFORM_COUNT_WORD} AI platforms. Start with one client. You get a report
+              under your brand and a prioritized action plan. Your team presents the findings
+              and handles implementation.
             </p>
           </RevealSection>
 
@@ -257,11 +264,11 @@ export default function ForAgencies() {
         <div className="wrap" style={{ maxWidth: 860 }}>
           <RevealSection>
             <SectionLabel number="01" text="What you can sell" />
-            <h2 style={h2Style}>One diagnostic, then a reason to report every month.</h2>
+            <h2 style={h2Style}>What does the first audit include?</h2>
             <p style={{ ...proseStyle, marginTop: 20 }}>
-              The audit is the benchmark. What makes it a service line rather than a one-off is
-              what follows it: a plan your team can bill against, and optional monitoring that
-              gives you something real to put in front of the client each month.
+              Your client can see which questions lead buyers to a competitor, which sources
+              the answer cites and what to change first. You get the underlying evidence, too.
+              A single audit stands on its own, with no monthly commitment.
             </p>
           </RevealSection>
 
@@ -281,15 +288,47 @@ export default function ForAgencies() {
               />
               <OfferCard
                 step="Step 2 (optional)"
-                title="Action Plan"
-                body="The findings turned into page-level work: content structure, entities, structured data, rendering. Written for your team to execute, not to interpret."
+                title="Page-level roadmap"
+                body="If your developers need a detailed brief, I map each priority to specific URLs, content changes and technical tasks in the order your team can tackle them."
               />
               <OfferCard
                 step="Step 3 (optional)"
                 title="Monitoring"
-                body="The same prompt panel re-measured on a fixed term, so month-to-month movement is reported against a baseline rather than guessed at."
+                body="After your team ships the changes, I repeat the same buyer questions and compare the results with the original audit."
               />
             </div>
+          </RevealSection>
+
+          <RevealSection>
+            <section aria-labelledby="agency-example" style={{ marginTop: 36, padding: "clamp(18px, 4vw, 32px)", border: "1px solid var(--line)", borderRadius: 16 }}>
+              <h3 id="agency-example" style={{ ...h2Style, fontSize: "clamp(24px, 3vw, 32px)" }}>
+                “Did the AI mention us?” A real estate example
+              </h3>
+              <p style={{ ...proseStyle, marginTop: 14 }}>
+                On October 13, 2026, I tested ten questions about mortgage and real estate tools
+                using HomeCalc.ca, my own Canadian calculator site. Here’s what an agency could
+                report for two of those questions using the Perplexity Agent API.
+              </p>
+              {agencyExamples.map(({ id, text, perplexity }) => (
+                <div key={id} style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
+                  <p style={{ fontSize: 17, lineHeight: 1.5 }}>“{text}”</p>
+                  <p style={{ color: "var(--accent)", marginTop: 6, lineHeight: 1.6 }}>
+                    HomeCalc cited in <strong>{perplexity.cited}/{perplexity.valid}</strong> answers ·
+                    Named in <strong>{perplexity.named}/{perplexity.valid}</strong>
+                  </p>
+                </div>
+              ))}
+              <p style={{ ...proseStyle, marginTop: 18 }}>
+                For the broker question, I’d first test a short, attributed example showing how
+                a broker uses the calculator. Then I’d repeat the question and check whether
+                HomeCalc appears in the answer text as well as the sources.
+              </p>
+              <p style={{ ...proseStyle, fontSize: 15, marginTop: 14 }}>
+                Across the same two questions, the OpenAI API recorded zero citations for HomeCalc. A mention alone doesn’t establish
+                a recommendation. These checks cover two APIs on one date.{" "}
+                <Link href="/research/#ai-answer-benchmark" style={linkStyle}>Check all ten questions and the raw data</Link>.
+              </p>
+            </section>
           </RevealSection>
         </div>
       </section>

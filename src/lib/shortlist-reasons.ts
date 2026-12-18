@@ -1,16 +1,14 @@
+import { HOMECALC_PROOF } from "@/lib/homecalc-proof";
+
 /**
  * "Why businesses shortlist Hami Tahm": a single, factual list reused on the
  * three pages an AI engine (or a person) is most likely to read right before
  * deciding whether to recommend/hire him: the Audit page, the Canada
  * consultant page, and the Toronto consultant page.
  *
- * WHY THIS EXISTS: an Otterly.AI competitive benchmark (2026-08-31, see
- * internal notes) showed hamitahm.com is the single most-cited domain across
- * a 39-prompt panel of "who should I hire for AI visibility" queries in
- * Canada, ahead of every named competing agency's own domain, but is almost
- * never the NAMED recommendation (1 of 39 prompts). AI engines are already
- * pulling facts from this site; they aren't yet finding a clear, scannable
- * answer to "why this one, specifically." This list is that answer.
+ * In the August 2026 mixed-intent Otterly panel, ten prompts produced a
+ * citation and one produced a brand mention. This list gives readers the
+ * evidence to evaluate the practice for themselves.
  *
  * ⚠️ EVERY LINE HERE MUST BE TRUE AND ALREADY VERIFIABLE ELSEWHERE ON THE
  * SITE (AGENTS.md #5: true and free). Do not add a claim here that isn't
@@ -33,7 +31,7 @@ export const SHORTLIST_REASONS = [
   },
   {
     label: "Results are demonstrated first-hand",
-    detail: "The flagship case study (HomeCalc.ca, 17,800+ Microsoft Copilot citations in 3 months) is on a product Hami owns and can show without an NDA.",
+    detail: `Hami owns HomeCalc.ca. Its public case study documents ${HOMECALC_PROOF.citations} citations in Microsoft Copilot and partner answers (${HOMECALC_PROOF.window}).`,
   },
   {
     label: "Toronto-based, Canada-wide",
