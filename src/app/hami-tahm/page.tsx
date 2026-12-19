@@ -5,7 +5,7 @@ import { RevealSection } from "@/components/Reveal";
 import { HOMECALC_PROOF, HOMECALC_CLAIMS } from "@/lib/homecalc-proof";
 import { QUOTABLE_FACTS } from "@/lib/identity";
 
-const PORTRAIT_SRC = "/images/hami-tahm/hami-tahm-portrait.png";
+import { portrait, portraitUrl, pressMetadata } from "@/lib/press";
 const AUDIT_URL = "/ai-visibility/ai-visibility-audit/";
 const CHECKER_URL = "/ai-visibility/ai-visibility-checker/";
 const CASE_STUDY_URL = "/case-studies/homecalc-ai-visibility/";
@@ -64,19 +64,11 @@ const pillStyle: React.CSSProperties = {
 const META_DESCRIPTION =
   "Hami Tahm, AI visibility consultant in Toronto, helps brands earn citations in Google AI Overviews, ChatGPT, Perplexity, and Gemini. Founder of HomeCalc.ca.";
 
-export const metadata: Metadata = {
-  // `absolute` is required. The root layout applies the template "%s | Hami Tahm", so
-  // a plain string here rendered as "Hami Tahm: AI Visibility Consultant | HamiTahm.com
-  // | Hami Tahm", the name twice in one title. That is the exact keyword-stuffing
-  // pattern search engines have penalised since 2012.
-  title: {
-    absolute: "Hami Tahm: AI Visibility Consultant in Toronto, Canada",
-  },
-  description: META_DESCRIPTION,
-  alternates: {
-    canonical: "https://hamitahm.com/hami-tahm/",
-  },
-};
+export const metadata: Metadata = pressMetadata(
+  "/hami-tahm/",
+  "Hami Tahm: AI Visibility Consultant in Toronto, Canada",
+  META_DESCRIPTION,
+);
 
 /**
  * This page used to redefine the Person with the same @id already declared in
@@ -95,6 +87,8 @@ const structuredData = {
       url: "https://hamitahm.com/hami-tahm/",
       name: "Hami Tahm: AI Visibility Consultant",
       mainEntity: { "@id": "https://hamitahm.com/#hami-tahm" },
+      primaryImageOfPage: portraitUrl,
+      relatedLink: ["https://hamitahm.com/media-kit/", "https://hamitahm.com/speaker/"],
       breadcrumb: { "@id": "https://hamitahm.com/hami-tahm/#breadcrumb" },
     },
     {
@@ -151,10 +145,14 @@ export default function AboutPage() {
                 <p style={{ marginTop: 28, fontSize: "clamp(17px, 2vw, 20px)", color: "var(--muted)", maxWidth: "54ch", lineHeight: 1.65 }}>
                   Hami Tahm is an independent <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)", fontWeight: 500 }}>AI visibility consultant in Canada</Link> and the founder of HomeCalc.ca. He runs GEO and AEO audits from Toronto and publishes his <Link href="/research/" style={{ color: "var(--accent)", fontWeight: 500 }}>research data and methods</Link>. He works with <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses across Toronto and the GTA</Link>, and explains <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>how SEO and AI search fit together</Link> for buyers who still search for an SEO expert. He does not sell SEO delivery or implementation. Every result he publishes is traceable to a <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case study</Link>.
                 </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
+                  <Link href="/media-kit/" className="btn btn-ghost">Media kit →</Link>
+                  <Link href="/speaker/" className="btn btn-ghost">Speaker profile →</Link>
+                </div>
               </div>
               <div className="portrait">
                 <Image
-                  src={PORTRAIT_SRC}
+                  src={portrait.src}
                   alt="Hami Tahm, AI visibility consultant, Toronto, Canada"
                   width={480}
                   height={600}

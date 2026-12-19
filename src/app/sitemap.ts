@@ -54,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/case-studies/nutrition-site-google-ai-features/", priority: 0.8, changeFrequency: "monthly" },
 
     // ── Person + brand pages ─────────────────────────────────────────────
+    { path: "/media-kit/", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/speaker/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/hami-tahm/", priority: 0.85, changeFrequency: "monthly" },
     { path: "/contact/", priority: 0.5, changeFrequency: "monthly" },
     // ── Trust / legal: DELISTED 2026-08-16 ──────────────────────────────
@@ -173,6 +175,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // `priority` and `changeFrequency` are kept for other consumers (Bing/IndexNow),
   // but note Google ignores both; they are not worth arguing about.
   const LAST_MODIFIED: Record<string, string> = {
+    "/hami-tahm/": "2026-12-19",
+    "/media-kit/": "2026-12-19",
+    "/speaker/": "2026-12-19",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.
     "/": "2026-08-31",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.

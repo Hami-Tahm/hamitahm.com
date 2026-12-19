@@ -84,6 +84,9 @@ Hami does not take execution work. He does not implement changes on client sites
 
 ## About and contact
 
+- [Media kit](https://hamitahm.com/media-kit/): Biographies, interview topics, research sources and photo requests.
+- [Speaker profile](https://hamitahm.com/speaker/): AI search talks, workshops and podcast enquiries.
+
 - [Hami Tahm](https://hamitahm.com/hami-tahm/): Bio, background and profiles.
 - [Contact](https://hamitahm.com/contact/): Book a free call. Email: hami@hamitahm.com. Service area: Canada.
 

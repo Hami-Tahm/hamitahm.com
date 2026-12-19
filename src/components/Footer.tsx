@@ -27,6 +27,8 @@ export function Footer() {
           <FooterLink href="https://x.com/hamitahm">X / Twitter</FooterLink>
           {/* Verify this URL if you ever change it: the previous one 404'd. */}
           <FooterLink href="https://www.linkedin.com/in/hami-tahm/">LinkedIn</FooterLink>
+          <FooterLink href="/media-kit/">Media Kit</FooterLink>
+          <FooterLink href="/speaker/">Speaking</FooterLink>
           <FooterLink href="/contact">Contact</FooterLink>
           {/*
             Footer only, and deliberately not in the main navigation (2026-09-28).

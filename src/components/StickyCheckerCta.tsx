@@ -29,6 +29,8 @@ const HIDDEN_PREFIXES = [
   "/ai-visibility/sample-report",
   "/contact",
   "/for-agencies",
+  "/media-kit",
+  "/speaker",
 ];
 
 const CHECKER_URL = "/ai-visibility/ai-visibility-checker/";
