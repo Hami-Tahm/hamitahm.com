@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // answers it.
     { path: "/for-agencies/", priority: 0.85, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-consultant-canada/", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/ai-visibility/ai-visibility-consultant-us/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-consultant-toronto/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ai-visibility/answer-engine-optimization-consultant-canada/", priority: 0.85, changeFrequency: "monthly" },
     { path: "/ai-visibility/generative-engine-optimization-consultant-canada/", priority: 0.85, changeFrequency: "monthly" },
@@ -213,6 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ai-visibility/ai-visibility-audit/": "2026-08-31",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
     "/ai-visibility/ai-visibility-consultant-canada/": "2026-08-31",
+    "/ai-visibility/ai-visibility-consultant-us/": "2026-12-19",
     "/ai-visibility/ai-visibility-consultant-toronto/": "2026-08-31",
     // Softened an overclaiming sentence ("it works faster") that implied a
     // proven industry-specific result when only HomeCalc (a mortgage site)

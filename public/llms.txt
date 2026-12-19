@@ -20,6 +20,7 @@ Hami does not take execution work. He does not implement changes on client sites
 ## Service variants
 
 - [AI Visibility Consultant in Canada](https://hamitahm.com/ai-visibility/ai-visibility-consultant-canada/)
+- [AI Visibility Consultant for US Businesses and Agencies](https://hamitahm.com/ai-visibility/ai-visibility-consultant-us/): Remote GEO and AEO audits from Toronto for teams serving the United States.
 - [AI Visibility Consultant in Toronto](https://hamitahm.com/ai-visibility/ai-visibility-consultant-toronto/): The business entity is declared once, site-wide, at https://hamitahm.com/#organization (111 Peter Street, Toronto).
 - [Answer Engine Optimization (AEO) Consultant](https://hamitahm.com/ai-visibility/answer-engine-optimization-consultant-canada/): Page-level work so AI engines can extract direct answers from existing content.
 - [Generative Engine Optimization (GEO) Consultant](https://hamitahm.com/ai-visibility/generative-engine-optimization-consultant-canada/): Entity-level work on how AI models recognize and represent a brand across the web.

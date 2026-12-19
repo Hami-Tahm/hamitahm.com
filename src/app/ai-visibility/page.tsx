@@ -1115,6 +1115,9 @@ export default function AIVisibilityPage() {
                     </li>
                   ))}
                 </ul>
+                <p style={{ marginTop: 20 }}>
+                  <Link href="/ai-visibility/ai-visibility-consultant-us/" style={{ color: "var(--accent)", textDecoration: "underline" }}>Working in the US? See how I test your market.</Link>
+                </p>
               </div>
               <div
                 style={{

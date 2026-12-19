@@ -247,7 +247,8 @@ export default function ForAgencies() {
               </Link>
             </div>
             <p style={{ marginTop: 18, fontFamily: "var(--mono)", fontSize: 13, color: "var(--muted)" }}>
-              Scope and price confirmed per client on a short call.
+              Scope and price confirmed per client on a short call. {" "}
+              <Link href="/ai-visibility/ai-visibility-consultant-us/" style={linkStyle}>See how I audit a US market</Link>.
             </p>
           </RevealSection>
           <RevealSection delay={0.2}>

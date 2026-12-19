@@ -1,0 +1,25 @@
+.page { padding-block: 26px 36px; }
+.page nav, .example span, .example small { font: 13px/1.55 var(--mono); color: var(--muted); }
+.page nav a, .page p a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.hero, .steps { display: grid; gap: clamp(24px, 4vw, 64px); }
+.hero { grid-template-columns: 1.45fr 1fr; align-items: center; padding-block: clamp(36px, 6vw, 78px); }
+.page h1, .page h2, .page h3, .example blockquote { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.page h1 { font-size: clamp(40px, 5vw, 66px); }
+.page em, .example span { color: var(--accent); }
+.page p { margin-block: 16px; max-width: 68ch; color: var(--muted); }
+.page strong { color: var(--ink); font-weight: 600; }
+.hero > div > p { font-size: clamp(18px, 1.6vw, 20px); margin-block: 24px 30px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.example { border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel); padding: clamp(22px, 3vw, 38px); }
+.example span { letter-spacing: .09em; text-transform: uppercase; }
+.example blockquote { margin-block: 22px; font-size: clamp(28px, 2.6vw, 36px); }
+.page section { padding-block: clamp(35px, 5vw, 58px); border-top: 1px solid var(--line-strong); }
+.page h2 { font-size: clamp(31px, 3.6vw, 44px); margin-bottom: 22px; }
+.steps { grid-template-columns: repeat(3, 1fr); list-style: none; margin-top: 32px; }
+.steps li { padding-top: 20px; border-top: 2px solid var(--accent); }
+.page h3 { font-size: 25px; }
+.page details { border-bottom: 1px solid var(--line); padding-block: 16px; }
+.page summary { cursor: pointer; font-size: 19px; font-weight: 600; }
+@media (max-width: 820px) {
+  .hero, .steps { grid-template-columns: 1fr; }
+}
