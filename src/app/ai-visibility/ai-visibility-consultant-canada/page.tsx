@@ -39,7 +39,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What makes this affordable compared to agencies?",
-    a: "Agency retainers for similar services typically run $2,000–$5,000 per month. This is a one-time audit, scoped to your business and confirmed on a free call. No retainer, no team overhead, no account manager: you work directly with the consultant who runs the audit.",
+    a: "Agencies usually sell AI visibility as a monthly retainer. This is a one-time audit, scoped to your business and confirmed on a free call. No retainer, no team overhead, no account manager: you work directly with the consultant who runs the audit.",
   },
   {
     q: "How is an AI visibility consultant different from an SEO agency?",
@@ -248,7 +248,11 @@ export default function AIVisibilityConsultantCanada() {
               </Link>
               , Canada. He personally runs one-time GEO and AEO audits for businesses
               and agencies. Each report shows which competitors AI recommends, which
-              sources it cites and what your team should fix first. No retainer is required.
+              sources it cites and what your team should fix first. No retainer is required.{" "}
+              <Link href="/ai-visibility/ai-visibility-audit/" style={{ color: "var(--accent)", fontWeight: 500 }}>
+                See what the one-time GEO and AEO audit includes
+              </Link>
+              .
             </p>
           </RevealSection>
 
@@ -561,8 +565,8 @@ export default function AIVisibilityConsultantCanada() {
                   position: "relative",
                 }}
               >
-                Most AI visibility agency retainers in Canada run
-                $2,000&ndash;$5,000 per month. This is a one-time audit by
+                Most AI visibility agencies in Canada sell a monthly retainer.
+                This is a one-time audit by
                 a named consultant, with a public case study and transparent
                 methodology.
               </p>
@@ -944,7 +948,7 @@ export default function AIVisibilityConsultantCanada() {
             >
               Most AI visibility services in Canada are agencies. You sign a
               retainer, meet an account manager, and your strategy is built by a
-              team. Typical pricing runs $2,000&ndash;$5,000 per month, ongoing.
+              team, usually on an ongoing monthly fee.
               That&rsquo;s a different product than what I offer.
             </p>
             <p

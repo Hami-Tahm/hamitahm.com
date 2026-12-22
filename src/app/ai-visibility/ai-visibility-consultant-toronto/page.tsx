@@ -65,7 +65,7 @@ function buildFaqItems() {
   },
   {
     q: "What does an AI visibility consultant in Toronto actually do?",
-    a: "I audit how AI engines (Google AI Overviews, ChatGPT, Gemini, Claude, Bing Copilot, and Perplexity) currently describe, cite, and recommend your business, then fix the gaps. That means structured data, entity consistency, extractable content, and third-party signals, so that when a Toronto customer asks AI for a recommendation in your category, your name is in the answer.",
+    a: "I audit how AI engines (Google AI Overviews, ChatGPT, Gemini, Claude, Bing Copilot, and Perplexity) currently describe, cite, and recommend your business, then give your team a prioritized plan to close the gaps: structured data, entity consistency, extractable content, and third-party signals, so that when a Toronto customer asks AI for a recommendation in your category, your name is in the answer.",
   },
   {
     q: "Do you meet clients in person in Toronto?",
@@ -583,7 +583,7 @@ export default async function AIVisibilityConsultantToronto() {
                   {OFFERS.audit.name}
                 </h3>
                 <p style={{ fontSize: 15, color: "var(--muted)", marginTop: 10, lineHeight: 1.55 }}>
-                  {OFFERS.audit.role}{" "}Flat fee, one-time, delivered in 7 business days.
+                  {OFFERS.audit.role}{" "}One-time, scoped on a free call, usually delivered in 7 business days.
                 </p>
                 <span style={{ display: "inline-block", marginTop: 14, fontFamily: "var(--mono)", fontSize: 12, color: "var(--accent)" }}>
                   Book the audit &rarr;

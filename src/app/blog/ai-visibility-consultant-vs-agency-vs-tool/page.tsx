@@ -689,7 +689,7 @@ function InlineAuditCTA() {
           lineHeight: 1.55,
         }}
       >
-        One consultant, all six major platforms, a flat fee, no retainer to
+        One consultant, all six major platforms, a one-time fee quoted on a free call, no retainer to
         get started.
       </p>
       <Link href={OFFERS.audit.href} className="btn btn-primary">

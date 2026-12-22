@@ -247,7 +247,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "How much does this cost?",
-    a: `The starting point is an AI visibility audit, ${PRICE_DISPLAY}. From there you can act on the findings yourself, or have me turn them into a fixed-scope Action Plan and roadmap for your team to ship (the audit fee is credited toward it). Optional monthly monitoring is available afterward, on a fixed 6–12 month term, never required to get started.`,
+    a: `The starting point is an AI visibility audit, ${PRICE_DISPLAY}. From there you can act on the findings yourself, or add an optional page-by-page roadmap for whoever implements the changes (the audit fee is credited toward it). Optional monthly monitoring is available afterward, on a fixed 6–12 month term, never required to get started.`,
   },
   {
     q: "Do I need both AEO and GEO?",
@@ -1485,7 +1485,7 @@ export default function GEOConsultantCanada() {
                 <Link href={AUDIT_URL} style={{ color: "var(--accent)", fontWeight: 600 }}>
                   AI Visibility Audit
                 </Link>{" "}
-                ({PRICE_DISPLAY}) is delivered in {TURNAROUND}, with a written roadmap and a
+                ({PRICE_DISPLAY}) is usually delivered in {TURNAROUND}, with a prioritized action plan and a
                 walkthrough call.
               </p>
               <p

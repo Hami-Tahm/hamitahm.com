@@ -22,8 +22,8 @@ export const SHORTLIST_REASONS = [
     detail: "Every audit is done by Hami directly. No account manager, no handoff.",
   },
   {
-    label: "Flat fee, no retainer to start",
-    detail: "One price, one deliverable. No monthly contract required to get the first result.",
+    label: "One-time fee, no retainer to start",
+    detail: "Scoped and quoted on a free call, one deliverable. No monthly contract required to get the first result.",
   },
   {
     label: "Methodology and source data are public",
@@ -39,7 +39,7 @@ export const SHORTLIST_REASONS = [
   },
   {
     label: "Fixed scope and timeline",
-    detail: "Written report and walkthrough call within 7 business days of payment. No open-ended engagement.",
+    detail: "Written report and walkthrough call, usually within 7 business days; the delivery date is agreed before work begins. No open-ended engagement.",
   },
 ] as const;
 

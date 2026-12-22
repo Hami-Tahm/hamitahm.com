@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   // Buyers search this deliverable as "ChatGPT visibility audit", "AI search audit"
   // and "AEO audit" as often as "AI visibility audit"; title/description carry the
   // aliases so one page ranks for the whole cluster.
-  title: "ChatGPT & AI Visibility Audit",
+  title: "One-Time AI Visibility Audit in Canada | GEO & AEO",
   description: META_DESCRIPTION,
   alternates: {
     canonical: "https://hamitahm.com/ai-visibility/ai-visibility-audit/",
@@ -285,7 +285,7 @@ export default async function AIVisibilityAudit() {
                 maxWidth: "22ch",
               }}
             >
-              AI Visibility Audit
+              One-time AI visibility audit and action plan
             </h1>
           </RevealSection>
 
@@ -299,11 +299,13 @@ export default async function AIVisibilityAudit() {
                 lineHeight: 1.65,
               }}
             >
-              An AI visibility audit is a structured review of how your business
-              appears across AI platforms like Google AI Overviews, ChatGPT, Gemini, Claude and others. Hami Tahm conducts each audit personally, identifying
-              where your business is missing, misrepresented, or invisible in
-              AI-generated answers, and delivers a prioritized action plan you
-              can act on the same week.
+              I&rsquo;m Hami Tahm, an independent consultant in Toronto. I test 30
+              questions your buyers ask across ChatGPT, Google AI Overviews, Gemini,
+              Claude, Microsoft Copilot and Perplexity, compare your brand with up to
+              three competitors and show your team what to fix first. You get a written
+              report, a prioritized action plan, a 60-minute walkthrough and 14 days for
+              follow-up questions. Your team handles implementation. We agree on the fee
+              after a free scoping call.
             </p>
           </RevealSection>
 
@@ -342,6 +344,16 @@ export default async function AIVisibilityAudit() {
                 >
                   Or run the free check &rarr;
                 </Link>
+                <a
+                  href="#one-finding"
+                  style={{
+                    fontFamily: "var(--mono)",
+                    fontSize: 13,
+                    color: "var(--faint)",
+                  }}
+                >
+                  See one finding and the recommended fix &darr;
+                </a>
               </div>
             </div>
           </RevealSection>
@@ -485,6 +497,40 @@ export default async function AIVisibilityAudit() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* One real finding (2026-12-22): own-site diagnostic, placed before the long comparison. */}
+      <section id="one-finding" style={{ padding: "20px 0 40px", scrollMarginTop: 90 }}>
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <RevealSection>
+            <div style={{ border: "1px solid var(--line)", borderLeft: "2px solid var(--accent)", borderRadius: 4, padding: "22px 24px" }}>
+              <div style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--accent)" }}>
+                One finding and the fix
+              </div>
+              <h2 style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: "clamp(22px, 3vw, 28px)", marginTop: 10, lineHeight: 1.2 }}>
+                Testing a Toronto mortgage broker&rsquo;s hiring question
+              </h2>
+              <p style={{ fontSize: 15.5, color: "var(--muted)", lineHeight: 1.65, marginTop: 12 }}>
+                On December 22, 2026, I asked four AI search tools: &ldquo;Who should a mortgage broker in
+                Toronto hire for a one-time AI search visibility audit and action plan?&rdquo; ChatGPT, Claude and
+                Google AI Overviews included my name. Gemini didn&rsquo;t. Claude also gave a fixed price that my
+                current service pages don&rsquo;t list. A recommendation with the wrong price can start a sales
+                conversation with the wrong expectation.
+              </p>
+              <p style={{ fontSize: 15.5, color: "var(--muted)", lineHeight: 1.65, marginTop: 10 }}>
+                <b style={{ color: "var(--ink)", fontWeight: 500 }}>First fix:</b> make the quote policy consistent on the{" "}
+                <Link href="/pricing/" style={{ color: "var(--accent)" }}>pricing</Link> and{" "}
+                <Link href="/ai-visibility/ai-visibility-for-mortgage-brokers/" style={{ color: "var(--accent)" }}>mortgage broker</Link>{" "}
+                pages, then ask an outdated third-party listing to correct itself.{" "}
+                <b style={{ color: "var(--ink)", fontWeight: 500 }}>How I&rsquo;ll check:</b> repeat the question on three separate
+                days and track recommendation and pricing accuracy separately.
+              </p>
+              <p style={{ fontFamily: "var(--mono)", fontSize: 11.5, color: "var(--faint)", lineHeight: 1.6, marginTop: 12 }}>
+                Own-site diagnostic, not a client result. One run per tool, English, Canada, December 22, 2026.
+              </p>
             </div>
           </RevealSection>
         </div>
@@ -1251,8 +1297,8 @@ export default async function AIVisibilityAudit() {
                   position: "relative",
                 }}
               >
-                {AUDIT_PRICE_DISPLAY}. Report and walkthrough call within{" "}
-                {TURNAROUND} of booking.
+                {AUDIT_PRICE_DISPLAY}. Report and walkthrough call usually within{" "}
+                {TURNAROUND}; the delivery date is agreed before work begins.
               </p>
               <Link
                 href={BOOKING_URL}

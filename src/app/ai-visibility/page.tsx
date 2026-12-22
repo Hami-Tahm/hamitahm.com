@@ -65,7 +65,7 @@ const RESOURCES = [
 const HUB_FAQ = [
   {
     q: "How do I get my business to show up in ChatGPT?",
-    a: "Audit first, then fix the gaps. AI engines cite businesses with clear, consistent, well-structured information across the web. The audit shows what ChatGPT and the other platforms are missing about you, and what to change so you appear in their answers.",
+    a: "Audit first, then your team closes the gaps from a prioritized plan. AI engines cite businesses with clear, consistent, well-structured information across the web. The audit shows what ChatGPT and the other platforms are missing about you, and what to change so you appear in their answers.",
   },
   {
     q: "How do I get recommended by AI?",
@@ -305,7 +305,7 @@ export default function AIVisibilityPage() {
               }}
             >
               When customers ask AI for a business like yours, is it
-              recommending you or your competitor? Find out, then fix it.
+              recommending you or your competitor? Find out, and get a plan your team can ship.
             </p>
           </RevealSection>
 
@@ -381,8 +381,8 @@ export default function AIVisibilityPage() {
                 AI visibility is how accurately and consistently your business appears
                 when people ask Google AI Overviews, ChatGPT, Gemini, Claude, or Copilot to recommend a product or service. Hami Tahm is a
                 Toronto-based AI visibility consultant who audits how those engines
-                describe, cite and recommend Canadian businesses, then fixes
-                the gaps.
+                describe, cite and recommend Canadian businesses, then hands your
+                team a prioritized plan to close the gaps.
               </ShortAnswer>
             </div>
           </RevealSection>

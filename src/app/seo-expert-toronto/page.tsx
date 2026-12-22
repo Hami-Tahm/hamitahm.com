@@ -43,7 +43,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does an SEO expert cost in Toronto?",
-    a: "For the market generally: $100–$250 an hour for experienced freelancers, monthly retainers of $1,500–$5,000 for small businesses and $5,000–$15,000 for mid-market, and project audits from $1,500–$5,000. Those are what other people charge, not what I sell. What I sell is one thing: the AI Visibility Audit, one-time, no retainer, delivered in 7 business days, with an optional action plan afterward. Price is scoped to your business and confirmed on a short, free call.",
+    a: "Market rates vary widely with scope, so compare written quotes rather than headline numbers. What I sell is one thing: the AI Visibility Audit, one-time, no retainer, usually delivered in 7 business days, with an optional action plan afterward. Price is scoped to your business and confirmed on a short, free call.",
   },
   {
     q: "How long does SEO take to produce results in Toronto?",

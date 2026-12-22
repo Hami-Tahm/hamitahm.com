@@ -50,7 +50,7 @@ export default function EngagementFacts({
             "What you receive",
             "A written report, a prioritized change list your team can ship, a 60-minute walkthrough call and 14 days of follow-up questions",
           ],
-          ["Turnaround", "7 business days"],
+          ["Turnaround", "Usually 7 business days; the delivery date is agreed before work begins"],
           ["Price", "Scoped to your business on a free call. No retainer to start"],
         ];
 

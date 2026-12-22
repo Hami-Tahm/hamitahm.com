@@ -65,7 +65,7 @@ function buildTiers() {
       "A short action plan listing what to fix first, ranked by impact and effort",
       "A 60-minute walkthrough call",
       "14 days of follow-up questions",
-      "Delivered within 7 business days of booking",
+      "Usually delivered in 7 business days; the delivery date is agreed before work begins",
     ],
   },
   {
@@ -113,7 +113,7 @@ function buildFaqItems() {
   },
   {
     q: "What does AI SEO or AEO work cost in Canada?",
-    a: "It depends who you ask, because the category has several names (AI SEO, AEO, GEO, LLMO, AI visibility) and pricing models vary widely. Agency retainers for this work in Canada typically run $2,000–$5,000 per month, ongoing. My structure is different: a one-time audit, then an optional fixed-scope action plan, both scoped to your business and confirmed on a call rather than a flat rate that ignores your traffic volume, industry, and site size. You can stop after the audit.",
+    a: "It depends who you ask, because the category has several names (AI SEO, AEO, GEO, LLMO, AI visibility) and pricing models vary widely. Agencies usually sell this work as an ongoing monthly retainer. My structure is different: a one-time audit, then an optional fixed-scope action plan, both scoped to your business and confirmed on a call rather than a flat rate that ignores your traffic volume, industry, and site size. You can stop after the audit.",
   },
   {
     q: "Do you charge a monthly retainer?",
@@ -440,9 +440,8 @@ export default function PricingPage() {
                 lineHeight: 1.65,
               }}
             >
-              Agency retainers for AI visibility work in Canada typically run
-              $2,000&ndash;$5,000 per month, ongoing, roughly
-              $24,000&ndash;$60,000 in a year, usually with an account manager
+              Agencies usually sell AI visibility work as an ongoing monthly
+              retainer, usually with an account manager
               between you and whoever does the work. Here is how the structure
               on this page differs:
             </p>

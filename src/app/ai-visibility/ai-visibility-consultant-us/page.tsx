@@ -26,7 +26,7 @@ const questions = [
   },
   {
     q: "What does an audit cost and when will it be ready?",
-    a: "We agree on the questions, competitors and fee on a free discovery call. Allow seven business days after payment and complete intake for the standard audit. You can start with a single audit and decide later whether you want a detailed roadmap or ongoing monitoring.",
+    a: "We agree on the questions, competitors and fee on a free discovery call. The standard audit usually takes seven business days, and we agree the delivery date before work begins. You can start with a single audit and decide later whether you want a detailed roadmap or ongoing monitoring.",
   },
 ];
 
