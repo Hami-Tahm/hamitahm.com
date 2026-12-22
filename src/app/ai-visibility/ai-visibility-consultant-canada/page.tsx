@@ -640,7 +640,7 @@ export default function AIVisibilityConsultantCanada() {
                   >
                     <li>Not an open-ended retainer</li>
                     <li>Not a subscription you have to remember to cancel</li>
-                    <li>Not gated by a sales call</li>
+                    <li>No commitment before the free scoping call</li>
                   </ul>
                 </div>
               </div>
@@ -998,7 +998,7 @@ export default function AIVisibilityConsultantCanada() {
                 lineHeight: 1.65,
               }}
             >
-              If you want a team and a $30,000+/year retainer, hire an agency. If
+              If you want a team on an ongoing retainer, hire an agency. If
               you want one consultant who has done this work, runs your audit
               personally, and hands you a plan you can execute or hand to a team:
               book the audit.
@@ -1061,7 +1061,7 @@ export default function AIVisibilityConsultantCanada() {
                   Working with me
                 </div>
                 <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
-                  <VsItem marker="&#10003;" color="var(--accent)" text="The person who diagnoses also does the work" />
+                  <VsItem marker="&#10003;" color="var(--accent)" text="The person who diagnoses also writes your plan" />
                   <VsItem marker="&#10003;" color="var(--accent)" text="Fixed-scope, productized engagements" />
                   <VsItem marker="&#10003;" color="var(--accent)" text="Methods I test live on my own products first" />
                   <VsItem marker="&#10003;" color="var(--accent)" text="A small number of clients, real attention" />
@@ -1083,7 +1083,7 @@ export default function AIVisibilityConsultantCanada() {
             <div>
               <EngagementStep
                 n="1"
-                title="Book and pay."
+                title="Scope it on a free call."
                 body={`${PRICE_DISPLAY}. One invoice, confirmed on the call, no retainer.`}
               />
               <EngagementStep
@@ -1094,7 +1094,7 @@ export default function AIVisibilityConsultantCanada() {
               <EngagementStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call within ${TURNAROUND} of payment.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
               />
             </div>
           </RevealSection>
@@ -1111,11 +1111,11 @@ export default function AIVisibilityConsultantCanada() {
           <RevealSection delay={0.06}>
             <div className="deliv">
               <DelivRow text="AI visibility audit across Google AI Overviews, ChatGPT, Gemini, and Perplexity" />
-              <DelivRow text="Answer-engine optimization (AEO) of your key pages" />
+              <DelivRow text="Answer-engine optimization (AEO) review of your key pages" />
               <DelivRow text="Generative engine optimization (GEO) strategy" />
-              <DelivRow text="Entity SEO and structured-data schema markup" />
-              <DelivRow text="Content engineered for AI citation and retrieval" />
-              <DelivRow text="Third-party authority building to reinforce brand signals" />
+              <DelivRow text="Entity and structured-data recommendations" />
+              <DelivRow text="Content changes ranked for AI citation and retrieval" />
+              <DelivRow text="Third-party sources to pursue, ranked by where AI already cites" />
               <DelivRow text="Competitor citation and gap analysis" />
               <DelivRow text={`${WALKTHROUGH_MINUTES}-minute walkthrough call and 14 days of follow-up questions`} />
             </div>

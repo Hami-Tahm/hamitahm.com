@@ -741,7 +741,7 @@ export default function AIVisibilitySaaSCompanies() {
             <div style={{ marginTop: 32 }}>
               <ProcessStep
                 n="1"
-                title="Book and pay."
+                title="Scope it on a free call."
                 body={`${PRICE_DISPLAY}. One invoice, confirmed on the call, no retainer.`}
               />
               <ProcessStep
@@ -752,7 +752,7 @@ export default function AIVisibilitySaaSCompanies() {
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call within ${TURNAROUND} of payment.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
               />
             </div>
           </RevealSection>

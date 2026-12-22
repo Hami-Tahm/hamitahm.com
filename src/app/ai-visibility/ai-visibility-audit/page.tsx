@@ -89,7 +89,7 @@ function buildFaqItems() {
   },
   {
     q: "How long does the audit take?",
-    a: `You receive the written report and a walkthrough call within ${TURNAROUND} of payment.`,
+    a: `You receive the written report and a walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`,
   },
   {
     q: "Which AI platforms are included?",
@@ -980,7 +980,7 @@ export default async function AIVisibilityAudit() {
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call within ${TURNAROUND} of payment.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
               />
             </div>
           </RevealSection>
