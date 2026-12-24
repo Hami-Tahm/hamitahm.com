@@ -4,6 +4,7 @@ import Image from "next/image";
 import { RevealSection } from "@/components/Reveal";
 import { AuthorByline } from "@/components/AuthorByline";
 import { buildBlogSchema } from "@/lib/blog-schema";
+import { cta } from "@/lib/cta";
 import ComparisonTable from "@/components/ComparisonTable";
 
 const SLUG = "peec-vs-profound-vs-airops";
@@ -33,9 +34,9 @@ const SLUG = "peec-vs-profound-vs-airops";
 const ARTICLE_TITLE =
   "Profound vs AirOps vs Peec (2026): Pricing & Best Fit";
 const ARTICLE_DESCRIPTION =
-  "Profound, AirOps and Peec AI compared on published pricing, AI-engine coverage and what each is actually built to do. Every figure read from the vendor's own page and linked, re-verified November 13, 2026.";
+  "Profound, AirOps and Peec AI compared on published pricing, AI-engine coverage and what each is actually built to do. Includes a worked example for checking citation accuracy.";
 const DATE_PUBLISHED = "2026-06-09";
-const DATE_MODIFIED = "2026-11-13";
+const DATE_MODIFIED = "2026-12-24";
 /*
  * 2026-10-02: FULL RE-VERIFICATION, AND THE PAGE WAS WRONG IN WAYS THAT MATTERED.
  *
@@ -100,16 +101,15 @@ const DATE_MODIFIED = "2026-11-13";
  *   - AirOps: Pro "Insights Across 10+ Answer Engines" (was 7+); the homepage no
  *     longer uses the "growth platform for AI search" tagline.
  */
-const DATE_VERIFIED = "2026-11-13";
-const DATE_VERIFIED_HUMAN = "November 13, 2026";
+const DATE_VERIFIED = DATE_MODIFIED;
+const DATE_VERIFIED_HUMAN = "December 24, 2026";
 
 const SRC = {
-  profoundAgencies: "https://www.tryprofound.com/solutions/agencies",
   peec: "https://peec.ai/pricing",
   peecAgencies: "https://peec.ai/pricing-agencies",
   profound: "https://www.tryprofound.com/pricing",
   airops: "https://www.airops.com/pricing",
-  semrush: "https://www.semrush.com/kb/1626-ai-visibility-features",
+  semrush: "https://www.semrush.com/pricing/ai/",
 } as const;
 const AUDIT_URL = "/ai-visibility/ai-visibility-audit/";
 const HUB_URL = "/ai-visibility/";
@@ -121,34 +121,19 @@ const TOOLS_VS_AUDIT_URL = "/blog/ai-visibility-tools-vs-audit/";
 // the reader has to read the capability table to work that out themselves.
 const BEST_FOR_ROWS = [
   {
-    label: "Monitoring only, no content team",
-    peec: "Best fit",
-    profound: "Enterprise only, after a 7-day trial",
-    airops: "Not built for this",
+    label: "Peec AI vs AirOps",
+    choice: "Peec for a weekly citation report. AirOps for a team that also produces and publishes content.",
+    check: "Can the editor turn a missing citation into a brief for the right page?",
   },
   {
-    label: "Feeding a content production workflow",
-    peec: "Recommends actions, does not produce content",
-    profound: "Good fit (AI Marketer, agents)",
-    airops: "Best fit",
+    label: "AirOps vs Profound",
+    choice: "Profound for enterprise monitoring and referral analysis. AirOps for editorial workflows.",
+    check: "Ask both to show the answer, cited URLs and competitor mentions for one buyer question.",
   },
   {
-    label: "Enterprise, multi-brand or multi-market",
-    peec: "Good fit (Enterprise, up to 26 models)",
-    profound: "Good fit (up to 10 engines, agents)",
-    airops: "Good fit, price on request",
-  },
-  {
-    label: "Small budget, self-serve signup",
-    peec: "Best fit ($95/mo, published)",
-    profound: "No self-serve brand plan",
-    airops: "Free start; paid tiers unpublished",
-  },
-  {
-    label: "Agency managing client brands",
-    peec: "Separate agency plans",
-    profound: "Agency Growth (base price not shown) + $399/mo per client workspace",
-    airops: "Not listed on the pricing page",
+    label: "Peec AI vs Profound",
+    choice: "Peec for a published starting price. Profound for a custom tracking plan with marketing agents.",
+    check: "Price the same prompts, markets and engines in both plans.",
   },
 ] as const;
 
@@ -160,28 +145,22 @@ const QUICK_COMPARISON_ROWS = [
     airops: "Connect AI search insights to content production",
   },
   {
-    label: "Engines on the entry plan",
-    peec: "Any 3 of: ChatGPT, Perplexity, AI Overviews, AI Mode, Gemini, Naver AI Briefing, ERNIE, Bing AI Mode (most can be added as paid add-ons, from $30/mo)",
-    profound: "Free trial: ChatGPT, Gemini, AI Overviews for 7 days",
-    airops: "ChatGPT only (Solo)",
+    label: "Published coverage",
+    peec: "Choose 3 on Starter, Pro or Advanced. Up to 26 models on Enterprise.",
+    profound: "Up to 11 answer engines on Enterprise, including Claude, Grok and Google AI Mode.",
+    airops: "10+ answer engines on Pro. Confirm your specific engines before buying.",
   },
   {
-    label: "Engines at the top tier",
-    peec: "Up to 26 on Enterprise (adds API models including Claude, Grok, DeepSeek, Qwen, Mistral, Meta and Exa)",
-    profound: "Up to 10 on Enterprise (ChatGPT, Perplexity, AI Mode, Gemini, DeepSeek, Claude, AI Overviews, Exa, Muse Spark, Qwen)",
-    airops: "10+ on Pro (logos shown: OpenAI, Google, Perplexity, Google AI Studio, Claude, Copilot, Grok)",
+    label: "Brand pricing",
+    peec: "$95 Starter / $245 Pro / $495 Advanced per month, billed monthly. Enterprise is custom.",
+    profound: "Custom Enterprise quote",
+    airops: "Free start offered. Ask for the paid price.",
   },
   {
-    label: "Published price",
-    peec: "$95 Starter / $245 Pro / $495 Advanced per month (15% off annual) · Enterprise custom",
-    profound: "Brands: free trial, then Enterprise custom · Agencies: $399/mo per client workspace (Agency Growth base price not shown)",
-    airops: "Not published: priced on task volume. Free to start",
-  },
-  {
-    label: "Prompts included",
-    peec: "50 / 150 / 350 by tier",
-    profound: "50 on the trial (7 days); Enterprise custom",
-    airops: "Not stated on the pricing page",
+    label: "Prompt allowance",
+    peec: "50 / 150 / 350 on the three self-serve plans",
+    profound: "Custom, with daily tracking",
+    airops: "Ask for the prompt limit separately from the 75,000 production tasks on Pro.",
   },
   {
     label: "Tells you what to fix?",
@@ -191,40 +170,47 @@ const QUICK_COMPARISON_ROWS = [
   },
 ] as const;
 
-// 2026-11-07: added the AirOps-vs-Profound question first. Search Console (28 days to
-// Nov 4) shows ~650 impressions at position 5 to 10 on exactly this question in several
-// phrasings ("is airops or profound better for tracking ai visibility?", "does airops
-// outperform profound in citation visibility?", "which is better airops or profound?")
-// with zero clicks, i.e. answered on the results page. The answer below uses only
-// figures already on this page and verified on DATE_VERIFIED; no accuracy ranking.
+// Visible answers and the FAQ graph share the same dated plan evidence.
 const FAQ_ITEMS = [
   {
-    q: "Is AirOps or Profound better for tracking AI visibility?",
-    a: "It depends on what the data is for. Profound is built around monitoring: up to ten engines on Enterprise, agents that act on what tracking finds, and analytics on AI-referred traffic. Brands now get a free 7-day trial on ChatGPT, Gemini and Google AI Overviews, then an Enterprise contract. AirOps also tracks citations, through Insights (ChatGPT only on Solo, ten or more engines on Pro), but it is built to feed a content production workflow and publishes no plan prices. Pick Profound for monitoring plus agents on an enterprise budget, AirOps if visibility data should drive content production. If you only need tracking at a published price, Peec starts at $95 a month. Figures read from each vendor's pricing page on November 13, 2026.",
+    q: "Peec AI vs AirOps: which is better?",
+    a: "I would choose Peec for a team that already writes its own content and wants a repeatable citation report. Starter includes 50 prompts and three models for $95 a month. Choose AirOps if the same team needs to take a finding through content production and publishing.",
+  },
+  {
+    q: "AirOps vs Profound: which is better for tracking AI visibility?",
+    a: "I would shortlist Profound for enterprise monitoring across markets, especially if you also want to investigate AI referral traffic. AirOps is a better fit when an editor needs to turn the findings into updates inside a publishing workflow. Ask both vendors to demonstrate your target region and language.",
+  },
+  {
+    q: "Does AirOps outperform Profound in citation visibility?",
+    a: "There is no head-to-head accuracy result in this review. To test detection, compare each tool’s recorded citations with the links in its saved answers. To test whether your own site gets cited more often, repeat the same buyer questions before and after a specific change.",
+  },
+  {
+    q: "Which covers more AI models, Profound or AirOps?",
+    a: `As of ${DATE_VERIFIED_HUMAN}, Profound lists up to 11 answer engines on Enterprise and AirOps lists 10+ on Pro. Those ranges overlap. A search product can use several underlying models, so the published counts cannot establish which vendor covers more distinct models.`,
   },
   {
     q: "Is Peec or Profound better for AI visibility tracking?",
-    a: "They are now sold to different buyers. Peec publishes self-serve plans: $95, $245 and $495 a month for 50, 150 and 350 prompts, each tracking three engines you choose, with Enterprise reaching up to 26 models. Profound no longer sells a self-serve plan to brands: you get a free 7-day trial on ChatGPT, Gemini and Google AI Overviews, then an Enterprise contract covering up to ten engines. If you want to start tracking this month at a known price, that is Peec. If you want agents that act on what tracking finds and can negotiate an enterprise contract, look at Profound. Figures read from both pricing pages on November 13, 2026.",
+    a: "Peec makes it easy to budget for a small, fixed set of questions. Profound offers custom daily tracking and marketing agents. Compare quotes on the same set of engines and markets if your team needs more than Peec’s three included models.",
   },
   {
     q: "Does AirOps track AI citations?",
-    a: "Yes, through Insights, and the tier decides the engines. Solo covers ChatGPT only; Pro covers 10+ answer engines, including Google, Perplexity, Claude and Copilot. AirOps still publishes no plan prices: its FAQ says pricing is based on task volume and requirements, and you can start for free. Solo includes 35,000 tasks a month and Pro 100,000. If tracking is all you need, Peec publishes its numbers and you can compare them directly.",
+    a: "Yes. Its Insights product connects answer engine monitoring with content workflows. Ask to see the cited URL and the saved response for one prompt before you commit.",
   },
   {
     q: "What's the cheapest AI visibility tool?",
-    a: "Of the three here, AirOps and Profound both let you start free, but neither publishes the price of what comes after; Peec's cheapest paid plan is $95 a month for three engines. Outside this comparison, Semrush's free plan shows AI mentions, citations and a visibility score, and its AI Visibility toolkit starts at $99 a month. Cheapest and sufficient are different questions: check the engine list and prompt count on the specific tier you would buy, not the headline price.",
+    a: "Peec publishes a $95 monthly Starter plan. AirOps offers a free start and Profound lists custom pricing. Without comparable paid quotes for the same tracking requirements, I cannot name a cheapest option.",
   },
   {
     q: "How much does Profound cost for an agency?",
-    a: "Profound's agency tab is the only place it publishes prices, and only for add-ons: each full client workspace is $399 a month and five extra trial workspaces are $199 a month. Agency Growth itself, which includes 10 pitch workspaces a month for auditing prospects, no longer shows a base price on the page, and Agency Enterprise is custom. Read from Profound's pricing page on November 13, 2026.",
+    a: "The public pricing page lists custom Enterprise pricing. Ask for an itemized quote for active clients, prospect audits and additional workspaces. Older per-client figures may no longer apply.",
   },
   {
     q: "Is Semrush good for tracking AI visibility?",
-    a: "Better than this article used to say. It previously described Semrush as strong for Google AI Overviews but weak for ChatGPT, Perplexity and Gemini; that is out of date. Semrush's AI Visibility toolkit starts at $99/month and covers AI Overviews, AI Mode, ChatGPT, Perplexity and Gemini, with share-of-voice and sentiment tracking and competitor comparison. What decides it is packaging: Google and AI Overviews tracking is on any plan including the free one, while the other engines require Semrush One or the AI Visibility toolkit.",
+    a: "Semrush is worth comparing if you already work there. Its AI Visibility Base plan lists daily tracking for 25 custom prompts. Check whether the engines you need are included for those specific prompts.",
   },
   {
     q: "Do I need a tool or a consultant for AI visibility?",
-    a: "Most businesses need both, in sequence. An audit first: to establish baseline, diagnose the problem, and build a prioritized fix plan. Then a tracking tool: to measure progress after you've implemented changes. Buying a tool before doing an audit gives you data without context; you'll watch a dashboard for months without knowing which numbers to act on.",
+    a: "Use a tracker if your team knows which questions matter and can interpret the results. A one-time audit helps when you need someone to inspect the sources, identify a gap and prioritize changes your team can make.",
   },
 ] as const;
 
@@ -263,8 +249,8 @@ const structuredData = {
 // Previous: "Profound vs AirOps vs Peec AI: published pricing, AI engines covered and
 // what each is built for. Every figure from the vendor's own page, checked Oct 2026."
 const META_DESCRIPTION =
-  "Which is better? Profound for enterprise monitoring, AirOps if AI data should drive content, Peec from $95/mo for tracking. Prices re-checked Nov 13, 2026.";
-// Under ~48 chars so the " | Hami Tahm" suffix still fits a Google title.
+  "Compare AirOps, Profound and Peec AI for citation tracking, engine coverage and content workflows. See December 2026 plan limits and a practical accuracy test.";
+
 // 2026-11-07: led with "AirOps vs Profound" and "which" to match how the question is
 // actually searched (see the FAQ_ITEMS note). Previous: "Profound vs AirOps vs Peec (2026): Pricing".
 const META_TITLE = "AirOps vs Profound vs Peec (2026): Which Fits?";
@@ -372,13 +358,13 @@ export default function PeecVsProfoundVsAirOpsPost() {
                 lineHeight: 1.5,
               }}
             >
-              The two tools buyers compare most, plus the cheapest published
-              alternative: what each one actually measures, and who it fits.
+              Which platform fits your team, what each plan covers and how to
+              check whether a tracker counted the right citations.
             </p>
           </RevealSection>
 
           <RevealSection delay={0.18}>
-            <AuthorByline date="June 9, 2026" readTime="14 min read" />
+            <AuthorByline date="June 9, 2026" readTime="11 min read" />
             <p
               style={{
                 marginTop: 18,
@@ -389,9 +375,8 @@ export default function PeecVsProfoundVsAirOpsPost() {
               }}
             >
               Published June 9, 2026 &middot;{" "}
-              <strong style={{ fontStyle: "normal" }}>Last reviewed: November 2026</strong>
-              {" "}&middot; every price and engine list re-read from the
-              vendors&rsquo; own pages on {DATE_VERIFIED_HUMAN}.
+              <strong style={{ fontStyle: "normal" }}>Reviewed {DATE_VERIFIED_HUMAN}</strong>
+              {" "}&middot; Based on published plans
             </p>
           </RevealSection>
         </div>
@@ -409,59 +394,20 @@ export default function PeecVsProfoundVsAirOpsPost() {
           }}
         >
           <RevealSection>
+            <h2 style={{ ...h3Style, marginTop: 0 }}>Which AI visibility tool should you choose?</h2>
+            <p style={{ marginBottom: 18 }}>
+              For citation tracking on a published budget, I would start with{" "}
+              <strong>Peec AI</strong>. For an enterprise team tracking AI
+              referrals alongside mentions, I would shortlist <strong>Profound</strong>.
+              For editors who want to turn gaps into published updates in one
+              workflow, I would try <strong>AirOps</strong>.
+            </p>
             <BestForTable />
-          </RevealSection>
-
-          <RevealSection>
-            <div
-              style={{
-                background: "var(--panel)",
-                border: "1px solid var(--line-strong)",
-                borderLeft: "3px solid var(--accent)",
-                borderRadius: 10,
-                padding: "24px 26px",
-                margin: "6px 0 36px",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "var(--mono)",
-                  fontSize: 11,
-                  letterSpacing: ".1em",
-                  textTransform: "uppercase",
-                  color: "var(--accent)",
-                  marginBottom: 10,
-                }}
-              >
-                In short
-              </div>
-              <p
-                style={{
-                  fontFamily: "var(--sans)",
-                  fontSize: 16,
-                  color: "var(--ink)",
-                  lineHeight: 1.55,
-                  margin: 0,
-                }}
-              >
-                <strong>Profound</strong>{" "}if you want monitoring plus agents that
-                act on what the tracking finds, analytics on AI-referred traffic to
-                your own site, and you are buying an enterprise contract: it no
-                longer sells a self-serve plan to brands.{" "}
-                <strong>AirOps</strong>{" "}if visibility is the front end of a
-                content production line; it publishes no plan prices, so budget for
-                a conversation. <strong>Peec</strong>{" "}if you want citation and
-                share-of-voice tracking at a published, self-serve price, now with
-                recommended actions on top.
-                <br />
-                <br />
-                Engine coverage is tier-gated on all three, and the gap between the
-                logo row and the plan you would actually buy is the single most
-                expensive detail on this page. On Peec&rsquo;s self-serve plans you
-                pick three engines; most others can be added as paid add-ons,
-                from $30 a month.
-              </p>
-            </div>
+            <p style={{ fontFamily: "var(--sans)", fontSize: 16, lineHeight: 1.6, margin: "0 0 32px" }}>
+              <strong>Which tracks citations more accurately?</strong>{" "}
+              The plan limits cannot answer that.{" "}
+              <a href="#citation-test" style={linkStyle}>Try this check with one saved answer</a>.
+            </p>
           </RevealSection>
 
           <RevealSection delay={0.05}>
@@ -492,16 +438,12 @@ export default function PeecVsProfoundVsAirOpsPost() {
                 From the author
               </div>
               <p style={{ margin: 0 }}>
-                <strong>How this was checked.</strong>{" "}Prices, plan names, prompt
-                counts and engine lists come from each vendor&rsquo;s own pricing
-                page, read on {DATE_VERIFIED_HUMAN} and linked in each section. This
-                is a documentation-based comparison, not a controlled test: I have
-                not run the same prompt set through all three and measured the
-                results against each other, so nothing here ranks them on accuracy.
+                <strong>How I checked the plans.</strong>{" "}I compared the vendors&rsquo;
+                published terms on {DATE_VERIFIED_HUMAN}. I have not run a controlled
+                accuracy test across all three platforms.
               </p>
               <p style={{ margin: "12px 0 0" }}>
-                <strong>Method and sources.</strong>{" "}Each pricing page was read
-                as a visitor sees it, in a browser, on {DATE_VERIFIED_HUMAN}:{" "}
+                Sources include{" "}
                 <a href={SRC.peec} target="_blank" rel="noopener noreferrer" style={linkStyle}>Peec pricing</a>{" "}
                 (and its{" "}
                 <a href={SRC.peecAgencies} target="_blank" rel="noopener noreferrer" style={linkStyle}>agency pricing</a>
@@ -510,9 +452,7 @@ export default function PeecVsProfoundVsAirOpsPost() {
                 (brand and agency tabs),{" "}
                 <a href={SRC.airops} target="_blank" rel="noopener noreferrer" style={linkStyle}>AirOps pricing</a>{" "}
                 and{" "}
-                <a href={SRC.semrush} target="_blank" rel="noopener noreferrer" style={linkStyle}>Semrush&rsquo;s AI Visibility documentation</a>
-                {" "}(a static help page, fetched the same day). Where a vendor stopped stating a number, the number was taken
-                out rather than carried over.
+                <a href={SRC.semrush} target="_blank" rel="noopener noreferrer" style={linkStyle}>Semrush AI Visibility pricing</a>.
               </p>
               <p style={{ margin: "12px 0 0" }}>
                 <strong>Disclosure.</strong>{" "}I take no affiliate commission and no
@@ -526,39 +466,15 @@ export default function PeecVsProfoundVsAirOpsPost() {
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 26 }}>
-              Peec, Profound and AirOps get named together constantly, which
-              suggests they are alternatives to each other. They are not. Peec is
-              citation and share-of-voice tracking at a published, self-serve price.
-              Profound is monitoring plus agents that act on what the monitoring
-              finds, plus analytics on AI-referred traffic to your own site, sold to
-              brands as an enterprise contract. AirOps treats visibility as the front
-              end of a content production line. The expensive mistake is buying the
-              one whose shape does not match the job you actually have. Here&rsquo;s
-              what each one&rsquo;s own pricing and product pages say it does.
+              <strong>Which covers more AI models, Profound or AirOps?</strong>{" "}
+              <a href={SRC.profound} style={linkStyle}>Profound Enterprise</a> lists
+              up to 11 answer engines.{" "}
+              <a href={SRC.airops} style={linkStyle}>AirOps Pro</a> lists 10+.
+              Those ranges overlap, and an answer engine can use several models.
+              Ask whether the exact experience your buyers use is included.
+              For instance, Google AI Mode and Google AI Overviews appear as
+              separate entries on Profound&rsquo;s list.
             </p>
-            <div
-              style={{
-                fontFamily: "var(--sans)",
-                fontSize: 15,
-                color: "var(--muted)",
-                lineHeight: 1.65,
-                margin: "0 0 26px",
-                padding: "14px 18px",
-                border: "1px solid var(--line)",
-                borderRadius: 8,
-              }}
-            >
-              <strong style={{ color: "var(--ink)" }}>Updated {DATE_VERIFIED_HUMAN}.</strong>{" "}
-              Since the October 2 check: Peec put Perplexity back in its
-              self-serve pick list, sells extra models as add-ons, and now
-              reaches up to 26 models on Enterprise. Profound&rsquo;s Enterprise
-              now covers up to ten engines, and its agency tab no longer shows a
-              base price for Agency Growth. AirOps&rsquo; Pro now lists 10+
-              answer engines. Earlier, on October 2, Profound had dropped its
-              $99 Starter and $399 Growth brand plans; brands now get a 7-day
-              trial and then Enterprise. Every figure below was re-read on{" "}
-              {DATE_VERIFIED_HUMAN}.
-            </div>
           </RevealSection>
 
           <RevealSection>
@@ -581,18 +497,14 @@ export default function PeecVsProfoundVsAirOpsPost() {
               answer buyer questions, with visibility, position, sentiment and share
               of voice tracked daily against named competitors. On the self-serve
               plans you choose three engines from ChatGPT, Perplexity, Google AI
-              Mode, Google AI Overviews, Gemini, Naver AI Briefing, ERNIE and Bing
-              AI Mode. Most of those can be added beyond your three as paid
-              add-ons, or come included on Enterprise.
+              Mode, Google AI Overviews, Gemini, Naver AI Briefing, ERNIE, Qwen,
+              Bing AI Mode and Meta AI.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>What changed:</strong>{" "}this section used to
-              say Peec shows the problem but not the fix. Its pricing page now lists
-              gap analysis (sources that name competitors but not you), recommended
-              actions ranked by opportunity, and agent actions generated from your
-              data. Whether those recommendations are any good for your situation is
-              not something a pricing page can tell you, but the claim that it offers
-              none is no longer true.
+              Peec also ranks opportunities and suggests actions. Check a
+              recommendation against the source it flags. A review site that
+              lists your competitor and a competitor&rsquo;s own pricing page call
+              for different responses.
             </p>
             <p style={{ marginBottom: 26 }}>
               <strong style={labelStyle}>Pricing:</strong>{" "}$95 a month Starter (50
@@ -645,70 +557,23 @@ export default function PeecVsProfoundVsAirOpsPost() {
               traffic arriving at your own domain rather than what the engines say.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>The big change:</strong>{" "}until recently
-              Profound sold two self-serve brand plans, a $99 Starter tracking
-              ChatGPT and a $399 Growth plan tracking three engines, and this page
-              was built around them. Both are gone. For brands, Profound&rsquo;s
-              pricing page now offers a free trial (50 prompts run daily for 7 days,
-              on ChatGPT, Gemini and Google AI Overviews, with prompts you cannot
-              customise) and then Enterprise at a custom price. Enterprise covers up
-              to ten engines: ChatGPT, Perplexity, Google AI Mode, Gemini, DeepSeek,
-              Claude, Google AI Overviews, Exa Search, Muse Spark and Qwen. Microsoft
-              Copilot is not on the list.
+              <strong>Coverage.</strong>{" "}The Enterprise plan lists up to 11 answer
+              engines, including ChatGPT, Perplexity, Google AI Mode, Gemini, Grok,
+              DeepSeek, Claude, Google AI Overviews, Exa Search, Muse Spark and Qwen.
+              Confirm the countries and languages in the quote.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>For agencies:</strong>{" "}the agency tab is
-              the only place Profound shows prices, and only for add-ons. Agency
-              Growth includes 10 pitch workspaces a month for auditing prospects;
-              each full client workspace is $399 a month, and five extra trial
-              workspaces are $199 a month. Agency Growth itself no longer shows a
-              base price, and Agency Enterprise is custom.
+              <strong>Pricing.</strong>{" "}Profound retired Starter and Growth for
+              brands in September 2026. Both tabs on its{" "}
+              <a href={SRC.profound} style={linkStyle}>pricing page</a> list custom
+              Enterprise pricing as of {DATE_VERIFIED_HUMAN}. Agencies should
+              request separate costs for prospect audits and ongoing client tracking.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>An earlier correction still stands:</strong>{" "}
-              this article once said Profound covers &ldquo;10+ engines&rdquo; when
-              its own page said up to nine. It now says up to ten, still on
-              Enterprise only. Funding and
-              customer-logo claims that used to sit here were removed too: they were
-              not sourced, and they were never a reason to buy a tool.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Data quality:</strong>{" "}I have no way to
-              rank these three on accuracy, and neither does anyone without running
-              the same prompt set through all three and comparing against a ground
-              truth that does not exist. The earlier version of this page called
-              Profound &ldquo;the strongest&rdquo; on accuracy; that was an
-              impression, not a measurement, so it is gone. What is checkable is on
-              the pricing pages: engines, prompt counts, refresh frequency.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Pricing:</strong>{" "}brands: free 7-day
-              trial, then Enterprise at a custom price. Agencies: $399 a month per
-              client workspace, with no base price shown for Agency Growth, as
-              above.{" "}
-              <a
-                href={SRC.profound}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={linkStyle}
-              >
-                Profound pricing
-              </a>
-              , both tabs, read {DATE_VERIFIED}.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Best for:</strong>{" "}companies ready for an
-              enterprise contract that want tracking, agents that act on it, and
-              analytics on AI-referred traffic in one place; and agencies that want
-              to run prospect audits with published per-client add-on prices.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Verdict:</strong>{" "}for a brand, Profound
-              is now a sales conversation rather than a signup, so it only belongs
-              on your shortlist if you are buying at enterprise scale. For an agency,
-              it is the only one of the three with a published per-client price
-              (the Agency Growth base fee is not shown), which makes it the easiest to
-              cost out per client.
+              <strong>Best fit.</strong>{" "}A team investigating a drop in referrals
+              alongside a change in answer share. Ask to see each metric separately.
+              A visit from an AI assistant tells you someone clicked. Compare that with the number of answers that linked to you,
+              even if you cannot match individual visits to specific answers.
             </p>
           </RevealSection>
 
@@ -725,49 +590,22 @@ export default function PeecVsProfoundVsAirOpsPost() {
               engines, with competitor, sentiment and prompt-volume data alongside.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>What it doesn&rsquo;t track:</strong>{" "}The
-              catch is the tier split, not a price cliff: AirOps publishes no plan
-              prices at all, and its FAQ says pricing is set by task volume and
-              requirements. Solo covers ChatGPT only, for a single user. Pro covers
-              10+ answer engines (the page shows OpenAI, Google, Perplexity, Google
-              AI Studio, Claude, Copilot and Grok) with unlimited seats. If you need
-              anything beyond ChatGPT, Solo will not do it, and since Pro carries no
-              published price, you cannot size that step without talking to sales.
+              <strong>What the plan includes.</strong>{" "}The{" "}
+              <a href={SRC.airops} style={linkStyle}>AirOps pricing page</a> lists
+              Pro and Enterprise. Pro includes insights across 10+ answer engines,
+              75,000 production tasks, one brand kit and unlimited seats. Enterprise
+              offers custom prompt, page and task limits.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Pricing:</strong>{" "}Not published. You can start for free,
-              and AirOps&rsquo; own FAQ states pricing is based on task volume and
-              requirements. Solo includes 35,000 tasks, with overage at $0.025 per
-              task; Pro includes 100,000. Prompt counts for Solo and Pro used to be
-              stated and no longer are, so they have been taken out of this page
-              rather than carried over. The $200 and $2,000 figures this article
-              once quoted appear nowhere on AirOps&rsquo; site and were removed
-              earlier.{" "}
-              <a
-                href={SRC.airops}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={linkStyle}
-              >
-                AirOps pricing
-              </a>
-              , read {DATE_VERIFIED}.
+              <strong>Pricing.</strong>{" "}AirOps offers a free start. I found no
+              published monthly price for Pro. Ask how many tracked questions
+              you get and how many tasks one article refresh consumes. Those
+              allowances measure different things.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Best for:</strong>{" "}Content teams that want
-              to track AI search visibility <em>and</em> use that data to drive
-              content production in one platform. AirOps makes the most sense when
-              you&rsquo;re already running a structured content operation and want
-              to align it with AI search performance, not just see a dashboard.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>Verdict:</strong>{" "}AirOps is the right
-              choice if you need both tracking and content operations in one
-              workflow. If you only need tracking, Solo is too narrow at ChatGPT
-              alone, and Pro is hard to justify unless you are also using the content
-              workflow: you would be paying for a production system to get a
-              dashboard. Of the three, only Peec publishes what brand tracking
-              costs; AirOps and Profound both ask you to talk to sales.
+              <strong>Best fit.</strong>{" "}An editorial team that wants to find a
+              missing citation, brief a writer, review the revision and send it
+              to a content management system.
             </p>
           </RevealSection>
 
@@ -797,26 +635,12 @@ export default function PeecVsProfoundVsAirOpsPost() {
 
             <h3 style={h3Style}>Semrush AI Visibility Toolkit</h3>
             <p style={{ marginBottom: 26 }}>
-              This section used to say Semrush was strong for Google AI Overviews
-              but &ldquo;weak for Perplexity, ChatGPT, or Gemini.&rdquo; That is no
-              longer true and the correction matters, because it was being used to
-              push readers toward the paid tools above. Semrush&rsquo;s AI Visibility
-              toolkit starts at $99/month and covers AI Overviews, AI Mode, ChatGPT,
-              Perplexity and Gemini, with share-of-voice and sentiment tracking,
-              competitor comparison against up to four rivals, and a prompt research
-              database. The free plan surfaces AI mentions, citations and a visibility
-              score.{" "}
-              <a
-                href={SRC.semrush}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={linkStyle}
-              >
-                Semrush&rsquo;s own documentation
-              </a>
-              , read {DATE_VERIFIED}. The real decision point is packaging: Google and
-              AI Overviews tracking is available on any plan including the free one,
-              while the other engines need Semrush One or the AI Visibility toolkit.
+              The{" "}
+              <a href={SRC.semrush} style={linkStyle}>Semrush AI Visibility Base plan</a>{" "}
+              lists $99 per month per domain with annual billing. It includes
+              daily tracking for 25 custom prompts and mentions from ChatGPT,
+              Google AI, Gemini and Perplexity. Ask which engines support your
+              custom prompts before comparing that allowance with Peec&rsquo;s.
             </p>
 
             <h3 style={h3Style}>Gaio.tech</h3>
@@ -834,54 +658,43 @@ export default function PeecVsProfoundVsAirOpsPost() {
           </RevealSection>
 
           <RevealSection delay={0.06}>
-            <h3 style={h3Style}>Profound vs AirOps: which is better?</h3>
+            <h3 style={h3Style}>Peec AI vs AirOps: which is better?</h3>
             <p style={{ marginBottom: 26 }}>
-              For tracking alone, the honest answer is now about how you buy rather
-              than what you get. Peec sells three engines of your choosing from $95
-              a month, self-serve. Profound sells brand tracking only as an
-              Enterprise contract after a 7-day trial, and AirOps prices Pro, the
-              tier with more than ChatGPT, on request. At the top end, Peec&rsquo;s
-              Enterprise reaches up to 26 models, Profound&rsquo;s ten and
-              AirOps&rsquo; Pro 10+.
+              For a team monitoring 40 buyer questions across ChatGPT,
+              Perplexity and Gemini, Peec Starter covers that brief for $95 a
+              month. Adding a fourth model at the listed Starter rate brings
+              the monthly total to $125. I would ask AirOps for a quote if the
+              same team also needs to update and publish product pages.
             </p>
+            <h3 style={h3Style}>AirOps vs Profound: which is better for tracking AI visibility?</h3>
             <p style={{ marginBottom: 26 }}>
-              Profound earns its price somewhere else: Agents that draft and optimise
-              content from what the tracking finds, and Agent Analytics, which
-              measures AI-referred traffic arriving at your own domain. That second
-              one is worth more than an extra engine to most businesses, because it
-              is the only number in this whole category that connects to revenue.
+              My pick for enterprise monitoring is Profound. Ask it to show
+              which competitor gained mentions, which pages earned links and
+              whether referral traffic changed. If the person using the data
+              is an editor, ask AirOps to take the same question from a missing
+              source through to a draft revision. Choose the workflow your team
+              will actually repeat each week.
             </p>
-
-            <h3 style={h3Style}>
-              Profound vs AirOps: monitoring platform or content operation?
+            <h3 id="citation-test" style={{ ...h3Style, scrollMarginTop: 100 }}>
+              Does AirOps outperform Profound in citation visibility?
             </h3>
-            <p style={{ marginBottom: 26 }}>
-              Both go beyond reporting, in opposite directions. Profound starts from
-              monitoring and adds agents that produce content. AirOps starts from a
-              content production system and adds visibility insights to point it. If
-              you already have a content team and want to know what to brief them on,
-              Profound fits. If your bottleneck is producing the content at all,
-              AirOps is built for that and Profound is not.
+            <p style={{ marginBottom: 16 }}>
+              I can&rsquo;t establish that from either plan. To check citation
+              detection during a demo, ask each vendor to open a saved answer
+              to the same question, such as &ldquo;Which Canadian payroll tools
+              support hourly staff?&rdquo;
             </p>
+            <ol style={{ margin: "0 0 20px 24px" }}>
+              <li>Record the engine, market, language and date. Save the answer with its source links.</li>
+              <li>Mark every brand named in the text. Separately list the distinct URLs linked as sources.</li>
+              <li>Compare each dashboard with its own saved answer. Count missed URLs and extra URLs separately.</li>
+            </ol>
             <p style={{ marginBottom: 26 }}>
-              Practical difference when you go to buy: neither publishes a brand price
-              any more. Budgeting for either means a sales conversation, about
-              prompts and engines with Profound (its free trial and Enterprise
-              both include unlimited seats), about task volume with AirOps.
-            </p>
-
-            <h3 style={h3Style}>Peec vs AirOps: tracking only, or tracking plus execution?</h3>
-            <p style={{ marginBottom: 26 }}>
-              This is the cleanest comparison of the three, because the tools barely
-              overlap. Peec tells you where you stand across up to three engines on a
-              self-serve plan and now suggests actions, but it does not produce
-              content. AirOps tracks a narrower set on its entry tier (ChatGPT only
-              on Solo) and spends the rest of the product on producing and
-              publishing content.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              Choose Peec if you have the content capability and need measurement.
-              Choose AirOps if measurement is not the constraint and output is.
+              Suppose an answer links to five pages. The tracker lists four of
+              those and one unrelated URL. Both totals are five, yet the tracker
+              missed one link and added another. Repeat across several prompts
+              and dates. Different answers between runs can change the source
+              list even when both trackers read every link correctly.
             </p>
           </RevealSection>
 
@@ -921,8 +734,7 @@ export default function PeecVsProfoundVsAirOpsPost() {
                 <strong style={labelStyle}>
                   You are an agency costing AI visibility tracking per client
                 </strong>{" "}
-                → Profound Agency Growth has a published per-client price; check
-                Peec&rsquo;s agency plans against it
+                → Compare Peec&rsquo;s agency plans with a Profound quote for the same number of clients
               </li>
               <li style={{ marginBottom: 11 }}>
                 <strong style={labelStyle}>
@@ -949,46 +761,26 @@ export default function PeecVsProfoundVsAirOpsPost() {
           </RevealSection>
 
           <RevealSection>
-            <SectionLabel number="08" text="What none of these tools tell you" />
+            <SectionLabel number="08" text="When to investigate a gap yourself" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 26 }}>
-              Every tool in this comparison has the same fundamental gap: some are
-              more honest about it than others.
+              A source link can count as a win in a dashboard while the answer
+              recommends somebody else. In my{" "}
+              <Link href="/research/#ai-answer-benchmark" style={linkStyle}>October 2026 API study</Link>,
+              the Perplexity Agent API cited my own site, HomeCalc.ca, on all
+              15 runs of one question and named the brand zero times. That is
+              one prompt on one API. It illustrates why I check both columns.
             </p>
             <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>None tell you why you&rsquo;re missing.</strong>{" "}
-              A tracker can show you that a competitor is
-              cited far more often than you, or that you are absent from most of your
-              tracked prompts. Gap reports, including Peec&rsquo;s, go further and
-              show which sources cite competitors and not you. What none of them can
-              settle from outside your site is whether the cause is technical (your
-              pages are not crawlable or render empty), structural (your content is
-              not extraction-ready), or authority-based (nothing outside your site
-              vouches for you).
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>None show you exactly what to change.</strong>{" "}
-              Profound&rsquo;s agents draft content from citation gaps, Peec ranks
-              recommended actions, and AirOps generates optimisation opportunities.
-              None of that replaces a diagnosis of what is actually causing the gap,
-              and the diagnosis is where most of the leverage is.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              <strong style={labelStyle}>
-                What they recommend doesn&rsquo;t know your constraints.
-              </strong>{" "}
-              All three now produce recommendations, so &ldquo;tools only show you
-              data&rdquo; is not true and this page used to overstate it. The
-              narrower, still-true version: a list of forty suggested changes is not
-              a plan until someone knows which three you can actually ship this
-              quarter, with the team and budget you have.
-            </p>
-            <p style={{ marginBottom: 26 }}>
-              Which is also the honest case for buying one of these instead of hiring
-              anyone. If you know what your gap is and just need to watch it move,
-              buy the tool. The diagnosis is what is worth paying a person for.
+              Before you buy another tool, open the source. Is it a page you want
+              buyers to visit? Does the answer describe your offer accurately?
+              If you know what to change, keep tracking those questions. If you
+              need help choosing the first change, see{" "}
+              <Link {...cta("peec-profound-airops", "sample-report", "finding")} href="/ai-visibility/sample-report/#finding" style={linkStyle}>
+                how I prioritize a finding in a sample audit
+              </Link>.
             </p>
           </RevealSection>
 
@@ -1205,10 +997,10 @@ function SectionLabel({ number, text }: { number: string; text: string }) {
 function BestForTable() {
   return (
     <ComparisonTable
-      caption={"At a glance: best fit by situation"}
-      rowHeader="Situation"
-      columns={["Peec", "Profound", "AirOps"]}
-      rows={BEST_FOR_ROWS.map((r) => ({ label: r.label, values: [r.peec, r.profound, r.airops] }))}
+      caption={`Which tool fits the job? Plans checked ${DATE_VERIFIED_HUMAN}`}
+      rowHeader="Comparison"
+      columns={["When to choose each tool", "What to check in a demo"]}
+      rows={BEST_FOR_ROWS.map((r) => ({ label: r.label, values: [r.choice, r.check] }))}
       minWidth={640}
     />
   );

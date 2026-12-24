@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
 import { HOMECALC_PROOF, HOMECALC_LATEST, HOMECALC_LATEST_STAT } from "@/lib/homecalc-proof";
-import { AUDIT_PRICE_DISPLAY, BOOKING_URL } from "@/lib/offers";
+import { AUDIT_PRICE_DISPLAY } from "@/lib/offers";
 import { ShortlistReasons } from "@/components/ShortlistReasons";
 import EngagementFacts from "@/components/EngagementFacts";
 import { cta } from "@/lib/cta";
@@ -267,7 +267,7 @@ export default function AIVisibilityConsultantCanada() {
               }}
             >
               <Link {...cta("canada", "audit", "hero")} href={AUDIT_URL} className="btn btn-primary">
-                Book Your AI Visibility Audit{" "}
+                See the audit and action plan{" "}
                 <span className="arr">&rarr;</span>
               </Link>
               <Link
@@ -649,7 +649,7 @@ export default function AIVisibilityConsultantCanada() {
                 className="btn btn-primary"
                 style={{ marginTop: 32, position: "relative" }}
               >
-                Book Your AI Visibility Audit{" "}
+                See the audit and action plan{" "}
                 <span className="arr">&rarr;</span>
               </Link>
             </div>
@@ -915,8 +915,8 @@ export default function AIVisibilityConsultantCanada() {
             >
               {(
                 [
-                  ["Independent consultant", "One person runs the prompts, writes the report and walks you through it. One-time, no retainer.", "You want one accountable person and a plan your team can ship."],
-                  ["Agency", "A team on a monthly retainer, usually bundling AI visibility with SEO and content.", "You need several channels run by one team, ongoing."],
+                  ["Independent consultant", "I test 30 agreed buyer questions across six engines and walk you through a one-time action plan.", "You want one accountable person and a plan your team can ship."],
+                  ["Agency", "A team can combine analysis, content production and technical changes under one contract.", "You need several channels run by one team, ongoing."],
                   ["Self-serve tool", "A dashboard that tracks mentions and citations. You interpret the data yourself.", "You already know what to fix and want to track it over time."],
                 ] as const
               ).map(([title, what, fit]) => (
@@ -946,69 +946,28 @@ export default function AIVisibilityConsultantCanada() {
                 lineHeight: 1.65,
               }}
             >
-              Most AI visibility services in Canada are agencies. You sign a
-              retainer, meet an account manager, and your strategy is built by a
-              team, usually on an ongoing monthly fee.
-              That&rsquo;s a different product than what I offer.
+              Ask each provider to show you one buyer question, the answer, and the
+              first change they would recommend. For a Toronto mortgage broker,
+              &ldquo;Which brokers help self-employed buyers in Toronto?&rdquo; is
+              a useful test. A link to a calculator and a recommendation to call a
+              broker are two different outcomes.
             </p>
-            <p
-              style={{
-                marginTop: 18,
-                fontSize: "clamp(17px, 2vw, 19px)",
-                color: "var(--muted)",
-                lineHeight: 1.65,
-              }}
-            >
-              Working with me means:
-            </p>
-            <ul
-              style={{
-                marginTop: 16,
-                paddingLeft: 0,
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                gap: 12,
-                fontSize: 16,
-                color: "var(--muted)",
-                lineHeight: 1.55,
-              }}
-            >
-              <li>
-                The same person runs the audit, writes the report, and delivers
-                the walkthrough call
-              </li>
-              <li>
-                {PRICE_DISPLAY}, one-time: no retainer to get started, and
-                nothing open-ended
-              </li>
-              <li>
-                Public, named case study (HomeCalc.ca): verifiable proof
-              </li>
-              <li>
-                Transparent methodology: documented and delivered to you,
-                not held internally
-              </li>
-            </ul>
-            <p
-              style={{
-                marginTop: 22,
-                fontSize: "clamp(17px, 2vw, 19px)",
-                color: "var(--muted)",
-                lineHeight: 1.65,
-              }}
-            >
-              If you want a team on an ongoing retainer, hire an agency. If
-              you want one consultant who has done this work, runs your audit
-              personally, and hands you a plan you can execute or hand to a team:
-              book the audit.
+            <p style={{ marginTop: 16, fontSize: 16, lineHeight: 1.65, color: "var(--muted)" }}>
+              If your team already knows which page to change, a tracker can follow
+              the results. If you need help deciding where to start, I review the
+              cited pages, compare them with yours and rank the changes your team
+              can make.{" "}
+              <Link {...cta("canada", "sample-report", "comparison")}
+                href="/ai-visibility/sample-report/#finding" style={{ color: "var(--accent)", fontWeight: 500 }}>
+                See how I turn a finding into a recommendation on my own site
+              </Link>.
             </p>
             <Link {...cta("canada", "audit", "comparison")}
               href={AUDIT_URL}
               className="btn btn-primary"
               style={{ marginTop: 28 }}
             >
-              Book Your AI Visibility Audit{" "}
+              See the audit and action plan{" "}
               <span className="arr">&rarr;</span>
             </Link>
           </RevealSection>
@@ -1094,7 +1053,7 @@ export default function AIVisibilityConsultantCanada() {
               <EngagementStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
               />
             </div>
           </RevealSection>
@@ -1241,7 +1200,7 @@ export default function AIVisibilityConsultantCanada() {
                 className="btn btn-primary"
                 style={{ marginTop: 30, position: "relative" }}
               >
-                Book Your AI Visibility Audit{" "}
+                See the audit and action plan{" "}
                 <span className="arr">&rarr;</span>
               </Link>
             </div>

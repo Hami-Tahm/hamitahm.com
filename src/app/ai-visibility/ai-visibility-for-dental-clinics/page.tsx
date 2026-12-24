@@ -144,7 +144,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "Who helps Canadian dental clinics get recommended by ChatGPT?",
-    a: "A small number of specialists work on this specifically, alongside general marketing agencies that added it to an existing SEO package. I don't have a dental-specific case study yet, only a demonstrated result on a different kind of site (HomeCalc.ca, a mortgage calculator), so treat that as a general method shown to work elsewhere, not proof for dental specifically. What I do offer is a flat-fee, one-time audit built around the exact patient questions AI engines answer, no retainer, delivered in 7 business days.",
+    a: "A small number of specialists work on this specifically, alongside general marketing agencies that added it to an existing SEO package. I don't have a dental-specific case study yet, only a demonstrated result on a different kind of site (HomeCalc.ca, a mortgage calculator), so treat that as a general method shown to work elsewhere, not proof for dental specifically. I quote after a free call for a one-time audit built around your patients’ questions. Delivery usually takes 7 business days. We agree on the date before work starts. No retainer is required.",
   },
   {
     q: "Do AI tools actually recommend dental clinics to patients?",
@@ -753,7 +753,7 @@ export default function AIVisibilityDentalClinics() {
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
               />
             </div>
           </RevealSection>
@@ -949,8 +949,8 @@ export default function AIVisibilityDentalClinics() {
                   position: "relative",
                 }}
               >
-                {PRICE_DISPLAY}. Report and walkthrough call within{" "}
-                {TURNAROUND}.
+                {PRICE_DISPLAY}. The report and walkthrough usually take{" "}
+                {TURNAROUND}. We agree on a delivery date before work begins.
               </p>
               <Link
                 href={AUDIT_URL}

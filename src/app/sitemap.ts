@@ -184,9 +184,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Hub stat now reads LATEST_QUARTER (Jul-Sep 2026), 2026-10-03.
     "/ai-visibility/": "2026-10-03",
     "/ai-visibility/answer-engine-optimization-consultant-canada/": "2026-08-11",
-    "/ai-visibility/generative-engine-optimization-consultant-canada/": "2026-08-11",
+    "/ai-visibility/generative-engine-optimization-consultant-canada/": "2026-12-24",
     // Full pricing re-verification and accuracy-claim removals, 2026-10-02.
-    "/blog/peec-vs-profound-vs-airops/": "2026-11-13",
+    "/blog/peec-vs-profound-vs-airops/": "2026-12-24",
     "/blog/homecalc-ai-search-mortgage-ranking/": "2026-08-31",
     "/blog/hamitahm-ai-visibility-benchmark/": "2026-08-31",
     "/blog/homecalc-scrunch-citation-mention-gap/": "2026-09-07",
@@ -216,16 +216,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/methodology/": "2026-08-09",
     // Metadata switched from a hardcoded CAD title to generateMetadata() so
     // it matches the visitor's real currency, same as the body already did.
-    "/ai-visibility/ai-visibility-audit/": "2026-08-31",
+    "/ai-visibility/ai-visibility-audit/": "2026-12-24",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
-    "/ai-visibility/ai-visibility-consultant-canada/": "2026-08-31",
+    "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-24",
     "/ai-visibility/ai-visibility-consultant-us/": "2026-12-19",
     "/ai-visibility/ai-visibility-consultant-toronto/": "2026-08-31",
     // Softened an overclaiming sentence ("it works faster") that implied a
     // proven industry-specific result when only HomeCalc (a mortgage site)
     // has actually been measured. 2026-08-31.
-    "/ai-visibility/ai-visibility-for-dental-clinics/": "2026-08-31",
-    "/ai-visibility/ai-visibility-for-healthcare-clinics/": "2026-08-31",
+    "/ai-visibility/ai-visibility-for-dental-clinics/": "2026-12-24",
+    "/ai-visibility/ai-visibility-for-mortgage-brokers/": "2026-12-24",
+    "/ai-visibility/ai-visibility-for-saas-companies/": "2026-12-24",
+    "/ai-visibility/ai-visibility-for-healthcare-clinics/": "2026-12-24",
   };
 
   return entries.map(({ path, priority, changeFrequency }) => ({

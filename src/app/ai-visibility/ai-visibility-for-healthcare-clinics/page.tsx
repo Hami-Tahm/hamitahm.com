@@ -754,7 +754,7 @@ export default function AIVisibilityHealthcareClinics() {
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
               />
             </div>
           </RevealSection>
@@ -967,8 +967,8 @@ export default function AIVisibilityHealthcareClinics() {
                   position: "relative",
                 }}
               >
-                {PRICE_DISPLAY}. Report and walkthrough call within{" "}
-                {TURNAROUND}.
+                {PRICE_DISPLAY}. The report and walkthrough usually take{" "}
+                {TURNAROUND}. We agree on a delivery date before work begins.
               </p>
               <Link
                 href={AUDIT_URL}

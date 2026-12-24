@@ -4,6 +4,8 @@ import { RevealSection } from "@/components/Reveal";
 import { HOMECALC_PROOF, HOMECALC_CLAIMS, HOMECALC_HEADLINE_STAT } from "@/lib/homecalc-proof";
 import { AUDIT_PLATFORMS, AUDIT_PRICE_DISPLAY } from "@/lib/offers";
 import { BENCHMARK } from "@/lib/homecalc-benchmark-2026-10";
+import { cta } from "@/lib/cta";
+import { API_BENCHMARK as AB } from "@/lib/ai-answer-benchmark-2026-10";
 import FreeCheckFunnel from "@/components/FreeCheckFunnel";
 
 /**
@@ -94,16 +96,16 @@ export const metadata: Metadata = {
 
 const CONSULTANT_WORK = [
   {
-    title: "Entity signal building",
-    body: "Making it unambiguous who you are, what you sell and where: consistent organization details, authoritative profiles, structured information on your own site, and independently verifiable references. Inconsistent entity information is one of several reasons a brand goes missing from answers; the audit tells you whether it is yours. Wikidata only comes into it where an entity genuinely meets the notability bar.",
+    title: "Business information review",
+    body: "I check how clearly sources describe who you are, what you sell and where you work. I look for consistent organization details, authoritative profiles, structured information on your own site, and independently verifiable references. Inconsistent entity information is one of several reasons a brand goes missing from answers; the audit tells you whether it is yours. Wikidata only comes into it where an entity genuinely meets the notability bar.",
   },
   {
-    title: "Citation authority development",
-    body: "Earning coverage on sources you do not control. A claim only you make is weaker evidence than one others repeat, and independent references improve corroboration, discovery and credibility. Treat that as sound reasoning rather than a measured weighting: no engine publishes how it scores third-party sources.",
+    title: "Independent source review",
+    body: "I identify independent sources that mention competitors and flag relevant opportunities for your team. A claim only you make is weaker evidence than one others repeat, and independent references improve corroboration, discovery and credibility. Treat that as sound reasoning rather than a measured weighting: no engine publishes how it scores third-party sources.",
   },
   {
     title: "Content structure for generative AI",
-    body: "Restructuring how your core content is organized so generative AI systems can synthesize it into responses. This is different from formatting for extraction: GEO content structure focuses on clear claims, source attribution, and contextual completeness so an AI model can build an answer around your information rather than around a competitor's.",
+    body: "I review whether your key pages give a complete answer to a buyer’s question. This is different from formatting for extraction: GEO content structure focuses on clear claims, source attribution, and contextual completeness so an AI model can build an answer around your information rather than around a competitor's.",
   },
   {
     title: "Platform-specific strategy",
@@ -126,7 +128,7 @@ const COMPARISON_ROWS = [
     "Who builds the strategy",
     "Hami Tahm, personally",
     "Account manager and team",
-    "No one: software shows data only",
+    "Your team interprets the results and chooses what to change",
   ],
   // ⚠️ This table used to assert that agencies "rarely publish proof", use a
   // "templated approach", and that software companies have "no case studies".
@@ -141,7 +143,7 @@ const COMPARISON_ROWS = [
   ],
   [
     "Deliverable",
-    "Written audit, action plan, implementation support",
+    "One-time audit and prioritized action plan for your team",
     "Ongoing programme of work",
     "Dashboard and alerts",
   ],
@@ -179,8 +181,8 @@ const PROCESS_STEPS = [
     body: "A prioritized plan to build the right entity signals, citation authority, and content structure for your specific business.",
   },
   {
-    title: "Implementation and citation monitoring",
-    body: "Your team executes the plan; I monitor citation lift across platforms and adjust.",
+    title: "Implementation and optional monitoring",
+    body: "Your team makes the changes. If you choose monitoring, I repeat the checks and report what moved.",
   },
 ] as const;
 
@@ -231,7 +233,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "Who offers AEO and GEO consulting for businesses in Canada?",
-    a: "A handful of Canadian agencies list AEO or GEO as a service, usually bundled into a broader SEO or digital-marketing retainer. I offer it as a standalone engagement: one flat-fee audit, one prioritized action plan, no retainer to get started. Whether a specialist consultant or a full-service agency is the better fit depends on whether you want this one problem solved directly or folded into everything else you're already paying an agency for.",
+    a: "A handful of Canadian agencies list AEO or GEO as a service, usually bundled into a broader SEO or digital-marketing retainer. I offer a one-time audit and prioritized action plan. I quote after a free call. No retainer is required. Whether a specialist consultant or a full-service agency is the better fit depends on whether you want this one problem solved directly or folded into everything else you're already paying an agency for.",
   },
   {
     q: "What is generative AI visibility software, and do I need a consultant instead?",
@@ -243,7 +245,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "What do I receive when working with a GEO consultant?",
-    a: "A written audit covering each AI model, an entity signal gap analysis, a prioritized GEO action plan, platform-specific recommendations, and direct support during implementation. The audit is the entry point.",
+    a: "I deliver a baseline across six AI engines, a comparison with your competitors, a prioritized GEO action plan and a walkthrough. Your team implements the changes. A detailed page-by-page roadmap and ongoing monitoring are optional.",
   },
   {
     q: "How much does this cost?",
@@ -461,9 +463,17 @@ export default function GEOConsultantCanada() {
               personally across {AUDIT_PLATFORMS.length} AI engines and hand you a
               written plan your own team can ship.
             </p>
-            <p style={{ marginTop: 14, fontSize: 15, color: "var(--faint)", lineHeight: 1.6 }}>
-              GEO here means generative engine optimization: how your business
-              shows up in AI-generated answers. It is not geology, geomatics or GIS.
+            <p style={{ marginTop: 14, fontSize: 15, color: "var(--muted)", lineHeight: 1.6 }}>
+              <b style={{ color: "var(--ink)" }}>When is a tracking tool enough?</b>{" "}
+              If your team can explain a change in citations and decide what to
+              do next, keep tracking. If citations look healthy but buyers rarely
+              see your name, check the underlying answers. On October 13, 2026,
+              the Perplexity Agent API cited HomeCalc.ca, my own site, in{" "}
+              {AB.example.cited} of {AB.example.runs} answers to one calculator
+              question. It named HomeCalc in {AB.example.named}.{" "}
+              <Link href="/research/#ai-answer-benchmark" style={{ color: "var(--accent)" }}>
+                Inspect question {AB.example.promptId} and the raw results
+              </Link>.
             </p>
             <ul
               style={{
@@ -1152,10 +1162,14 @@ export default function GEOConsultantCanada() {
               rows={COMPARISON_ROWS}
             />
             <p style={{ marginTop: 24, fontSize: 15, color: "var(--muted)" }}>
-              Software is useful for monitoring your citation patterns over time.
-              Agencies make sense at scale. A consultant makes sense when you want
-              one person to look at why AI models aren&rsquo;t citing your business
-              specifically, and build the entity strategy to change that.
+              If a competitor gets recommended while your page gets the citation,
+              check which source the answer uses to describe the competitor.
+              I use that evidence to decide whether to start with your service
+              page or an independent listing.{" "}
+              <Link {...cta("geo-canada", "sample-report", "comparison")}
+                href="/ai-visibility/sample-report/#finding" style={{ color: "var(--accent)", fontWeight: 500 }}>
+                See a prioritized finding in the sample audit
+              </Link>.
             </p>
             <p style={{ marginTop: 12, fontSize: 15, color: "var(--muted)" }}>
               For software comparisons:{" "}
@@ -1485,8 +1499,8 @@ export default function GEOConsultantCanada() {
                 <Link href={AUDIT_URL} style={{ color: "var(--accent)", fontWeight: 600 }}>
                   AI Visibility Audit
                 </Link>{" "}
-                ({PRICE_DISPLAY}) is usually delivered in {TURNAROUND}, with a prioritized action plan and a
-                walkthrough call.
+                includes a prioritized action plan and a walkthrough. Delivery usually takes{" "}
+                {TURNAROUND}. We agree on the price after a free call and set the delivery date before work begins.
               </p>
               <p
                 style={{

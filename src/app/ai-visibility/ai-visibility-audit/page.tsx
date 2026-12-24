@@ -1,3 +1,5 @@
+import { cta } from "@/lib/cta";
+import { COMMERCIAL_REALITY, SITES, STUDY } from "@/lib/citation-study";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
@@ -76,7 +78,7 @@ function buildFaqItems() {
     // CIT-07 (2026-11-10): prompt 8 "who can audit my ChatGPT visibility" was a
     // consistent miss. Answer the question as asked, then say who I am.
     q: "Who can audit my ChatGPT visibility?",
-    a: "Three kinds of provider: an independent consultant, an agency, or a self-serve tracking tool. A consultant runs the prompts personally and hands you a written plan; an agency usually bundles the audit into a monthly retainer; a tool gives you a dashboard and leaves the interpretation to you. I am Hami Tahm, an independent AI visibility consultant in Toronto. I run each audit myself across ChatGPT, Google AI Overviews, Gemini, Claude, Microsoft Copilot and Perplexity, test 30 buyer prompts for your business, and deliver a written report and walkthrough within 7 business days. You can read a full sample report before booking, or start with the free AI Visibility Checker.",
+    a: "Three kinds of provider: an independent consultant, an agency, or a self-serve tracking tool. A consultant runs the prompts personally and hands you a written plan; an agency usually bundles the audit into a monthly retainer; a tool gives you a dashboard and leaves the interpretation to you. I am Hami Tahm, an independent AI visibility consultant in Toronto. I run each audit myself across ChatGPT, Google AI Overviews, Gemini, Claude, Microsoft Copilot and Perplexity, test 30 buyer prompts for your business, and deliver a written report and walkthrough. Delivery usually takes 7 business days. We agree on the date before work starts. You can read a full sample report before booking, or start with the free AI Visibility Checker.",
   },
   {
     // Alias-capture FAQ: same deliverable, four search phrasings.
@@ -89,7 +91,7 @@ function buildFaqItems() {
   },
   {
     q: "How long does the audit take?",
-    a: `You receive the written report and a walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`,
+    a: `You receive the written report and a walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`,
   },
   {
     q: "Which AI platforms are included?",
@@ -112,32 +114,11 @@ function buildFaqItems() {
 
 function buildComparisonRows() {
   return [
-  ["Who runs it", "Hami Tahm, personally", "Account manager and junior team", "Algorithm, no human review"],
-  [
-    "Methodology transparency",
-    "Documented and delivered to you",
-    "Held internally, rarely shared",
-    "Generic dashboard rules",
-  ],
-  [
-    "Deliverable customization",
-    "Built for your business",
-    "Templated across clients",
-    "Same output for everyone",
-  ],
-  ["Pricing", "Scoped to your business, confirmed on a call", "Retainer or quote on request", "Monthly subscription"],
-  [
-    "Best when",
-    "You want one accountable person and a plan your team can ship",
-    "You need several channels run by one team on an ongoing retainer",
-    "You already know what to fix and want to track it over time",
-  ],
-  [
-    "Case study access",
-    "Public case study on my own site (HomeCalc.ca)",
-    "Rarely public",
-    "None",
-  ],
+    ["Who reviews the answers", "Hami Tahm, personally", "The team assigned to your account", "Your team, using the tool’s reports"],
+    ["What you get", "30 agreed questions across six engines, competitor comparisons and a prioritized plan", "Analysis and the services covered by your contract", "Recurring measurements, with alerts or suggestions depending on the plan"],
+    ["Who makes changes", "Your team, after a walkthrough with me", "The agency if your scope includes execution", "Your team or an implementation partner"],
+    ["What to check first", "Can you trace each recommendation back to a buyer question?", "Who will deliver each change, and when?", "Can you inspect the answers and sources for your target market?"],
+    ["Pricing", "One-time quote after a free call", "Project fee or retainer", "Subscription based on usage or plan"],
   ] as const;
 }
 
@@ -769,8 +750,9 @@ export default async function AIVisibilityAudit() {
                 lineHeight: 1.65,
               }}
             >
-              Three ways to audit your AI visibility. Here&rsquo;s how they
-              actually compare.
+              Choose a tracking tool if you know what to measure and have someone to act on it.
+              Choose a one-time audit if your team needs a starting point. Consider an agency
+              if you need someone to make the changes too.
             </p>
           </RevealSection>
 
@@ -809,10 +791,7 @@ export default async function AIVisibilityAudit() {
                         color: "var(--ink)",
                       }}
                     >
-                      Agency{" "}
-                      <span style={{ fontWeight: 400, color: "var(--faint)" }}>
-                        (e.g. Level Agency, AI Search Engineers)
-                      </span>
+                      Agency
                     </th>
                     <th
                       style={{
@@ -822,10 +801,7 @@ export default async function AIVisibilityAudit() {
                         color: "var(--ink)",
                       }}
                     >
-                      DIY Tool{" "}
-                      <span style={{ fontWeight: 400, color: "var(--faint)" }}>
-                        (e.g. LLMClicks.ai)
-                      </span>
+                      DIY Tool
                     </th>
                   </tr>
                 </thead>
@@ -879,8 +855,8 @@ export default async function AIVisibilityAudit() {
               {(
                 [
                   ["Hami Tahm (Consultant)", 1],
-                  ["Agency (e.g. Level Agency, AI Search Engineers)", 2],
-                  ["DIY Tool (e.g. LLMClicks.ai)", 3],
+                  ["Agency", 2],
+                  ["DIY Tool", 3],
                 ] as const
               ).map(([title, col]) => (
                 <div
@@ -929,7 +905,17 @@ export default async function AIVisibilityAudit() {
             </div>
 
             <p style={{ marginTop: 24, fontSize: 15, color: "var(--muted)" }}>
-              Want the longer breakdown?{" "}
+              On my own site, Bing reported {SITES.hamitahm.citations} AI citations
+              from {STUDY.windowStart} to {STUDY.windowEnd}. Only{" "}
+              {COMMERCIAL_REALITY.moneyPageCitations} went to the AI visibility service page.
+              The first task is to check which buyer questions lead to that page.{" "}
+              <Link {...cta("audit", "sample-report", "comparison")}
+                href="/ai-visibility/sample-report/#finding" style={{ color: "var(--accent)", fontWeight: 500 }}>
+                See how I diagnosed the gap
+              </Link>.
+            </p>
+            <p style={{ marginTop: 16, fontSize: 15, color: "var(--muted)" }}>
+              More on choosing a provider &middot;{" "}
               <Link
                 href="/blog/ai-visibility-consultant-vs-agency-vs-tool/"
                 style={{ color: "var(--accent)", fontWeight: 500 }}
@@ -980,7 +966,7 @@ export default async function AIVisibilityAudit() {
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
               />
             </div>
           </RevealSection>
@@ -1298,7 +1284,7 @@ export default async function AIVisibilityAudit() {
                 }}
               >
                 {AUDIT_PRICE_DISPLAY}. Report and walkthrough call usually within{" "}
-                {TURNAROUND}; the delivery date is agreed before work begins.
+                {TURNAROUND}. We agree on the delivery date before work begins.
               </p>
               <Link
                 href={BOOKING_URL}

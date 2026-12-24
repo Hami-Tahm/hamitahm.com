@@ -132,7 +132,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "Who helps Canadian SaaS companies improve their visibility in AI search?",
-    a: "Mostly generalist agencies that added AI search as a line item to an existing SEO or content retainer, plus a few AEO/GEO specialists. I don't have a dedicated SaaS case study yet, only a demonstrated result on a different kind of site (HomeCalc.ca, a mortgage calculator). What I do offer is a flat-fee, one-time audit built around how AI engines answer 'best [category] tool' and '[competitor] alternatives' queries, which applies directly to SaaS comparison shopping even without a SaaS-specific proof point yet.",
+    a: "Mostly generalist agencies that added AI search as a line item to an existing SEO or content retainer, plus a few AEO/GEO specialists. I don't have a dedicated SaaS case study yet, only a demonstrated result on a different kind of site (HomeCalc.ca, a mortgage calculator). I quote after a free call for a one-time audit of how AI engines answer 'best [category] tool' and '[competitor] alternatives' queries, which applies directly to SaaS comparison shopping even without a SaaS-specific proof point yet.",
   },
   {
     q: "Do B2B buyers actually use AI tools to research software?",
@@ -752,7 +752,7 @@ export default function AIVisibilitySaaSCompanies() {
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}; the delivery date is agreed before work begins.`}
+                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
               />
             </div>
           </RevealSection>
@@ -949,8 +949,8 @@ export default function AIVisibilitySaaSCompanies() {
                   position: "relative",
                 }}
               >
-                {PRICE_DISPLAY}. Report and walkthrough call within{" "}
-                {TURNAROUND}.
+                {PRICE_DISPLAY}. The report and walkthrough usually take{" "}
+                {TURNAROUND}. We agree on a delivery date before work begins.
               </p>
               <Link
                 href={AUDIT_URL}
