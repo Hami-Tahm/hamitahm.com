@@ -103,11 +103,11 @@ function buildFaqItems() {
   },
   {
     q: "What happens after I receive the report?",
-    a: "You have 14 days of follow-up access: questions, clarifications, prioritization help. After that, if you want the findings turned into a page-level action plan and roadmap your team can work from, that's the fixed-scope Action Plan, and the audit fee is credited toward it. I don't take execution work; the people who already maintain your site do the shipping.",
+    a: "You have 14 days of follow-up access: questions, clarifications, prioritization help. The audit already includes a prioritized action plan, so your team can start on it right away. If they want detailed page-by-page instructions, the optional fixed-scope Action Plan adds them, and the audit fee is credited toward it. I don't take execution work; the people who already maintain your site do the shipping.",
   },
   {
     q: "Do you work with businesses outside Canada?",
-    a: "I work primarily with Canadian businesses but accept clients from the US and UK when the fit is clear. Reach out before booking.",
+    a: "Yes. I’m based in Toronto and work remotely with businesses and agencies in Canada and the United States. We agree on the market and location settings for your questions before the audit starts. If you’re somewhere else, email me before booking.",
   },
   ] as const;
 }
@@ -147,7 +147,7 @@ const VERTICALS = [
 
 const RELATED_LINKS = [
   {
-    label: "Want the plan to act on it? The Action Plan",
+    label: "Need page-by-page detail? The optional Action Plan",
     href: "/ai-visibility/implementation/",
   },
   { label: "Pricing: how each step is scoped", href: "/pricing/" },
@@ -286,7 +286,10 @@ export default async function AIVisibilityAudit() {
               three competitors and show your team what to fix first. You get a written
               report, a prioritized action plan, a 60-minute walkthrough and 14 days for
               follow-up questions. Your team handles implementation. I work with teams across
-              Canada and the United States.
+              Canada and the United States.{" "}
+              <Link href="/ai-visibility/ai-visibility-consultant-us/" style={{ color: "var(--accent)" }}>
+                See how a US audit works
+              </Link>.
             </p>
           </RevealSection>
 
@@ -456,8 +459,10 @@ export default async function AIVisibilityAudit() {
                   }}
                 >
                   {[
-                    "A written report covering each platform: where you appear, where you don't, and what AI engines say about you",
-                    "A prioritized action plan ranked by impact and effort",
+                    "A written report on your 30 buyer questions: what each platform answered, where you appear and where you don't",
+                    "A competitor view: which of up to three competitors each answer names or recommends",
+                    "The sources: the pages each answer cited, so you can open and check them",
+                    "A prioritized action plan ranked by impact and effort. Your team or developer makes the changes",
                     // Genuinely differentiating: Bing's AI Performance report (public
                     // preview since Feb 2026) is the only first-party source that shows
                     // publishers which of their pages Copilot actually cited. Setting it
@@ -961,12 +966,12 @@ export default async function AIVisibilityAudit() {
               <ProcessStep
                 n="2"
                 title="The audit runs."
-                body="I review your business across Google AI Overviews, ChatGPT, Gemini, Claude, Bing Copilot, and Perplexity."
+                body="I run the 30 agreed questions across Google AI Overviews, ChatGPT, Gemini, Claude, Microsoft Copilot and Perplexity. For each answer I record who is named, who is recommended and which pages are cited."
               />
               <ProcessStep
                 n="3"
                 title="You receive the report."
-                body={`Written report plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
+                body={`Written report and prioritized action plan, plus a ${WALKTHROUGH_MINUTES}-minute walkthrough call, usually within ${TURNAROUND}. We agree on the delivery date before work begins.`}
               />
             </div>
           </RevealSection>

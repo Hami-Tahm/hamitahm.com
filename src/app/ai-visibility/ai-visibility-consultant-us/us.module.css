@@ -20,6 +20,12 @@
 .page h3 { font-size: 25px; }
 .page details { border-bottom: 1px solid var(--line); padding-block: 16px; }
 .page summary { cursor: pointer; font-size: 19px; font-weight: 600; }
+.example small a { color: var(--accent-dark); }
+.trail { margin-top: 26px; }
+.trail div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 28px; padding-block: 16px; border-top: 1px solid var(--line); }
+.trail dt { font-weight: 600; }
+.trail dd { color: var(--muted); max-width: 64ch; }
 @media (max-width: 820px) {
+  .trail div { grid-template-columns: 1fr; }
   .hero, .steps { grid-template-columns: 1fr; }
 }
