@@ -27,8 +27,15 @@ import { OFFERS } from "@/lib/offers";
  * ⚠️ CLAIM DISCIPLINE.
  * - Bot logs cover ALL AI operators. Citations cover Copilot and partners ONLY.
  *   They are different systems; the post says so wherever they sit side by side.
- * - The page table compares 90-day citations with about seven weeks of bot logs
- *   (the 90-day bot view has nothing before Nov 9). Stated on the page.
+ * - The page table shows citations for two windows: the log window (Nov 9 to
+ *   Dec 28, custom range, read Dec 28) and the full 90 days. In the log window
+ *   every recorded citation (698) was on the 10,000-hour essay.
+ * - The title says "did not ... on my site" on purpose (changed 2026-12-28 after
+ *   review). One site and seven weeks cannot support "does not predict".
+ * - Page requests add the URL variants (http, www, no trailing slash) that appear
+ *   in Clarity's 100 most requested paths. Rarer variants are not visible there.
+ * - "User-initiated" is the vendors' word for assistant fetches. It covers custom
+ *   GPTs and GPT Actions too, so never write that a person is behind every fetch.
  * - The weekly correlation (r = -0.73, six weeks) is shown and then explicitly
  *   NOT treated as a finding. Do not promote it to a headline.
  * - Citation 7-day blocks are differences between "last N days" totals. They are
@@ -40,7 +47,7 @@ import { OFFERS } from "@/lib/offers";
  */
 
 const SLUG = "ai-bot-activity-vs-citations";
-const ARTICLE_TITLE = "AI Bot Activity Does Not Predict AI Citations: 17,500 Requests Measured";
+const ARTICLE_TITLE = "AI Bot Activity Did Not Predict AI Citations on My Site: 17,500 Requests Measured";
 const ARTICLE_DESCRIPTION =
   "Seven weeks of server logs from Microsoft Clarity: 17,570 AI bot requests to one site, set against Copilot citations page by page and week by week. The most requested pages got no citations, one training crawler moved the total, and a narrower number is worth tracking instead.";
 const DATE_PUBLISHED = "2026-12-28";
@@ -60,26 +67,30 @@ const OPENAI_BOTS_DOC = "https://developers.openai.com/api/docs/bots";
 const BOT_TYPES = [
   { type: "AI Crawler", requests: "13,520", share: "76.9%", note: "Training and bulk collection" },
   { type: "AI Search", requests: "2,819", share: "16.0%", note: "Building a search index for AI answers" },
-  { type: "AI Assistant", requests: "1,235", share: "7.0%", note: "Fetching a page while answering a person" },
+  { type: "AI Assistant", requests: "1,235", share: "7.0%", note: "Fetching a page for a user's request" },
 ] as const;
 
-/** HTML pages only. Requests: Bot activity, Path requests. Citations: Citation, My cited pages. */
+/**
+ * HTML pages only. Requests: Bot activity, Path requests, 90-day view (logs from
+ * Nov 9), URL variants added. inWindow: Citation, custom range Nov 9 to Dec 28.
+ * in90: Citation, 90-day view. All read Dec 28, 2026.
+ */
 const PAGE_ROWS = [
-  { page: "/ (home)", requests: "795", citations: "0" },
-  { page: "/blog/", requests: "552", citations: "0" },
-  { page: "/ai-visibility/ai-visibility-checker/", requests: "445", citations: "0" },
-  { page: "/ai-visibility/", requests: "426", citations: "0" },
-  { page: "/hami-tahm/", requests: "381", citations: "0" },
-  { page: "/pricing/", requests: "371", citations: "0" },
-  { page: "/case-studies/", requests: "330", citations: "0" },
-  { page: "/for-agencies/", requests: "302", citations: "0" },
-  { page: "/the-10000-hour-rule/", requests: "258", citations: "2,042" },
-  { page: "/blog/peec-vs-profound-vs-airops/", requests: "115", citations: "9" },
-  { page: "/ai-visibility/ai-visibility-consultant-canada/", requests: "103", citations: "8" },
-  { page: "/blog/track-perplexity-citations/", requests: "100", citations: "9" },
-  { page: "/blog/scrunch-vs-otterly/", requests: "69", citations: "33" },
-  { page: "/blog/ai-visibility-tool-accuracy/", requests: "60", citations: "30" },
-  { page: "/blog/ai-visibility-audit-checklist/", requests: "37", citations: "20" },
+  { page: "/ (home)", requests: "953", inWindow: "0", in90: "0" },
+  { page: "/blog/", requests: "590", inWindow: "0", in90: "0" },
+  { page: "/ai-visibility/", requests: "466", inWindow: "0", in90: "0" },
+  { page: "/ai-visibility/ai-visibility-checker/", requests: "445", inWindow: "0", in90: "0" },
+  { page: "/hami-tahm/", requests: "382", inWindow: "0", in90: "0" },
+  { page: "/pricing/", requests: "371", inWindow: "0", in90: "0" },
+  { page: "/case-studies/", requests: "330", inWindow: "0", in90: "0" },
+  { page: "/for-agencies/", requests: "302", inWindow: "0", in90: "0" },
+  { page: "/the-10000-hour-rule/", requests: "258", inWindow: "698", in90: "2,042" },
+  { page: "/blog/peec-vs-profound-vs-airops/", requests: "115", inWindow: "0", in90: "9" },
+  { page: "/ai-visibility/ai-visibility-consultant-canada/", requests: "103", inWindow: "0", in90: "8" },
+  { page: "/blog/track-perplexity-citations/", requests: "100", inWindow: "0", in90: "9" },
+  { page: "/blog/scrunch-vs-otterly/", requests: "69", inWindow: "0", in90: "33" },
+  { page: "/blog/ai-visibility-tool-accuracy/", requests: "60", inWindow: "0", in90: "30" },
+  { page: "/blog/ai-visibility-audit-checklist/", requests: "37", inWindow: "0", in90: "20" },
 ] as const;
 
 /** Clarity weekly trend points. "Useful" = AI Search + AI Assistant. */
@@ -107,7 +118,7 @@ const CITATION_BLOCKS = [
 const FAQ_ITEMS = [
   {
     q: "Does more AI bot activity mean more AI citations?",
-    a: "Not on the evidence here. On hamitahm.com, the eight pages AI bots requested most got zero Copilot citations in 90 days, and one old essay with about 1.5% of bot requests got about 95% of citations. Microsoft says the same in its Clarity documentation: a bot request shows access, and does not show that content was retrieved, grounded, cited or surfaced in an answer.",
+    a: "Not on the evidence here. On hamitahm.com, the eight pages AI bots requested most got zero Copilot citations in 90 days. One old essay with about 1.5% of bot requests got every citation recorded in the seven weeks of logs, and about 95% over 90 days. Microsoft says the same in its Clarity documentation: a bot request shows access, and does not show that content was retrieved, grounded, cited or surfaced in an answer.",
   },
   {
     q: "Why did my AI bot traffic jump suddenly?",
@@ -115,7 +126,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What is a good leading indicator for AI visibility?",
-    a: "A candidate, not a proven one: assistant fetch rate, the weekly count of user-triggered fetches (ChatGPT-User, Claude-User, Perplexity-User) on the pages you care about. These requests happen only when a person asks a question and the assistant picks your URL, so they are the bot requests closest to real demand. I am testing it per page and per vendor over 26 weeks before claiming it predicts anything.",
+    a: "A candidate, not a proven one: assistant fetch rate, the weekly count of user-triggered fetches (ChatGPT-User, Claude-User, Perplexity-User) on the pages you care about. The vendors describe these requests as user-initiated: they start from a user action, usually a question, and the assistant picks your URL. That makes them the bot requests closest to real demand. I am testing it per page and per vendor over 26 weeks before claiming it predicts anything.",
   },
   {
     q: "What does Microsoft Clarity's Bot activity report measure?",
@@ -317,8 +328,8 @@ export default function AiBotActivityVsCitationsPost() {
                 </li>
                 <li style={{ marginBottom: 8 }}>
                   The eight most requested pages got zero Copilot citations. One old
-                  essay got about 1.5% of the bot requests and about 95% of the
-                  citations.
+                  essay got about 1.5% of the bot requests and every citation
+                  recorded in the same seven weeks.
                 </li>
                 <li style={{ marginBottom: 8 }}>
                   Total bot requests rose 28% from November to December. One training
@@ -410,7 +421,8 @@ export default function AiBotActivityVsCitationsPost() {
                   <tr>
                     <th style={thStyle}>Page</th>
                     <th style={numHead}>AI bot requests</th>
-                    <th style={numHead}>Copilot citations</th>
+                    <th style={numHead}>Citations, same weeks</th>
+                    <th style={numHead}>Citations, 90 days</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -418,28 +430,36 @@ export default function AiBotActivityVsCitationsPost() {
                     <tr key={r.page}>
                       <td style={pathCell}>{r.page}</td>
                       <td style={numCell}>{r.requests}</td>
-                      <td style={numCell}>{r.citations}</td>
+                      <td style={numCell}>{r.inWindow}</td>
+                      <td style={numCell}>{r.in90}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p style={noteStyle}>
-              Clarity 90-day views, read {DATA_READ}. Requests: HTML pages only, all
-              AI operators, logs from November 9. Citations: Microsoft Copilot and
-              partners, the full 90 days. URL variants of the same page are added
-              together. The seven cited pages are the complete list (2,151
-              citations).
+              Microsoft Clarity, read {DATA_READ}. Requests: HTML pages only, all AI
+              operators, logs from November 9 to December 28. URL variants of the
+              same page (http, www, no trailing slash) are added where they appear
+              in Clarity&rsquo;s 100 most requested paths. Citations: Microsoft
+              Copilot and partners, for the same weeks and for the full 90 days. The
+              seven cited pages are the complete list.
             </p>
             <p style={{ marginBottom: 22 }}>
               The eight pages bots requested most are the home page, the blog index,
               the service and pricing pages, and the about page. Together they got
-              more than 3,600 requests and no citations at all.
+              more than 3,800 requests and no citations at all.
             </p>
             <p style={{ marginBottom: 22 }}>
-              The page with 2,042 citations is an old essay about the 10,000-hour
-              rule. It got 258 bot requests, about 1.5% of the total. The seven
-              cited pages together got 742 requests, about 4% of the total.
+              The cited page is an old essay about the 10,000-hour rule. It got 258
+              bot requests, about 1.5% of the total. In the seven weeks where I
+              have logs, it got all 698 citations Clarity recorded for this site.
+              Over the full 90 days it got 2,042 of 2,151, about 95%.
+            </p>
+            <p style={{ marginBottom: 22 }}>
+              The other six cited pages got 484 bot requests in the log weeks and
+              no citations in those weeks. Their 109 citations all came earlier,
+              before the logs start.
             </p>
             <p style={{ marginBottom: 26 }}>
               Two limits. The bot numbers cover every AI operator, and the citation
@@ -610,9 +630,11 @@ export default function AiBotActivityVsCitationsPost() {
               asks ChatGPT something. Anthropic and Perplexity
               describe Claude-User and Perplexity-User the same way. A training
               crawler comes on its own schedule. An assistant fetch happens because
-              a person asked a question and the assistant picked your URL out of
-              its search results. It is the only bot request with a person behind
-              it.
+              a user asked for something and the assistant picked your URL out of
+              its search results. The vendors call this user-initiated. That also
+              covers custom GPTs and automated actions a user set up, so not every
+              fetch is a person typing a question. It is still the bot request
+              closest to one.
             </p>
             <p style={{ marginBottom: 22 }}>
               My baseline: 1,235 assistant requests in seven weeks, between 91 and
@@ -710,8 +732,8 @@ export default function AiBotActivityVsCitationsPost() {
                 Perplexity, Gemini and Claude give site owners no citation report.
               </li>
               <li style={{ marginBottom: 10 }}>
-                The page table sets 90 days of citations against seven weeks of bot
-                logs, because the logs did not exist earlier.
+                The bot logs start on November 9, so the page table shows citations
+                both for the same weeks and for the full 90 days.
               </li>
               <li style={{ marginBottom: 10 }}>
                 Bot types are Clarity&rsquo;s labels. Bots are identified by Clarity

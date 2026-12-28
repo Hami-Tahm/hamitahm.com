@@ -78,16 +78,24 @@ const BOT_KINDS = [
   {
     kind: "User-triggered fetcher",
     examples: "ChatGPT-User, Claude-User, Perplexity-User",
-    purpose: "Opens a page while answering one person",
+    purpose: "Opens a page for a user's request",
     lever: "Being the page that answers the question",
   },
 ] as const;
 
-/** Clarity, Bot activity, request status, 90-day view (logs from Nov 9). */
+/**
+ * Clarity, Bot activity, request status with status codes, 90-day view (logs from
+ * Nov 9), re-read later on Dec 28, 2026 than the totals above, so the sum is a few
+ * requests higher. Redirected = 308 (3,539) + 304 (52). Unsuccessful = 404 (857),
+ * 403 (350), 499 (67), 400 (4), 522 (2).
+ */
 const STATUS_ROWS = [
-  { status: "Successful", requests: "12,704", share: "72.3%" },
-  { status: "Redirected", requests: "3,586", share: "20.4%" },
-  { status: "Unsuccessful", requests: "1,279", share: "7.3%" },
+  { status: "Successful (200, 206)", requests: "12,715", share: "72.3%" },
+  { status: "Redirected (308)", requests: "3,539", share: "20.1%" },
+  { status: "Not modified (304)", requests: "52", share: "0.3%" },
+  { status: "Not found (404)", requests: "857", share: "4.9%" },
+  { status: "Refused (403)", requests: "350", share: "2.0%" },
+  { status: "Other errors", requests: "73", share: "0.4%" },
 ] as const;
 
 const FAQ_ITEMS = [
@@ -105,7 +113,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Why are AI bots hitting redirects and errors on my site?",
-    a: "Usually because they hold old or non-final URLs: http instead of https, www instead of the bare domain, a missing trailing slash, or pages removed long ago. On hamitahm.com, 20.4% of AI bot requests were redirected and 7.3% failed. Point internal links and the sitemap at the final URL, and let removed pages return a real 404 or 410 so bots can drop them.",
+    a: "Usually because they hold old or non-final URLs: http instead of https, www instead of the bare domain, a missing trailing slash, or pages removed long ago. On hamitahm.com, 20.1% of AI bot requests got a permanent redirect and 7.3% failed, most of them with a 404. Point internal links and the sitemap at the final URL, and let removed pages return a real 404 or 410 so bots can drop them.",
   },
   {
     q: "What share of website traffic is AI bots?",
@@ -384,7 +392,7 @@ export default function HowToIncreaseAiBotActivityPost() {
             <p style={{ marginBottom: 22 }}>
               Microsoft Clarity logged 17,570 AI bot requests to this site in about
               seven weeks. 76.9% came from crawlers, 16.0% from search bots and
-              7.0% from assistants answering a person.
+              7.0% from assistants fetching for a user.
             </p>
             <p style={{ marginBottom: 22 }}>
               From November to December the weekly total rose 28%. One operator
@@ -472,12 +480,17 @@ export default function HowToIncreaseAiBotActivityPost() {
               </table>
             </div>
             <p style={noteStyle}>
-              Microsoft Clarity, Bot activity, request status, AI bots, hamitahm.com,
-              about seven weeks to {DATA_READ}.
+              Microsoft Clarity, Bot activity, request status by status code, AI
+              bots, hamitahm.com, about seven weeks to {DATA_READ}. Clarity groups
+              308 and 304 together as &ldquo;redirected&rdquo;.
             </p>
             <p style={{ marginBottom: 22 }}>
-              More than one request in four did not return a page. The causes are
-              ordinary, and I could see them in the path list:
+              About one request in four ended in a redirect or an error. Not all of
+              that is waste. The 52 responses with code 304 mean the bot&rsquo;s saved
+              copy is still current, which is the system working well. The 3,539
+              permanent redirects and the 857 not-found responses are the real
+              waste. The causes are ordinary, and I could see them in the path
+              list:
             </p>
             <ul style={{ marginBottom: 22, paddingLeft: 24 }}>
               <li style={{ marginBottom: 10 }}>
@@ -493,6 +506,11 @@ export default function HowToIncreaseAiBotActivityPost() {
                 that no longer exists still got 60 requests.
               </li>
             </ul>
+            <p style={{ marginBottom: 22 }}>
+              The 350 responses with code 403 are a different problem. Something
+              refused the bot before it reached a page. If you see these, find out
+              which bots were refused and whether you meant to refuse them.
+            </p>
             <p style={{ marginBottom: 22 }}>
               What to do:
             </p>
@@ -558,14 +576,15 @@ export default function HowToIncreaseAiBotActivityPost() {
           </RevealSection>
 
           <RevealSection>
-            <SectionLabel number="06" text="Step 4: earn the fetches with a person behind them" />
+            <SectionLabel number="06" text="Step 4: earn the user-triggered fetches" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
               User-triggered fetches are the bot requests closest to a customer.
-              They happen when someone asks an AI system a question and it opens
-              your page to answer. No setting raises them. Two things do:
+              They start from a user&rsquo;s request, usually a question, and the AI
+              system opens your page to answer. No setting raises them. Two things
+              do:
             </p>
             <ul style={{ marginBottom: 22, paddingLeft: 24 }}>
               <li style={{ marginBottom: 10 }}>

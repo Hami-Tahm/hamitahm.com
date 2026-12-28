@@ -326,8 +326,8 @@ export default function HowToGetMoreAiAgentVisitsPost() {
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
               People use &ldquo;AI agent&rdquo; for very different things. For a
-              website owner, three kinds matter. Each has a person behind it at the
-              moment of the visit.
+              website owner, three kinds matter. Each is started by a user&rsquo;s
+              request, not by a crawl schedule.
             </p>
             <div style={{ overflowX: "auto", margin: "0 0 12px" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sans)" }}>
@@ -556,7 +556,7 @@ export default function HowToGetMoreAiAgentVisitsPost() {
             <p style={{ marginBottom: 22 }}>
               My own logs show how separate these are. Over seven weeks, total AI
               bot requests on this site moved between 1,442 and 3,314 a week.
-              Assistant fetches, the ones with a person behind them, stayed
+              Assistant fetches, the ones a user&rsquo;s request starts, stayed
               between 91 and 277. More crawling did not bring more people. The
               full numbers are in{" "}
               <Link href={DATA_POST_URL} style={linkStyle}>
