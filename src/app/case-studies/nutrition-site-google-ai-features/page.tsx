@@ -222,7 +222,7 @@ export default function NutritionSiteGoogleAiFeaturesPage() {
 
       <Section>
         <h2 style={h2Style}>The Engagement: Audit, Plan, Implementation</h2>
-        <p style={ledeStyle}>Unlike an audit-only project, this one ran end to end.</p>
+        <p style={ledeStyle}>I carried out the implementation on this project as well as the audit and the plan. My standard AI visibility audit does not include implementation: the client&rsquo;s own team makes the changes.</p>
         <div className="cs-stat-strip" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
           {PHASES.map((p) => (
             <div key={p.title} className="proof-card">
