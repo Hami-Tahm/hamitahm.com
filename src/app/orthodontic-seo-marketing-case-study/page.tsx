@@ -639,7 +639,7 @@ export default function OrthodonticSEOCaseStudy() {
                 }}
               >
                 Start with an AI Visibility Audit. Report and walkthrough
-                call within 7 business days. Scoped to your business,
+                call, usually within 7 business days. Scoped to your business,
                 confirmed on a free call. Consultant-led, no agency
                 layer.
               </p>

@@ -89,7 +89,7 @@ const HUB_FAQ = [
   },
   {
     q: "How much does AI visibility consulting cost?",
-    a: "Engagements start with an AI visibility audit: one-time, no retainer to get started, priced to your business and confirmed on a short, free call. If you want the findings turned into a prioritized action plan and roadmap for your team to ship, that's a fixed-scope quote too (the audit fee is credited toward it), scaling with your traffic volume, industry, and site size. I don't take execution work; your developer or agency implements it. Optional monitoring and advisory is available afterward on a fixed 6–12 month term; never required.",
+    a: "Engagements start with an AI visibility audit: one-time, no retainer to get started, priced to your business and confirmed on a short, free call. The audit includes a prioritized action plan. If your team wants a detailed page-by-page roadmap, that's an optional fixed-scope quote (the audit fee is credited toward it), scaling with your traffic volume, industry, and site size. I don't take execution work; your developer or agency implements it. Optional monitoring and advisory is available afterward on a fixed 6–12 month term; never required.",
   },
 ] as const;
 
@@ -578,8 +578,8 @@ export default function AIVisibilityPage() {
                     lineHeight: 1.55,
                   }}
                 >
-                  What to change and in what order, written for your team to
-                  ship. Fixed scope, audit fee credited.
+                  Optional. A page-by-page roadmap that turns the audit&rsquo;s
+                  priorities into tasks for your team. Fixed scope, audit fee credited.
                 </p>
                 <div
                   style={{
@@ -1594,7 +1594,7 @@ export default function AIVisibilityPage() {
                     lineHeight: 1.55,
                   }}
                 >
-                  Recommendations, a page-level action plan and a roadmap
+                  An optional page-by-page roadmap
                   (content structure, entity work, structured data and
                   authority signals) prioritized against your own Search
                   Console and Bing data and delivered in{" "}

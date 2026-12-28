@@ -113,7 +113,7 @@ function buildFaqItems() {
   },
   {
     q: "What does AI SEO or AEO work cost in Canada?",
-    a: "It depends who you ask, because the category has several names (AI SEO, AEO, GEO, LLMO, AI visibility) and pricing models vary widely. Agencies usually sell this work as an ongoing monthly retainer. My structure is different: a one-time audit, then an optional fixed-scope action plan, both scoped to your business and confirmed on a call rather than a flat rate that ignores your traffic volume, industry, and site size. You can stop after the audit.",
+    a: "It depends who you ask, because the category has several names (AI SEO, AEO, GEO, LLMO, AI visibility) and pricing models vary widely. Agencies usually sell this work as an ongoing monthly retainer. My structure is different: a one-time audit with a prioritized action plan, then an optional page-by-page roadmap, both scoped to your business and confirmed on a call rather than a flat rate that ignores your traffic volume, industry, and site size. You can stop after the audit.",
   },
   {
     q: "Do you charge a monthly retainer?",

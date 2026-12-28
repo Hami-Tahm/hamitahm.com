@@ -43,7 +43,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does an SEO expert cost in Toronto?",
-    a: "Market rates vary widely with scope, so compare written quotes rather than headline numbers. What I sell is one thing: the AI Visibility Audit, one-time, no retainer, usually delivered in 7 business days, with an optional action plan afterward. Price is scoped to your business and confirmed on a short, free call.",
+    a: "Market rates vary widely with scope, so compare written quotes rather than headline numbers. What I sell is one thing: the AI Visibility Audit, one-time, no retainer, usually delivered in 7 business days, with a prioritized action plan included and an optional page-by-page roadmap afterward. Price is scoped to your business and confirmed on a short, free call.",
   },
   {
     q: "How long does SEO take to produce results in Toronto?",
@@ -477,7 +477,7 @@ export default function SEOExpertTorontoPage() {
                 "A prioritized action plan",
                 "A 60-minute walkthrough call",
                 "14 days of follow-up",
-                "Delivered in 7 business days",
+                "Usually delivered in 7 business days",
               ].map((item) => (
                 <li
                   key={item}
@@ -724,7 +724,7 @@ export default function SEOExpertTorontoPage() {
                 }}
               >
                 Start with an AI Visibility Audit. Report and walkthrough
-                call within 7 business days. Price scoped to your business
+                call, usually within 7 business days. Price scoped to your business
                 and confirmed on a free call.
               </p>
               <Link

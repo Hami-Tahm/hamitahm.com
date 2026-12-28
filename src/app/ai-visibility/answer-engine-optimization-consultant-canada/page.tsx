@@ -172,7 +172,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "What does an AEO consultant actually deliver?",
-    a: "A written audit covering each AI platform, a prioritized list of structural changes ranked by impact, page-level rewrites where needed, platform-specific recommendations, and direct support during implementation. The audit is the entry point.",
+    a: "A written audit covering each AI platform, a prioritized action plan ranked by impact, platform-specific recommendations, a walkthrough call and 14 days of follow-up questions. Your team makes the changes. A detailed page-by-page roadmap is optional.",
   },
   {
     q: "How much does this cost?",
@@ -233,7 +233,7 @@ const structuredData = {
       name: "Answer Engine Optimization Consulting",
       serviceType: "AEO Consulting",
       description:
-        "Consultant-led answer engine optimization for Canadian businesses: structuring pages so Google AI Overviews, ChatGPT, Copilot and Perplexity can extract and cite them accurately. Starts with a fixed-fee audit delivered in 7 business days.",
+        "Consultant-led answer engine optimization for Canadian businesses: structuring pages so Google AI Overviews, ChatGPT, Copilot and Perplexity can extract and cite them accurately. Starts with a one-time audit, quoted after a free call and usually delivered in 7 business days.",
       areaServed: { "@type": "Country", name: "Canada" },
       provider: { "@id": "https://hamitahm.com/#hami-tahm" },
       url: "https://hamitahm.com/ai-visibility/answer-engine-optimization-consultant-canada/",

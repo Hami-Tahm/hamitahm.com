@@ -44,7 +44,7 @@ function buildFaqItems() {
   return [
   {
     q: "What is the AI Visibility Action Plan?",
-    a: "It is the step after the audit. The audit tells you where AI engines cite you and where they don't; the Action Plan tells you what to change about it: page by page, in priority order, with the reasoning and the acceptance criteria written down. It is built so the developer or agency who already maintains your site can ship it without coming back to me with questions.",
+    a: "It is the step after the audit. The audit tells you where AI engines cite you and where they don't, and which fixes come first. The Action Plan is optional and goes further: page by page, in order, with the reasoning and the acceptance criteria written down. It is built so the developer or agency who already maintains your site can ship it without coming back to me with questions.",
   },
   {
     q: "Do you make the changes yourself?",
@@ -52,11 +52,11 @@ function buildFaqItems() {
   },
   {
     q: "How is this different from the audit?",
-    a: "The audit is the diagnosis: thirty prompts across six AI platforms, where you appear, where competitors appear instead, and the content gaps between you. The Action Plan is the prescription: the specific changes, ordered by expected impact, written as work your team can pick up. Most people start with the audit, and its fee is credited toward the plan.",
+    a: "The audit is the diagnosis: thirty prompts across six AI platforms, where you appear, where competitors appear instead, the content gaps between you, and a prioritized list of what to fix first. The Action Plan is the detail behind that list: the specific changes for each page, written as work your team can pick up. Most people start with the audit, and its fee is credited toward the plan.",
   },
   {
     q: "What does the Action Plan include?",
-    a: "Prioritized recommendations tied to the audit's findings; page-level specifics rather than general advice; a roadmap that sequences the work over the coming weeks; and a walkthrough call with whoever will be doing the work. Typical areas: content structure and answer blocks, entity and profile consistency, structured data, rendering, internal linking and crawler configuration. Exact scope is set from your audit, in writing, before we start.",
+    a: "Detailed instructions for each priority in the audit; page-level specifics rather than general advice; a roadmap that sequences the work over the coming weeks; and a walkthrough call with whoever will be doing the work. Typical areas: content structure and answer blocks, entity and profile consistency, structured data, rendering, internal linking and crawler configuration. Exact scope is set from your audit, in writing, before we start.",
   },
   {
     q: "Why do you need Search Console and Bing Webmaster Tools access?",
@@ -112,7 +112,7 @@ function buildStructuredData(faqItems: ReturnType<typeof buildFaqItems>) {
       provider: { "@id": "https://hamitahm.com/#hami-tahm" },
       url: `https://hamitahm.com${SLUG}`,
       description:
-        "Prioritized recommendations, a page-level action plan and a roadmap based on the AI Visibility Audit and on the client's own Search Console and Bing Webmaster Tools data. Built for the client's own team to implement. Fixed scope, quoted from the audit.",
+        "An optional page-by-page roadmap that builds on the priorities in the AI Visibility Audit and on the client's own Search Console and Bing Webmaster Tools data. Built for the client's own team to implement. Fixed scope, quoted from the audit.",
       offers: {
         "@type": "Offer",
         // No price/priceCurrency (removed 2026-10-03): pricing is call-gated and not

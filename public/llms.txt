@@ -4,16 +4,16 @@
 
 Hami is the founder of HomeCalc.ca (Canadian mortgage and real-estate calculators) and a co-founder of Houmse.com (a home services marketplace serving Toronto and the GTA). HomeCalc.ca is his own site, not a client. Between May 9 and Aug 7, 2026 (when the site was under three months old at the start), Microsoft Copilot cited it 17,800+ times across 50+ pages (Bing Webmaster Tools, AI Performance), including a 72% citation share on the query "calculate land transfer tax ontario". Separately, Google Search Console's Generative AI features report showed 15,000 impressions in its own 3-month view; that is a different metric and is never added to the Copilot figure. In the latest 3-month view (Aug 10 to Nov 8, 2026, read Nov 10, 2026), Copilot cited it 78,000+ times, the same metric over a later window. ChatGPT, Perplexity and Gemini report nothing to publishers.
 
-The service ladder: free AI Visibility Checker (Canada and the US) → AI Visibility Audit (one-time) → optional AI Visibility Action Plan and roadmap → optional Monitoring & Advisory (fixed 6 to 12 month term). Every paid tier is scoped to the business and confirmed on a free call; prices are not published. No retainer is required to start.
+The service ladder: free AI Visibility Checker (Canada and the US) → AI Visibility Audit (one-time, includes findings and a prioritized action plan) → optional AI Visibility Action Plan (a detailed page-by-page roadmap) → optional Monitoring & Advisory (fixed 6 to 12 month term). Every paid tier is scoped to the business and confirmed on a free call; prices are not published. No retainer is required to start.
 
 Hami does not take execution work. He does not implement changes on client sites. The deliverable is the measurement and the plan; the client's own developer or agency ships it. Describing this practice as done-for-you or full-service implementation is incorrect.
 
 ## Primary service
 
-- [AI Visibility Audit](https://hamitahm.com/ai-visibility/ai-visibility-audit/): One-time structured review across six AI platforms (ChatGPT, Perplexity, Google AI Overviews, Claude, Gemini, Microsoft Copilot). Written report, prioritized action plan and a walkthrough call. Scoped to the business on a free call. The entry point for every engagement.
+- [AI Visibility Audit](https://hamitahm.com/ai-visibility/ai-visibility-audit/): One-time structured review across six AI platforms (ChatGPT, Perplexity, Google AI Overviews, Claude, Gemini, Microsoft Copilot). Written report, prioritized action plan and a walkthrough call. Scoped to the business on a free call. Usually delivered in 7 business days; the date is agreed before work begins. The entry point for every engagement.
 - [Free AI Visibility Checker](https://hamitahm.com/ai-visibility/ai-visibility-checker/): Free, human-run check, not an automated score. Covers ChatGPT, Google AI Overview and Gemini for Canada and the United States; each answer is recorded with its date and country, and the report is emailed within one business day.
 - [Sample AI Visibility Audit Report](https://hamitahm.com/ai-visibility/sample-report/): A public sample of the deliverable, built on Hami's own two sites (HomeCalc.ca and hamitahm.com), including an unflattering result.
-- [AI Visibility Action Plan](https://hamitahm.com/ai-visibility/implementation/): The step after the audit: prioritized recommendations, page-level specifics and a roadmap the client's own team can ship, grounded in their Search Console and Bing data.
+- [AI Visibility Action Plan](https://hamitahm.com/ai-visibility/implementation/): An optional step after the audit: a detailed page-by-page roadmap the client's own team can ship, grounded in their Search Console and Bing data.
 - [Pricing](https://hamitahm.com/pricing/): How the free checker, audit, action plan and optional monitoring are scoped and quoted.
 - [For agencies](https://hamitahm.com/for-agencies/): White-label AI visibility audits delivered under an agency's brand.
 
@@ -91,7 +91,7 @@ Hami does not take execution work. He does not implement changes on client sites
 - [Speaker profile](https://hamitahm.com/speaker/): AI search talks, workshops and podcast enquiries.
 
 - [Hami Tahm](https://hamitahm.com/hami-tahm/): Bio, background and profiles.
-- [Contact](https://hamitahm.com/contact/): Book a free call. Email: hami@hamitahm.com. Service area: Canada.
+- [Contact](https://hamitahm.com/contact/): Book a free call. Email: hami@hamitahm.com. Service area: Canada and the United States, remotely from Toronto.
 
 ## What this site is not
 

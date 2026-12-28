@@ -111,7 +111,7 @@ function buildFaqItems() {
   },
   {
     q: "Do I get a call, or just the document?",
-    a: `Both. The audit includes the written report, a 60-minute walkthrough call, and 14 days of follow-up access. If you then want the findings turned into a fixed-scope plan your own developer can ship, that is the ${OFFERS.actionPlan.name} (${ACTION_PLAN_PRICE_DISPLAY}) and the audit fee is credited toward it.`,
+    a: `Both. The audit includes the written report, a prioritized action plan, a 60-minute walkthrough call, and 14 days of follow-up access. If your developer then wants a detailed page-by-page roadmap, that is the optional ${OFFERS.actionPlan.name} (${ACTION_PLAN_PRICE_DISPLAY}) and the audit fee is credited toward it.`,
   },
   ];
 }
@@ -753,7 +753,8 @@ export default function SampleReportPage() {
                 {" "}{OFFERS.audit.scope.promptCount} prompts
                 across {AUDIT_PLATFORM_COUNT_WORD} engines, up to three competitors, a
                 content gap analysis, a 60-minute walkthrough and 14 days of follow-up.
-                Delivered within 7 business days.
+                Usually delivered in 7 business days, on a date we
+                agree before work begins.
               </p>
               <div style={{ marginTop: 22, display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <Link

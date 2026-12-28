@@ -65,6 +65,13 @@ export const OFFERS = {
     href: "/ai-visibility/ai-visibility-checker/",
     role: "The no-cost entry point.",
   },
+  /*
+   * WHAT SITS WHERE (confirmed in Hami's brief, 2026-12-28). The audit INCLUDES the
+   * findings and a prioritized action plan. The `actionPlan` tier below keeps its
+   * public name and URL, but what it adds is the detailed page-by-page roadmap, and
+   * it is optional. Never write that a buyer has to pay for the second step to get
+   * priorities. The client's team implements in both cases.
+   */
   audit: {
     name: "AI Visibility Audit",
     price: "Scoped on a free call",
@@ -87,7 +94,7 @@ export const OFFERS = {
     priceUSD: "Scoped on a free call",
     priceNoteUSD: "One-time, no retainer",
     href: "/ai-visibility/ai-visibility-audit/",
-    role: "Diagnosis: exactly where AI engines cite you, where they don't, and what to change.",
+    role: "Where AI engines cite you, where they don't, and a prioritized list of what to change first.",
     /**
      * What the audit covers, in the buyer's words. Kept here so the pages can't drift
      * from each other the way the platform count once did.
@@ -158,7 +165,7 @@ export const OFFERS = {
      */
     priceScalesWith: "your traffic volume, industry, and site size",
     href: "/ai-visibility/implementation/",
-    role: "Recommendations, a prioritized action plan and a roadmap, built for your team to ship.",
+    role: "An optional page-by-page roadmap that turns the audit's priorities into tasks for your team.",
     duration: "Up to 30 days",
   },
   /*

@@ -84,7 +84,7 @@ function buildFaqItems() {
   },
   {
     q: "How much does an AI visibility consultant cost in Toronto?",
-    a: `The audit is ${AUDIT_PRICE_DISPLAY}: one-time, no retainer. If you want the findings turned into a prioritized plan your own team can ship, the Action Plan is ${ACTION_PLAN_PRICE_DISPLAY} and the audit fee is credited toward it; the final number scales with your traffic volume, industry, and site size. Ongoing monitoring and advisory is optional afterward, on a fixed 6–12 month term. There's also a free AI visibility checker if you just want a first read.`,
+    a: `The audit is ${AUDIT_PRICE_DISPLAY}: one-time, no retainer. It includes a prioritized action plan. If your team wants a detailed page-by-page roadmap, that is the optional Action Plan: ${ACTION_PLAN_PRICE_DISPLAY} and the audit fee is credited toward it; the final number scales with your traffic volume, industry, and site size. Ongoing monitoring and advisory is optional afterward, on a fixed 6–12 month term. There's also a free AI visibility checker if you just want a first read.`,
   },
   {
     q: "Do you only work with Toronto businesses?",

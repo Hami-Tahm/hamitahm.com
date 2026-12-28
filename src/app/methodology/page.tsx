@@ -399,8 +399,7 @@ export default function MethodologyPage() {
               <Link {...cta("methodology", "audit", "inline")} href={OFFERS.audit.href} style={linkStyle}>
                 {OFFERS.audit.name}
               </Link>
-              : documented so your own team can execute it, or so I can implement
-              it for you.
+              : documented so your own team can execute it.
             </p>
           </RevealSection>
         </div>
