@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
 import { HOMECALC_PROOF, HOMECALC_CLAIMS } from "@/lib/homecalc-proof";
+import { STUDY } from "@/lib/citation-study";
 import { QUOTABLE_FACTS } from "@/lib/identity";
 
 import { portrait, portraitUrl, pressMetadata } from "@/lib/press";
@@ -62,7 +63,7 @@ const pillStyle: React.CSSProperties = {
 // Search snippet (<=158 chars). Kept separate from any long on-page/schema
 // description, which can stay longer. Added 2026-10-03.
 const META_DESCRIPTION =
-  "Hami Tahm, AI visibility consultant in Toronto, helps brands earn citations in Google AI Overviews, ChatGPT, Perplexity, and Gemini. Founder of HomeCalc.ca.";
+  "Hami Tahm is a Toronto-based AI visibility consultant and researcher serving Canada and the United States. Explore his audit methods and published data.";
 
 export const metadata: Metadata = pressMetadata(
   "/hami-tahm/",
@@ -143,7 +144,12 @@ export default function AboutPage() {
                   on what works.
                 </h1>
                 <p style={{ marginTop: 28, fontSize: "clamp(17px, 2vw, 20px)", color: "var(--muted)", maxWidth: "54ch", lineHeight: 1.65 }}>
-                  Hami Tahm is an independent <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)", fontWeight: 500 }}>AI visibility consultant in Canada</Link> and the founder of HomeCalc.ca. Based in Toronto, he conducts AI search research, runs GEO and AEO audits for businesses and agencies across Canada and the United States and publishes his <Link href="/research/" style={{ color: "var(--accent)", fontWeight: 500 }}>research data and methods</Link>. He works with <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses across Toronto and the GTA</Link>, and explains <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>how SEO and AI search fit together</Link> for buyers who still search for an SEO expert. He does not sell SEO delivery or implementation. Every result he publishes is traceable to a <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case study</Link>.
+                  I’m an independent AI visibility consultant and AI search researcher based in Toronto.
+                  I work with businesses and agencies in{" "}
+                  <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)", fontWeight: 500 }}>Canada</Link> and the{" "}
+                  <Link href="/ai-visibility/ai-visibility-consultant-us/" style={{ color: "var(--accent)", fontWeight: 500 }}>United States</Link>.
+                  My GEO and AEO audits show which competitors AI tools recommend, which sources they cite and what your team can change first.
+                  I also founded HomeCalc.ca, where I test those questions on my own business.
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
                   <Link href="/media-kit/" className="btn btn-ghost">Media kit →</Link>
@@ -280,23 +286,21 @@ export default function AboutPage() {
                 For over a decade I&rsquo;ve built and scaled marketplaces and digital products, including a home-services marketplace that grew to serve millions of users, plus ventures across proptech, healthtech, and on-demand services.
               </p>
               <p>
-                I don&rsquo;t talk about AI visibility from slides. I prove it with real sites, real queries, and real numbers you can check.
+                In my <Link href="/blog/ai-citation-study/" style={{ color: "var(--accent)", fontWeight: 500 }}>study of two sites I own</Link>,
+                one essay accounted for about 91% of the citations Bing Webmaster Tools reported for hamitahm.com across Microsoft Copilot and its partners
+                from {STUDY.windowStart} to {STUDY.windowEnd}. A site-wide total hid how rarely my service pages appeared.
               </p>
               <p>
-                Search is changing. People used to ask Google and scroll. Now they ask ChatGPT, Perplexity, and Google&rsquo;s AI &ldquo;who&rsquo;s the best dentist, mortgage broker, or realtor near me,&rdquo; and an answer comes back. For most local businesses, that answer isn&rsquo;t them yet.
+                You can <Link href="/research/" style={{ color: "var(--accent)", fontWeight: 500 }}>check the underlying data and methods</Link> and compare them with my{" "}
+                <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case studies</Link>.
               </p>
               <p>
-                I test this in the open. HomeCalc.ca is a live experiment I run on my own product, and I publish exactly what works:{" "}
-                <Link href={CASE_STUDY_URL} style={{ color: "var(--accent)", fontWeight: 500 }}>
-                  which pages get cited, which clusters drive it, and what doesn&rsquo;t move at all
-                </Link>
-                .
+                For <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses in Toronto and the GTA</Link>,
+                I also explain <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>where traditional SEO fits</Link>.
+                I deliver the audit and priorities. Your team handles implementation.
               </p>
               <p>
-                The next version of local SEO isn&rsquo;t only ranking on Google. It&rsquo;s being included in the answer.
-              </p>
-              <p>
-                If you run a trust-based local business, or you&rsquo;re building in this space, let&rsquo;s talk.
+                <Link className="btn btn-ghost" href="/ai-visibility/sample-report/">See a sample audit →</Link>
               </p>
             </div>
           </RevealSection>

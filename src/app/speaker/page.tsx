@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RESEARCH } from "@/lib/research";
 import { PressHero } from "@/components/PressHero";
 import s from "@/components/Press.module.css";
 import { pressMetadata, hostIntro } from "@/lib/press";
@@ -6,7 +7,7 @@ import { pressMetadata, hostIntro } from "@/lib/press";
 export const metadata = pressMetadata(
   "/speaker/",
   "Hami Tahm | AI Search Speaker for Podcasts and Events",
-  "Explore talks on AI search, AEO and GEO with Toronto consultant Hami Tahm. Find a host introduction, audience takeaways and contact for speaking invitations.",
+  "Explore AI search, AEO and GEO talks with Hami Tahm, a Toronto-based researcher serving Canada and the United States. Find topics, data and a host introduction.",
 );
 
 const talks = [
@@ -48,6 +49,16 @@ export default function SpeakerPage() {
               <Link className={s.link} href={talk.href}>{talk.link} →</Link>
             </div>
           ))}
+        </div>
+      </section>
+      <section className={s.row}>
+        <h2>Research for hosts</h2>
+        <div>
+          <p>Can a website earn thousands of AI citations while its service pages barely appear? I compared two sites I own, HomeCalc.ca and hamitahm.com. On this site, one essay accounted for about 91% of the citations reported for Microsoft Copilot and its partners during the three-month study.</p>
+          <div className={s.links}>
+            <Link href="/blog/ai-citation-study/">Read the original study →</Link>
+            {RESEARCH.doi && <a href={`https://doi.org/${RESEARCH.doi}`}>View the dataset on Zenodo ↗</a>}
+          </div>
         </div>
       </section>
       <section className={s.row}>
