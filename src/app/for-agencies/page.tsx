@@ -245,6 +245,12 @@ export default function ForAgencies() {
               >
                 Or read a real sample report first &rarr;
               </Link>
+              <a {...cta("agencies", "sample-report", "one-page")}
+                href="/samples/white-label-ai-visibility-summary.html"
+                style={{ fontFamily: "var(--mono)", fontSize: 13, color: "var(--faint)" }}
+              >
+                See the one-page client version &rarr;
+              </a>
             </div>
             <p style={{ marginTop: 18, fontFamily: "var(--mono)", fontSize: 13, color: "var(--muted)" }}>
               Scope and price confirmed per client on a short call. {" "}
@@ -457,7 +463,7 @@ export default function ForAgencies() {
       </section>
 
       {/* CTA */}
-      <section style={{ padding: "30px 0 80px" }}>
+      <section id="agency-pilot" style={{ padding: "30px 0 80px", scrollMarginTop: 90 }}>
         <div className="wrap">
           <RevealSection>
             <div className="final-cta">
@@ -521,6 +527,15 @@ export default function ForAgencies() {
                   >
                     Read a sample report (built on my own sites) <span className="arr">&rarr;</span>
                   </Link>
+                </p>
+                <p>
+                  Need something shorter to show a client? The{" "}
+                  <a {...cta("agencies", "sample-report", "one-page-final")} href="/samples/white-label-ai-visibility-summary.html" style={linkStyle}>
+                    one-page white-label sample
+                  </a>{" "}
+                  carries a space for your logo and no HamiTahm branding. It uses one real test of my
+                  own site: the question, the answers, the gap, three actions and the retest.{" "}
+                  <a href="/samples/white-label-ai-visibility-summary.pdf" download style={linkStyle}>Download the PDF</a>.
                 </p>
               </div>
               </div>

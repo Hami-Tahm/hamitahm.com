@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>AI visibility summary, white-label sample</title>
+<style>
+@page { size: Letter; margin: 0.42in 0.6in; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 14px/1.45 Arial, "Liberation Sans", sans-serif; color: #1c2529; background: #eef1f1; }
+.bar { max-width: 816px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+.bar a { color: #0a5055; }
+main { max-width: 816px; margin: 0 auto 30px; padding: 40px 48px; background: #fff; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; border-bottom: 2px solid #1c2529; padding-bottom: 10px; }
+.logo { border: 1px dashed #77868b; color: #55646a; padding: 7px 14px; font-size: 12px; }
+header p { font-size: 12px; color: #55646a; text-align: right; }
+h1 { font: 25px/1.2 Georgia, "Liberation Serif", serif; margin: 16px 0 6px; }
+h2 { font-size: 13.5px; margin: 14px 0 5px; color: #0a5055; }
+.lead { color: #3d4b50; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; border-bottom: 1px solid #d5dcdd; }
+thead th { border-bottom: 1px solid #1c2529; }
+tbody th { width: 25%; font-weight: 600; }
+.num { font-weight: 700; white-space: nowrap; }
+.gap { border: 1px solid #0a5055; padding: 9px 13px; }
+footer { margin-top: 13px; font-size: 11px; line-height: 1.45; color: #55646a; }
+@media (max-width: 600px) { main { padding: 24px 18px; } header { flex-direction: column; align-items: flex-start; } header p { text-align: left; } .scroll { overflow-x: auto; } .scroll table { min-width: 560px; } }
+@media print { body { background: #fff; font-size: 9.4pt; line-height: 1.36; } th, td { padding-block: 3px; } .gap { padding: 6px 11px; } .bar { display: none; } main { max-width: none; margin: 0; padding: 0; } h1 { font-size: 17pt; margin-top: 11px; } h2 { font-size: 9.8pt; margin: 8px 0 2px; } table { font-size: 8.7pt; } footer { font-size: 7.6pt; margin-top: 7px; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sample links"><a href="/for-agencies/">← White-label audits for agencies</a><a href="/samples/white-label-ai-visibility-summary.pdf" download>Download the PDF (Letter)</a><a href="/for-agencies/#agency-pilot">Ask about a pilot</a></nav>
+<main>
+<header><div class="logo">Your agency logo</div><p>AI visibility summary<br>Sample with real test data</p></header>
+<h1>The site is a source for this answer. Its name isn’t in it.</h1>
+<p class="lead">Site tested: HomeCalc.ca, a Canadian calculator website. The analyst who ran the test owns the site. It is not a client.</p>
+
+<h2>What we tested</h2>
+<table><tbody>
+<tr><th scope="row">Buyer question</th><td>“How can a mortgage broker in Canada get leads from calculators on their website?”</td></tr>
+<tr><th scope="row">Market and date</th><td>Canada, October 13, 2026. English.</td></tr>
+<tr><th scope="row">Method</th><td>The same question sent through two APIs until each returned 15 valid answers. These are API answers, not screenshots of the consumer apps. OpenAI requests used an approximate Toronto location; Perplexity’s API accepted none.</td></tr>
+<tr><th scope="row">Models</th><td>OpenAI API with web search: gpt-5.6-luna. Perplexity Agent API: “fast” preset; the underlying model is unknown.</td></tr>
+</tbody></table>
+
+<h2>What the answers did</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Measure</th><th scope="col">Perplexity API</th><th scope="col">OpenAI API</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><th scope="row">Citation</th><td class="num">15 of 15</td><td class="num">0 of 15</td><td>The answer lists a page on the site as a source.</td></tr>
+<tr><th scope="row">Mention</th><td class="num">0 of 15</td><td class="num">0 of 15</td><td>The answer text names HomeCalc.</td></tr>
+<tr><th scope="row">Recommendation</th><td>Not scored</td><td>Not scored</td><td>The answer advises the reader to choose HomeCalc. With no mention, there was none by name.</td></tr>
+</tbody></table></div>
+<p style="font-size:12px;margin-top:6px"><b>Sources used on the site:</b> homecalc.ca/mortgage-leads and homecalc.ca/white-label-calculators, each cited in all 15 Perplexity answers.</p>
+
+<h2>The gap</h2>
+<p class="gap">Perplexity cited two pages from the site every time and never named the site in its answer. A broker who read only the answer would not learn who made the calculators.</p>
+
+<h2>What to do, in order</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Priority and action</th><th scope="col">Who does it</th><th scope="col">How we check it</th></tr></thead>
+<tbody>
+<tr><td><b>1. Name the product inside the useful passage.</b> On /mortgage-leads, add a short example of a broker using a HomeCalc calculator to collect an enquiry.</td><td>Content editor</td><td>The published page names HomeCalc in the same passage as the advice.</td></tr>
+<tr><td><b>2. Say who makes the calculators.</b> Use one plain sentence on both cited pages: what HomeCalc is and who it is for.</td><td>Site owner</td><td>Both pages carry the same sentence.</td></tr>
+<tr><td><b>3. Find out why OpenAI’s answers never cite the site.</b> Check that its search crawler is allowed and gets a normal page. The cause is unknown today.</td><td>Developer</td><td>robots.txt and server logs show access, or show the block.</td></tr>
+</tbody></table></div>
+
+<h2>Retest</h2>
+<p style="font-size:12.5px">After the changes are live and recrawled, send the same question through the same two APIs with the same settings, 15 valid answers each. Count mentions and citations separately. The first sign of progress is a mention count above 0 of 15 while citations hold. One retest shows a change, not its cause.</p>
+
+<footer>Data: published benchmark of October 13, 2026, question 4 of 10. One question, one day, two APIs. Other AI products were not tested here. Actions 1 to 3 are recommendations and have not been tested. Nothing on this page predicts leads or sales.</footer>
+</main>
+</body>
+</html>
