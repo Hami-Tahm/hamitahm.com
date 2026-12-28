@@ -707,9 +707,10 @@ export default async function AIVisibilityAudit() {
                   maxWidth: "52ch",
                 }}
               >
-                Proof on the category itself: ask ChatGPT, Perplexity, Google AI
-                Mode, or Grok who does AI visibility in Toronto, and they name
-                Hami Tahm directly.
+                On {SNAPSHOT.displayDate}, I asked ChatGPT, Perplexity, Google AI
+                Mode and Grok who could help a brand with AI visibility in Toronto
+                or Canada. All four named Hami Tahm. AI answers change, so treat
+                this as a dated snapshot.
               </p>
               <Link
                 href={SNAPSHOT.caseStudyPath}
