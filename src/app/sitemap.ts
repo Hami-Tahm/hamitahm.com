@@ -95,6 +95,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // instrument as the HomeCalc one above, different subject. Added 2026-08-31.
     { path: "/blog/hamitahm-ai-visibility-benchmark/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/blog/search-console-ai-tracker-prompts/", priority: 0.8, changeFrequency: "monthly" },
+    // Clarity bot-log research and the two guides built on it. Added 2026-12-28.
+    { path: "/blog/ai-bot-activity-vs-citations/", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/blog/how-to-get-more-ai-agent-visits/", priority: 0.75, changeFrequency: "monthly" },
+    { path: "/blog/how-to-increase-ai-bot-activity/", priority: 0.75, changeFrequency: "monthly" },
     // Perplexity tracking/measurement post, from the citation-engine runs. Added 2026-10-02.
     { path: "/blog/track-perplexity-citations/", priority: 0.75, changeFrequency: "monthly" },
     // Fourth original-research asset: a third, separate HomeCalc instrument
@@ -191,7 +195,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/hamitahm-ai-visibility-benchmark/": "2026-08-31",
     "/blog/homecalc-scrunch-citation-mention-gap/": "2026-09-07",
     "/blog/scrunch-vs-otterly/": "2026-11-13",
-    "/blog/": "2026-10-02",
+    "/blog/": "2026-12-28",
+    "/blog/ai-bot-activity-vs-citations/": "2026-12-28",
+    "/blog/how-to-get-more-ai-agent-visits/": "2026-12-28",
+    "/blog/how-to-increase-ai-bot-activity/": "2026-12-28",
     "/blog/search-console-ai-tracker-prompts/": "2026-10-02",
     "/blog/track-perplexity-citations/": "2026-10-02",
     // Added the "what arrives, and when" block above the form, 2026-10-02.

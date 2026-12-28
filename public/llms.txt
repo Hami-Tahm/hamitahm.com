@@ -44,6 +44,7 @@ Hami does not take execution work. He does not implement changes on client sites
 - [What 21,700+ AI Citations Actually Taught Me](https://hamitahm.com/blog/ai-citation-study/): The study write-up.
 - [Your Search Console Queries Include AI Tracker Prompts](https://hamitahm.com/blog/search-console-ai-tracker-prompts/): AI visibility tools' scripted prompts appearing in Search Console as fake queries, with a regex to filter them.
 - [How to Track Perplexity Citations](https://hamitahm.com/blog/track-perplexity-citations/): Repeated-measurement data: a domain cited in 68 of 68 runs was cited in 2 of 68 forty hours later; how many runs a result needs.
+- [AI Bot Activity Does Not Predict AI Citations](https://hamitahm.com/blog/ai-bot-activity-vs-citations/): 17,570 AI bot requests to hamitahm.com in about seven weeks (Microsoft Clarity, Cloudflare logs, read Dec 28, 2026), set against Copilot citations page by page. The eight most requested pages got no citations; one training crawler moved the total. Defines assistant fetch rate as a candidate leading indicator, not yet validated.
 - [HomeCalc.ca vs. Canada's Big Banks: A 50-Prompt AI Search Benchmark](https://hamitahm.com/blog/homecalc-ai-search-mortgage-ranking/)
 - [Hami Tahm vs. Canada's AI Visibility Agencies: A 39-Prompt Benchmark](https://hamitahm.com/blog/hamitahm-ai-visibility-benchmark/)
 - [HomeCalc Is the Most-Cited Domain in Its Category, and Still Loses the Brand Mention](https://hamitahm.com/blog/homecalc-scrunch-citation-mention-gap/)
@@ -57,6 +58,8 @@ Hami does not take execution work. He does not implement changes on client sites
 - [How to Get Mentioned by ChatGPT](https://hamitahm.com/blog/how-to-get-mentioned-by-chatgpt/)
 - [How to Appear in Google AI Overviews](https://hamitahm.com/blog/how-to-appear-in-google-ai-overviews/)
 - [How to Get Cited by Perplexity](https://hamitahm.com/blog/how-to-get-cited-by-perplexity/)
+- [How to Get More AI Agents to Visit Your Website](https://hamitahm.com/blog/how-to-get-more-ai-agent-visits/): Index access, firewall allowlisting, readable HTML and what has little evidence (llms.txt).
+- [How to Increase AI Bot Activity (the Useful Kind)](https://hamitahm.com/blog/how-to-increase-ai-bot-activity/): Training crawlers vs search crawlers vs user-triggered fetchers, and why total bot traffic is a poor goal.
 - [Which AI Platform Matters Most](https://hamitahm.com/blog/which-ai-platform-matters-most/)
 - [The AI Visibility Audit Checklist](https://hamitahm.com/blog/ai-visibility-audit-checklist/)
 - [AI Visibility Tools vs an Audit](https://hamitahm.com/blog/ai-visibility-tools-vs-audit/)

@@ -27,6 +27,15 @@ const posts = [
     excerpt:
       "AI visibility tools send scripted prompts to Google, and they land in Search Console looking like searches. 118 of them on one small site, zero clicks at position 8, and a regex to filter them out.",
   },
+  // Bot-log research plus two guides built on it, added 2026-12-28. The research
+  // post sits with the other first-party data; the guides link back to it.
+  {
+    href: "/blog/ai-bot-activity-vs-citations/",
+    cat: "Original research",
+    title: "AI Bot Activity Does Not Predict AI Citations: 17,500 Requests Measured",
+    excerpt:
+      "Seven weeks of server logs set against Copilot citations. The eight most requested pages got none, one training crawler moved the whole total, and a narrower number to watch instead.",
+  },
   {
     href: "/blog/track-perplexity-citations/",
     cat: "Measurement",
@@ -61,6 +70,20 @@ const posts = [
     title: "Scrunch vs. Otterly.AI (2026): Pricing & Best Fit",
     excerpt:
       "Two AI visibility tracking tools compared on published pricing, engine coverage, and what each is actually built to do. Every figure read from the vendor's own page and linked.",
+  },
+  {
+    href: "/blog/how-to-get-more-ai-agent-visits/",
+    cat: "Guide",
+    title: "How to Get More AI Agents to Visit Your Website",
+    excerpt:
+      "An agent visits when a person asks. Five steps so it can find your page, get past your firewall and read it, from the vendors' own documentation and real server logs.",
+  },
+  {
+    href: "/blog/how-to-increase-ai-bot-activity/",
+    cat: "Guide",
+    title: "How to Increase AI Bot Activity on Your Site (the Useful Kind)",
+    excerpt:
+      "Three kinds of AI bot visit a site and only two can lead to an answer that names you. Let the right ones in, stop wasting their requests, and track the right number.",
   },
   {
     href: "/blog/which-ai-platform-matters-most/",

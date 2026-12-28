@@ -437,6 +437,13 @@ export default function Page() {
                 </Link>
                 .
               </p>
+              <p>
+                And the upstream side, from server logs in December 2026:{" "}
+                <Link href="/blog/ai-bot-activity-vs-citations/" style={{ color: "var(--accent)" }}>
+                  17,500 AI bot requests set against citations, page by page
+                </Link>
+                .
+              </p>
             </div>
           </RevealSection>
 
