@@ -480,7 +480,7 @@ export default function ConsultantVsAgencyVsToolPost() {
             </ul>
           </RevealSection>
 
-          <div id="hire-an-agency" style={{ scrollMarginTop: 90 }}>
+          <div id="hire-an-agency" style={{ scrollMarginTop: 110 }}>
           <RevealSection>
             <SectionLabel number="04" text="When should you hire an AI SEO agency?" />
           </RevealSection>
