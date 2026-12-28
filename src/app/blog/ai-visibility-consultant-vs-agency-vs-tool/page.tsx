@@ -9,8 +9,12 @@ import { OFFERS, AUDIT_PRICE_DISPLAY, BOOKING_URL } from "@/lib/offers";
 const SLUG = "ai-visibility-consultant-vs-agency-vs-tool";
 const ARTICLE_TITLE = "AI Visibility Consultant vs Agency vs Tool";
 const ARTICLE_DESCRIPTION =
-  "Three ways to get AI visibility work done: software you run yourself, an agency retainer, or an independent consultant. What each is actually built for, what each costs, and how to know which one fits your situation.";
+  "Three ways to get AI visibility work done: software you run yourself, an agency retainer, or an independent consultant. What each one is built for, who makes the changes, and how to tell which one fits your situation.";
 const DATE_PUBLISHED = "2026-08-26";
+const DATE_MODIFIED = "2026-12-28";
+const SAMPLE_REPORT_URL = "/ai-visibility/sample-report/";
+const AGENCIES_URL = "/for-agencies/";
+const US_URL = "/ai-visibility/ai-visibility-consultant-us/";
 const HUB_URL = "/ai-visibility/";
 const CONSULTANT_CANADA_URL = "/ai-visibility/ai-visibility-consultant-canada/";
 const TOOLS_URL = "/blog/best-ai-visibility-tools/";
@@ -27,10 +31,10 @@ const COMPARISON_ROWS = [
     consultant: "One named person, hired for a specific diagnosis",
   },
   {
-    label: "Typical cost",
-    tool: "$50–500/month, ongoing",
-    agency: "$2,000–5,000/month, ongoing",
-    consultant: AUDIT_PRICE_DISPLAY,
+    label: "How you pay",
+    tool: "Usually a subscription based on the plan",
+    agency: "Usually a retainer or a project fee",
+    consultant: "A one-time quote after a free call",
   },
   {
     label: "What you get",
@@ -58,7 +62,38 @@ const COMPARISON_ROWS = [
   },
 ] as const;
 
+/**
+ * Decision table and examples, added 2026-12-28. No prices (the ranges that used to
+ * sit on this page had no source) and no ranking of providers, ours included.
+ */
+const DECISION_ROWS = [
+  { need: "Someone to make the changes", tool: "No", agency: "Yes, if it is in the scope", consultant: "No, your team does" },
+  { need: "You have a team that can act", tool: "Good fit", agency: "May be more than you need", consultant: "Good fit" },
+  { need: "Depth of source review", tool: "Shows cited URLs; you interpret them", agency: "Varies, so ask to see an example", consultant: "Each cited page is opened and explained" },
+  { need: "Ongoing monitoring", tool: "Its main strength", agency: "Often part of the contract", consultant: "Optional, after the audit" },
+  { need: "What you end up with", tool: "A dashboard and alerts", agency: "Finished work, plus reports", consultant: "A report and a prioritized action plan" },
+] as const;
+
+const EXAMPLES = [
+  {
+    who: "A local business",
+    text: "A heating company with three trucks and a part-time web person. If nobody can edit the site or write pages, an agency that does the work is the better choice. If the web person can make changes but doesn’t know which ones matter, a one-time audit gives them a list.",
+  },
+  {
+    who: "A SaaS company",
+    text: "A software company with an in-house content team that already knows its competitors and its buyer questions. A tracking tool is the better first purchase, because the team can read the data and act on it every week. An audit helps if the numbers move and nobody can explain why.",
+  },
+  {
+    who: "A marketing agency",
+    text: "An agency whose clients have started asking about ChatGPT. If it has analysts with time, a tool is enough. If it wants to answer one client well before building a service, it can bring in a consultant to run the audit under the agency’s brand.",
+  },
+] as const;
+
 const FAQ_ITEMS = [
+  {
+    q: "When should you hire an AI SEO agency?",
+    a: "Hire an AI SEO agency when you need the work done, not only explained: pages written, technical fixes shipped and listings corrected, month after month, with no one in-house to do it. Before you sign, ask who will do each task, how they check the sources behind AI answers, and what you keep if you leave. If you already have people who can make the changes, a one-time audit or a tracking tool may be enough.",
+  },
   {
     // Literal match for the exact question buyers ask AI engines, added
     // 2026-08-29 after citation tracking showed this article underperforming
@@ -68,7 +103,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What's the difference between an AI visibility consultant and an agency?",
-    a: "Scale and structure, mostly. An agency staffs a team against your account, bills a monthly retainer typically in the $2,000–$5,000 range, and coordinates strategy, content, and execution across whatever channels are in scope. An independent consultant is one named person doing the analysis directly, usually for a flat one-time fee, without a retainer or a rotating account team.",
+    a: "Scale and structure, mostly. An agency staffs a team against your account, usually bills a retainer or project fee, and coordinates strategy, content, and execution across whatever channels are in scope. An independent consultant is one named person doing the analysis directly, usually for a flat one-time fee, without a retainer or a rotating account team.",
   },
   {
     q: "Is a tool enough, or do I need to hire someone?",
@@ -76,7 +111,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Why not just hire an agency for AI visibility?",
-    a: "Sometimes you should, if you need several channels coordinated by one team and have the budget for an ongoing retainer. The tradeoff is cost and structure: a typical retainer runs $2,000–5,000 a month, ongoing, and your account may be staffed by whoever the agency assigns rather than the person who understands your business best. If what you actually need is a one-time diagnosis, that's a lot of ongoing cost for a question that doesn't need to be asked every month.",
+    a: "Sometimes you should, if you need several channels coordinated by one team and have the budget for an ongoing retainer. The tradeoff is commitment and structure: you pay for ongoing capacity, and your account may be staffed by whoever the agency assigns. If what you actually need is a one-time diagnosis, that's a lot of ongoing cost for a question that doesn't need to be asked every month.",
   },
   {
     q: "Can an independent consultant really replace an agency?",
@@ -84,7 +119,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does each option cost?",
-    a: "AI visibility tools typically run $50–500 per month. Agency retainers for comparable strategic work typically run $2,000–5,000 per month, ongoing. A one-time AI visibility audit from an independent consultant is a flat, one-time fee: here it's scoped to your business and confirmed on a free call, covering all major AI platforms with no retainer required to start.",
+    a: "It depends on scope, so compare written quotes. Tools usually charge a subscription based on the plan. Agencies usually charge a retainer or a project fee. My audit is a one-time quote, confirmed on a free call, with no retainer required to start. Ask every provider what the price includes and who makes the changes.",
   },
 ] as const;
 
@@ -93,6 +128,7 @@ const blogGraph = buildBlogSchema({
   title: ARTICLE_TITLE,
   description: ARTICLE_DESCRIPTION,
   datePublished: DATE_PUBLISHED,
+  dateModified: DATE_MODIFIED,
 })["@graph"];
 
 const structuredData = {
@@ -113,7 +149,7 @@ const structuredData = {
 // Search snippet (<=158 chars). Kept separate from any long on-page/schema
 // description, which can stay longer. Added 2026-10-03.
 const META_DESCRIPTION =
-  "Software, an agency retainer, or an independent consultant: what each AI visibility option is built for, what it costs, and how to pick the right one.";
+  "Software, an agency retainer, or an independent consultant: what each AI visibility option is built for, who makes the changes, and when to hire an agency.";
 
 export const metadata: Metadata = {
   title: ARTICLE_TITLE,
@@ -216,7 +252,7 @@ export default function ConsultantVsAgencyVsToolPost() {
           </RevealSection>
 
           <RevealSection delay={0.18}>
-            <AuthorByline date="August 26, 2026" readTime="9 min read" />
+            <AuthorByline date="Updated December 28, 2026" readTime="10 min read" />
           </RevealSection>
         </div>
       </header>
@@ -281,9 +317,9 @@ export default function ConsultantVsAgencyVsToolPost() {
             <p style={{ marginBottom: 26 }}>
               These get talked about as if they're competing options for the
               same job. They aren't, quite; they solve different parts of
-              the problem, at different scales, for different budgets. Below
-              is what each is actually built to do, what it costs, and which
-              one fits a given situation.
+              the problem, at different scales. Below is what each is
+              built to do, who makes the changes, and which one fits a given
+              situation.
             </p>
           </RevealSection>
 
@@ -387,8 +423,8 @@ export default function ConsultantVsAgencyVsToolPost() {
               <strong style={labelStyle}>An agency</strong> is built for
               breadth: one team coordinating strategy, content, and execution
               across several channels at once, which is genuinely valuable
-              when that's what you need. The tradeoff is cost and structure:
-              a typical retainer runs $2,000–5,000 a month, ongoing, and the
+              when that's what you need. The tradeoff is commitment and
+              structure: you pay for ongoing capacity, and the
               person actually doing the analysis on your account may not be
               the person you spoke to when you signed. See{" "}
               <Link href={CONSULTANT_CANADA_URL} style={linkStyle}>
@@ -444,12 +480,73 @@ export default function ConsultantVsAgencyVsToolPost() {
             </ul>
           </RevealSection>
 
+          <div id="hire-an-agency" style={{ scrollMarginTop: 90 }}>
+          <RevealSection>
+            <SectionLabel number="04" text="When should you hire an AI SEO agency?" />
+          </RevealSection>
+          </div>
+
+          <RevealSection delay={0.06}>
+            <p style={{ marginBottom: 26 }}>
+              Hire an agency when you need the work done, not only explained. If
+              pages have to be written, technical fixes shipped and listings
+              corrected every month, and nobody in-house can do it, an audit will
+              leave you with a good list and no one to work through it.
+            </p>
+            <p style={{ marginBottom: 26 }}>
+              Choose a tool instead if you know your buyer questions and have
+              someone who will read the data each week. Choose a consultant if you
+              have people who can make changes and need to know which changes to
+              make.
+            </p>
+            <div style={{ overflowX: "auto", margin: "0 0 30px", border: "1px solid var(--line-strong)", borderRadius: 10 }}>
+              <table style={{ width: "100%", minWidth: 620, borderCollapse: "collapse", fontFamily: "var(--sans)", fontSize: 14.5, lineHeight: 1.5 }}>
+                <caption style={{ textAlign: "left", padding: "12px 12px 8px", fontWeight: 600, color: "var(--ink)" }}>
+                  Decide by what you need
+                </caption>
+                <thead>
+                  <tr style={{ background: "var(--panel)" }}>
+                    {["What you need", "Tool", "Agency", "Consultant"].map((h) => (
+                      <th key={h} scope="col" style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--line-strong)" }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {DECISION_ROWS.map((r) => (
+                    <tr key={r.need}>
+                      <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid var(--line)", fontWeight: 600, color: "var(--ink)" }}>{r.need}</th>
+                      {[r.tool, r.agency, r.consultant].map((v, i) => (
+                        <td key={i} style={{ verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid var(--line)" }}>{v}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h3 style={{ fontFamily: "var(--serif)", fontSize: 23, fontWeight: 600, color: "var(--ink)", marginBottom: 14 }}>
+              Three examples
+            </h3>
+            {EXAMPLES.map(({ who, text }) => (
+              <p key={who} style={{ marginBottom: 20 }}>
+                <strong style={labelStyle}>{who}.</strong> {text}
+              </p>
+            ))}
+            <p style={{ marginBottom: 26 }}>
+              These are typical situations, not clients. To see what the
+              consultant option produces, read{" "}
+              <Link href={SAMPLE_REPORT_URL} style={linkStyle}>a full sample report</Link>. For how
+              it works in a specific market, see the{" "}
+              <Link href={US_URL} style={linkStyle}>US audit page</Link>. Agencies can read about{" "}
+              <Link href={AGENCIES_URL} style={linkStyle}>white-label audits</Link>.
+            </p>
+          </RevealSection>
+
           <RevealSection>
             <InlineAuditCTA />
           </RevealSection>
 
           <RevealSection>
-            <SectionLabel number="04" text="Frequently asked questions" />
+            <SectionLabel number="05" text="Frequently asked questions" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
@@ -532,8 +629,8 @@ export default function ConsultantVsAgencyVsToolPost() {
                 Disclosure:
               </strong>{" "}
               This article is educational and also describes a service I
-              sell. Agency and tool pricing ranges above are typical
-              published-market figures, not quotes from any specific vendor.
+              sell. It doesn&rsquo;t rank providers, and
+              an agency or a tool is the better choice in several of the cases above.
             </p>
           </RevealSection>
         </div>

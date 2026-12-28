@@ -188,8 +188,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/": "2026-12-28",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.
     // Hub stat now reads LATEST_QUARTER (Jul-Sep 2026), 2026-10-03.
-    "/ai-visibility/": "2026-10-03",
-    "/ai-visibility/answer-engine-optimization-consultant-canada/": "2026-08-11",
+    "/ai-visibility/": "2026-12-28",
+    "/ai-visibility/answer-engine-optimization-consultant-canada/": "2026-12-28",
     "/ai-visibility/generative-engine-optimization-consultant-canada/": "2026-12-24",
     // Full pricing re-verification and accuracy-claim removals, 2026-10-02.
     "/blog/peec-vs-profound-vs-airops/": "2026-12-24",
@@ -214,7 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/aeo-vs-geo-vs-seo/": "2026-11-23",
     "/blog/ai-visibility-audit-checklist/": "2026-08-26",
     "/blog/ai-visibility-tool-accuracy/": "2026-11-13",
-    "/blog/ai-visibility-consultant-vs-agency-vs-tool/": "2026-08-26",
+    "/blog/ai-visibility-consultant-vs-agency-vs-tool/": "2026-12-28",
     "/blog/what-is-answer-engine-optimization/": "2026-11-23",
     "/blog/which-ai-platform-matters-most/": "2026-08-10",
     "/case-studies/homecalc-ai-visibility/": "2026-08-10",
@@ -222,14 +222,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies/home-services-google-ai-features/": "2026-11-16",
     "/case-studies/nutrition-site-google-ai-features/": "2026-11-17",
     "/research/": "2026-12-28",
-    "/methodology/": "2026-08-09",
+    "/methodology/": "2026-12-28",
     // Metadata switched from a hardcoded CAD title to generateMetadata() so
     // it matches the visitor's real currency, same as the body already did.
     "/ai-visibility/ai-visibility-audit/": "2026-12-28",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
     "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-24",
-    "/ai-visibility/ai-visibility-consultant-us/": "2026-12-19",
-    "/ai-visibility/ai-visibility-consultant-toronto/": "2026-08-31",
+    "/ai-visibility/ai-visibility-consultant-us/": "2026-12-28",
+    "/ai-visibility/ai-visibility-consultant-toronto/": "2026-12-28",
     // Softened an overclaiming sentence ("it works faster") that implied a
     // proven industry-specific result when only HomeCalc (a mortgage site)
     // has actually been measured. 2026-08-31.

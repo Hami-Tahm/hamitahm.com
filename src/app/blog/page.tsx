@@ -195,7 +195,7 @@ const posts = [
     cat: "Strategy",
     title: "AI Visibility Consultant vs Agency vs Tool",
     excerpt:
-      "Software you run yourself, a team on retainer, or one person hired for a specific diagnosis: what each is built for, what each costs, and which one fits your situation.",
+      "Software you run yourself, a team on retainer, or one person hired for a specific diagnosis: what each is built for, who makes the changes, and when an AI SEO agency is the right hire.",
   },
 ];
 
