@@ -428,9 +428,8 @@ export default function ConsultantVsAgencyVsToolPost() {
               person actually doing the analysis on your account may not be
               the person you spoke to when you signed. See{" "}
               <Link href={CONSULTANT_CANADA_URL} style={linkStyle}>
-                why an operator instead of an agency
-              </Link>{" "}
-              for the fuller version of this argument.
+                what an AI visibility consultant in Canada does differently
+              </Link>.
             </p>
             <p style={{ marginBottom: 26 }}>
               <strong style={labelStyle}>An independent consultant</strong> is
@@ -597,7 +596,7 @@ export default function ConsultantVsAgencyVsToolPost() {
               strategy framework, see the hub. For the specific case against
               an agency retainer, see{" "}
               <Link href={CONSULTANT_CANADA_URL} style={linkStyle}>
-                AI visibility & AI search optimization in Canada
+                AI visibility consultant in Canada
               </Link>
               .
             </p>
@@ -669,7 +668,7 @@ export default function ConsultantVsAgencyVsToolPost() {
               />
               <KeepReadingLink
                 href={CONSULTANT_CANADA_URL}
-                title="AI Visibility & AI Search Optimization in Canada"
+                title="AI Visibility Consultant in Canada"
                 tag="Service"
               />
             </div>

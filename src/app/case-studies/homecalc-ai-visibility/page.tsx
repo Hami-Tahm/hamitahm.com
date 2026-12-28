@@ -1112,7 +1112,7 @@ export default function HomeCalcCaseStudy() {
                   href="/ai-visibility/ai-visibility-consultant-canada/"
                   style={{ color: "var(--faint)" }}
                 >
-                  Consultant in Canada
+                  AI visibility consultant in Canada
                 </Link>
               </p>
             </div>

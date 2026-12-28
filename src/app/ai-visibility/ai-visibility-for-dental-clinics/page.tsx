@@ -164,7 +164,7 @@ const FAQ_ITEMS: {
   },
   {
     q: "How much does the audit cost?",
-    a: `${PRICE_DISPLAY}. One-time, no retainer. See the full audit page for what's included.`,
+    a: `${PRICE_DISPLAY}. One-time, no retainer. See the AI visibility audit page for what's included.`,
     auditLink: true,
   },
   {
@@ -245,7 +245,7 @@ const structuredData = {
         acceptedAnswer: {
           "@type": "Answer",
           text: auditLink
-            ? `${PRICE_DISPLAY}. One-time, no retainer. See the full audit page for what's included.`
+            ? `${PRICE_DISPLAY}. One-time, no retainer. See the AI visibility audit page for what's included.`
             : a,
         },
       })),
@@ -851,7 +851,7 @@ export default function AIVisibilityDentalClinics() {
                         {PRICE_DISPLAY}. One-time, no retainer.
                         See the{" "}
                         <Link href={AUDIT_URL} style={{ color: "var(--accent)" }}>
-                          full audit page
+                          AI visibility audit page
                         </Link>{" "}
                         for what&rsquo;s included.
                       </>

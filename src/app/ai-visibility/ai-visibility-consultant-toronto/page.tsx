@@ -328,7 +328,7 @@ export default async function AIVisibilityConsultantToronto() {
                 <span className="arr">&rarr;</span>
               </Link>
               <Link {...cta("toronto", "audit", "hero-secondary")} href={AUDIT_URL} className="btn btn-ghost">
-                See the audit
+                See the AI visibility audit
               </Link>
             </div>
             <p

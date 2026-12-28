@@ -209,7 +209,7 @@ export default function ImplementationPage() {
                 Talk about your plan <span className="arr">&rarr;</span>
               </Link>
               <Link href={OFFERS.audit.href} className="btn btn-ghost">
-                Or start with the audit
+                Or start with the AI visibility audit
               </Link>
             </div>
             <p style={{ marginTop: 16, fontFamily: "var(--mono)", fontSize: 13, color: "var(--faint)" }}>

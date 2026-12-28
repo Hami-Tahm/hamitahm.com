@@ -52,8 +52,8 @@ export default function Home() {
             >
               I’m Hami Tahm, an independent{" "}
               <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)" }}>
-                AI visibility consultant in Toronto
-              </Link>. I test what AI search tells buyers in Canada and the{" "}
+                AI visibility consultant in Canada
+              </Link>, based in Toronto. I test what AI search tells buyers in Canada and the{" "}
               <Link href="/ai-visibility/ai-visibility-consultant-us/" style={{ color: "var(--accent)" }}>United States</Link>.
               You see which competitors get recommended, the sources behind each answer and what to fix first.
             </p>
@@ -91,7 +91,7 @@ export default function Home() {
             </p>
             <p style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px", marginTop: 18, color: "var(--accent)" }}>
               <Link {...cta("home", "sample-report", "proof")} href="/ai-visibility/sample-report/">See a sample report →</Link>
-              <Link {...cta("home", "audit", "proof")} href="/ai-visibility/ai-visibility-audit/">Explore the full audit →</Link>
+              <Link {...cta("home", "audit", "proof")} href="/ai-visibility/ai-visibility-audit/">Explore the AI visibility audit →</Link>
               <Link {...cta("home", "agencies", "proof")} href="/for-agencies/">White-label audits for agencies →</Link>
             </p>
             {/* Stat moved after the identity statement so it reads as proof

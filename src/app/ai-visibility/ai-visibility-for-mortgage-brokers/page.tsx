@@ -11,7 +11,7 @@ const TURNAROUND = "7 business days";
 // No published price (Hami, 2026-11-10): same display line as the rest of the site.
 const PRICE_DISPLAY = AUDIT_PRICE_DISPLAY;
 const PRICE_TERMS = "No retainer required";
-const COST_ANSWER = `${PRICE_DISPLAY} for the one-time AI Visibility Audit. ${PRICE_TERMS}. See the full audit page for what's included.`;
+const COST_ANSWER = `${PRICE_DISPLAY} for the one-time AI Visibility Audit. ${PRICE_TERMS}. See the AI visibility audit page for what's included.`;
 
 // Search snippet (<=158 chars). Kept separate from any long on-page/schema
 // description, which can stay longer. Added 2026-10-03.
@@ -867,7 +867,7 @@ export default function AIVisibilityMortgageBrokers() {
                         {PRICE_DISPLAY} for the one-time AI Visibility Audit. {PRICE_TERMS}.
                         See the{" "}
                         <Link href={AUDIT_URL} style={{ color: "var(--accent)" }}>
-                          full audit page
+                          AI visibility audit page
                         </Link>{" "}
                         for what&rsquo;s included.
                       </>

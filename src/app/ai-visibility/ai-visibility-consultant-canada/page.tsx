@@ -250,7 +250,7 @@ export default function AIVisibilityConsultantCanada() {
               and agencies. Each report shows which competitors AI recommends, which
               sources it cites and what your team should fix first. No retainer is required.{" "}
               <Link href="/ai-visibility/ai-visibility-audit/" style={{ color: "var(--accent)", fontWeight: 500 }}>
-                See what the one-time GEO and AEO audit includes
+                See what the one-time AI visibility audit includes
               </Link>
               .
             </p>
@@ -267,7 +267,7 @@ export default function AIVisibilityConsultantCanada() {
               }}
             >
               <Link {...cta("canada", "audit", "hero")} href={AUDIT_URL} className="btn btn-primary">
-                See the audit and action plan{" "}
+                See the AI visibility audit{" "}
                 <span className="arr">&rarr;</span>
               </Link>
               <Link

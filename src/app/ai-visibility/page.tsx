@@ -342,7 +342,7 @@ export default function AIVisibilityPage() {
                 <span className="arr">&rarr;</span>
               </Link>
               <Link {...cta("hub", "audit", "hero-secondary")} href={AUDIT_URL} className="btn btn-ghost">
-                See the audit
+                See the AI visibility audit
               </Link>
             </div>
           </RevealSection>
@@ -1992,7 +1992,7 @@ export default function AIVisibilityPage() {
               </Link>
 
               <Link
-                href="/ai-visibility/ai-visibility-consultant-canada/"
+                href="/ai-visibility/ai-visibility-for-saas-companies/"
                 className="vert"
               >
                 <div

@@ -791,7 +791,7 @@ export default function SampleReportPage() {
               <p style={{ fontSize: 13.5, color: "var(--faint)", marginTop: 16, lineHeight: 1.6 }}>
                 Not ready for the full audit? The{" "}
                 <Link href={AUDIT_URL} style={{ color: "var(--accent)" }}>
-                  audit page
+                  AI visibility audit page
                 </Link>{" "}
                 covers scope and turnaround in detail.
               </p>
