@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
-import { RESEARCH, RESEARCH_FILES, RESEARCH_LIMITS } from "@/lib/research";
+import { BOT_CHART, RESEARCH, RESEARCH_FILES, RESEARCH_LIMITS } from "@/lib/research";
 import { STUDY, SITES } from "@/lib/citation-study";
 import { API_BENCHMARK as AB } from "@/lib/ai-answer-benchmark-2026-10";
 import { cta } from "@/lib/cta";
+import { ZoomableImage } from "@/components/ZoomableImage";
 
 const SLUG = "/research/";
 
@@ -204,6 +205,22 @@ export default function ResearchPage() {
             <a download href="/research/bot-citations-pages-2026-12-28.csv" style={linkStyle}>Page data (CSV)</a>
             <a download href="/research/bot-citations-weeks-2026-12-28.csv" style={linkStyle}>Weekly data (CSV)</a>
           </div>
+          <figure style={{ marginTop: 26 }}>
+            <ZoomableImage
+              src={BOT_CHART.png}
+              alt={BOT_CHART.alt}
+              width={2400}
+              height={1350}
+              style={{ width: "100%", height: "auto", border: "1px solid var(--line)", borderRadius: 10 }}
+            />
+            <figcaption style={{ marginTop: 12, fontSize: 15, color: "var(--muted)", lineHeight: 1.6 }}>
+              Free to republish with credit. Suggested source line: {BOT_CHART.credit}
+              <span style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 8 }}>
+                <a download href={BOT_CHART.png} style={linkStyle}>Download chart (PNG)</a>
+                <a download href={BOT_CHART.svg} style={linkStyle}>Download chart (SVG)</a>
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

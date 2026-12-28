@@ -107,3 +107,15 @@ export const RESEARCH_LIMITS = [
     body: "Grounding queries are Bing's own aggregated groupings of prompt activity, not verbatim user prompts, and Bing itself describes AI Performance as sampled, aggregated reporting rather than a complete log. This dataset publishes those figures faithfully; it does not and cannot de-aggregate them.",
   },
 ] as const;
+
+/**
+ * Press chart for the December 28, 2026 bot-log study. Figures come from
+ * public/research/bot-citations-pages-2026-12-28.csv (3,865 / 0 and 258 / 726).
+ * A dated asset: publish a new file for new data, do not redraw this one.
+ */
+export const BOT_CHART = {
+  png: "/research/bot-requests-vs-copilot-citations-2026-12-28.png",
+  svg: "/research/bot-requests-vs-copilot-citations-2026-12-28.svg",
+  alt: "Two bar charts with separate scales for hamitahm.com, November 9 to December 28, 2026. AI bot requests: 3,865 to the eight most requested HTML pages, 258 to one essay. Recorded Copilot and partner citations: 0 to the eight pages, 726 to the essay.",
+  credit: "Hami Tahm, Toronto. AI bot requests and Copilot citations on hamitahm.com, Nov 9 to Dec 28, 2026. https://hamitahm.com/blog/ai-bot-activity-vs-citations/",
+} as const;

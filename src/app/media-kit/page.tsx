@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PressHero } from "@/components/PressHero";
 import s from "@/components/Press.module.css";
 import { pressMetadata, shortBio, fullBio, hostIntro } from "@/lib/press";
-import { RESEARCH } from "@/lib/research";
+import { BOT_CHART, RESEARCH } from "@/lib/research";
 
 export const metadata = pressMetadata(
   "/media-kit/",
@@ -35,7 +35,12 @@ export default function MediaKit() {
         <div>
           <h3>What drove a 28% rise in AI bot traffic?</h3>
           <p>On my site, one operator accounted for the entire increase. I can show how splitting the logs by operator changed the conclusion.</p>
-          <Link className={s.link} href="/blog/ai-bot-activity-vs-citations/">Study, chart and data →</Link>
+          <div className={s.links}>
+            <Link href="/blog/ai-bot-activity-vs-citations/">Study and data</Link>
+            <a href={BOT_CHART.png} download>Chart for publication (.png) ↓</a>
+            <a href={BOT_CHART.svg} download>Chart (.svg) ↓</a>
+          </div>
+          <p>The chart compares requests and citations for eight busy pages and one essay. Suggested source line: {BOT_CHART.credit}</p>
           <h3>Can AI cite a company without naming it?</h3>
           <p>In a December 2026 test of five questions from Canadian mortgage brokers, ChatGPT linked to HomeCalc in three answers and named it in two. One link appeared on a source card alone. I own HomeCalc. This was a single day of testing.</p>
           <div className={s.links}>
