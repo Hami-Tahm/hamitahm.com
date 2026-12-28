@@ -1,3 +1,4 @@
+import { BOOKING_URL } from "@/lib/offers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadSuccessEvent from "./LeadSuccessEvent";
@@ -6,7 +7,7 @@ import LeadSuccessEvent from "./LeadSuccessEvent";
  * /contact/thanks/: reached after the server confirms a contact-form lead.
  *
  * NOINDEX and absent from sitemap.ts. The page itself is not the conversion signal:
- * qualified_lead_submit fires only when the form left a confirmed pending record in
+ * contact_form_submit fires only when the form left a confirmed pending record in
  * this browser session, so a direct visit or a refresh records nothing.
  */
 export const metadata: Metadata = {
@@ -50,6 +51,7 @@ export default function ContactThanks() {
             </a>
             .
           </p>
+          <p style={{ marginTop: 24 }}><a className="btn btn-primary" href={BOOKING_URL}>Book a free 20-minute call →</a></p>
           <p style={{ marginTop: 28 }}>
             <Link href="/ai-visibility/sample-report/" style={{ color: "var(--accent)" }}>
               Read the sample report while you wait &rarr;

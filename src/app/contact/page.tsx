@@ -1,3 +1,4 @@
+import { BOOKING_URL } from "@/lib/offers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
@@ -6,7 +7,7 @@ import ContactLeadForm from "@/components/ContactLeadForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Hami Tahm: AI visibility, SEO, partnerships, or ambitious projects. Based in Toronto, Canada.",
+    "Talk to Toronto-based Hami Tahm about an AI visibility audit or a white-label report for a client in Canada or the United States.",
 };
 
 const contactSchema = {
@@ -77,8 +78,8 @@ export default function ContactPage() {
                   marginTop: 24,
                 }}
               >
-                Let&rsquo;s build something{" "}
-                <em style={{ color: "var(--accent)" }}>worth scaling.</em>
+                What do buyers see in{" "}
+                <em style={{ color: "var(--accent)" }}>AI search?</em>
               </h1>
             </RevealSection>
 
@@ -92,9 +93,7 @@ export default function ContactPage() {
                   marginTop: 22,
                 }}
               >
-                Whether you want your business found in AI search, or
-                you&rsquo;re working on something ambitious and thinking
-                globally,{" "}
+                Send your website, target market and one question a buyer might ask. I work from Toronto with companies and agencies in Canada and the United States.{" "}
                 <b style={{ color: "var(--ink)", fontWeight: 500 }}>
                   I read every message.
                 </b>
@@ -128,10 +127,9 @@ export default function ContactPage() {
                     }}
                   >
                     <b style={{ color: "var(--ink)", fontWeight: 600 }}>
-                      AI visibility &amp; SEO
+                      <Link href="/ai-visibility/ai-visibility-audit/">For your business</Link>
                     </b>{" "}
-                    : get found in ChatGPT, Perplexity, and Google
-                    AI&nbsp;Overviews.
+                    See where competitors appear and what your team can improve.
                   </span>
                 </div>
 
@@ -153,10 +151,9 @@ export default function ContactPage() {
                     }}
                   >
                     <b style={{ color: "var(--ink)", fontWeight: 600 }}>
-                      Founders &amp; operators
+                      <Link href="/for-agencies/">For your agency</Link>
                     </b>{" "}
-                    : building something ambitious, especially AI-driven
-                    or with strong distribution loops.
+                    Start with one client and present the audit under your brand.
                   </span>
                 </div>
 
@@ -178,12 +175,13 @@ export default function ContactPage() {
                     }}
                   >
                     <b style={{ color: "var(--ink)", fontWeight: 600 }}>
-                      Collaboration &amp; ideas
+                      <Link href="/ai-visibility/sample-report/">See a sample report</Link>
                     </b>{" "}
-                    : partnerships, advising, or just a good conversation.
+                    Review a finding and its evidence before we talk.
                   </span>
                 </div>
               </div>
+              <a href={BOOKING_URL} className="btn btn-primary" style={{marginTop: 24}}>Book a free 20-minute call →</a>
             </RevealSection>
           </div>
 

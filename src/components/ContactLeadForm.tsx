@@ -2,11 +2,11 @@
 
 import { useRef, useState } from "react";
 import { readFirstTouch, readLeadAttribution } from "@/lib/attribution";
-import { buildLeadEvent, LEAD_PENDING_KEY } from "@/lib/lead-event";
+import { queueInquiry } from "@/lib/lead-event";
 import { HeardFromField } from "@/components/HeardFromField";
 
 /**
- * Qualified-lead form on /contact/ (Google Ads pilot, 2026-10-30).
+ * Contact form on /contact/ (Google Ads pilot, 2026-10-30).
  *
  * Same shape and styling as AgencyPartnerForm. Consumer email addresses are accepted
  * on purpose: qualification happens from company + website + message, not the domain.
@@ -16,10 +16,7 @@ import { HeardFromField } from "@/components/HeardFromField";
  * /contact/thanks/, where the event is pushed once (see src/lib/lead-event.ts).
  */
 
-type Status = "idle" | "sending" | "error" | "invalid";
-
-const FORM_NAME = "contact_qualified_lead";
-const LEAD_TYPE = "ai_visibility_contact";
+type Status = "idle" | "sending" | "error" | "invalid" | "ignored";
 
 export default function ContactLeadForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -57,7 +54,7 @@ export default function ContactLeadForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const out = (await res.json().catch(() => null)) as { ok?: boolean; lead?: boolean } | null;
+      const out = (await res.json().catch(() => null)) as { ok?: boolean; lead?: boolean; inquiryId?: string } | null;
 
       if (res.status === 400) {
         busy.current = false;
@@ -66,17 +63,8 @@ export default function ContactLeadForm() {
       }
       if (!res.ok || !out || out.ok !== true) throw new Error(String(res.status));
 
-      if (out.lead === true) {
-        try {
-          const ev = buildLeadEvent(
-            { form_name: FORM_NAME, lead_type: LEAD_TYPE, page_path: pagePath },
-            firstTouch,
-          );
-          window.sessionStorage.setItem(LEAD_PENDING_KEY, JSON.stringify(ev));
-        } catch {
-          /* storage unavailable: the lead is still delivered, only the event is lost */
-        }
-      }
+      if (out.lead !== true) { setStatus("ignored"); return; }
+      queueInquiry("contact", out.inquiryId);
       // Full page load (not router.push) so every tag sees the thanks page.
       window.location.assign("/contact/thanks/");
     } catch {
@@ -85,6 +73,7 @@ export default function ContactLeadForm() {
     }
   }
 
+  if (status === "ignored") return <p>Thank you.</p>;
   const sending = status === "sending";
 
   return (
@@ -109,7 +98,7 @@ export default function ContactLeadForm() {
             required
             minLength={10}
             maxLength={2000}
-            placeholder="For example: we are not showing up when buyers ask ChatGPT about our category."
+            placeholder="For example, which competitors does ChatGPT recommend to buyers in Chicago or Toronto?"
             style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }}
           />
         </label>
@@ -132,7 +121,7 @@ export default function ContactLeadForm() {
         aria-busy={sending}
         style={{ marginTop: 22, opacity: sending ? 0.6 : 1 }}
       >
-        {sending ? "Sending..." : "Send"} {!sending && <span className="arr">&rarr;</span>}
+        {sending ? "Sending..." : "Send my inquiry"} {!sending && <span className="arr">&rarr;</span>}
       </button>
 
       {status === "invalid" && (

@@ -3,10 +3,9 @@
 import { useEffect } from "react";
 import { flushPendingLeadEvent } from "@/lib/lead-event";
 
-/** Pushes qualified_lead_submit once, only if the form left a confirmed pending record. */
-export default function LeadSuccessEvent() {
+export default function LeadSuccessEvent({ form = "contact" }: { form?: "contact" | "agency" }) {
   useEffect(() => {
-    flushPendingLeadEvent();
-  }, []);
+    flushPendingLeadEvent(form);
+  }, [form]);
   return null;
 }

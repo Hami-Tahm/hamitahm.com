@@ -88,6 +88,7 @@ export async function POST(req: Request) {
   // 2026-11-21: optional self-reported source ("How did you hear about me?").
   const heardFrom = heardFromLine(body.heard_from, body.heard_from_other);
 
+  const inquiryId = crypto.randomUUID();
   const payload = {
     submittedAt: new Date().toISOString(),
     formType: "agency-partner",
@@ -97,6 +98,7 @@ export async function POST(req: Request) {
     // validated by the strict regex above, so it cannot begin with a formula character
     email,
     message: [
+      `Inquiry ID: ${inquiryId} (pending review)`,
       message || "(no message)",
       "",
       "---",
@@ -132,5 +134,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "delivery failed" }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, lead: true, inquiryId });
 }

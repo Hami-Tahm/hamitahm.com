@@ -1,3 +1,4 @@
+import { CANONICAL_DESCRIPTOR } from "@/lib/identity";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
@@ -8,10 +9,8 @@ import FreeCheckFunnel from "@/components/FreeCheckFunnel";
 import { cta } from "@/lib/cta";
 
 export const metadata: Metadata = {
-  // Trimmed to ~150 chars (was ~207 and would truncate in the SERP). Leads with the
-  // exact query: "AI Visibility Consultant in Canada", then the engines.
-  description:
-    "AI Visibility Consultant in Toronto. I help brands earn citations in Google AI Overviews, ChatGPT, Perplexity, and Gemini using AEO and GEO.",
+  title: { absolute: "Hami Tahm | AI Visibility Consultant for Canada & the US" },
+  description: CANONICAL_DESCRIPTOR,
   alternates: {
     canonical: "https://hamitahm.com/",
   },
@@ -33,11 +32,11 @@ export default function Home() {
                 letterSpacing: "-.032em",
               }}
             >
-              Get <EngineRotator /> to{" "}
+              Does <EngineRotator />{" "}
               <em style={{ fontStyle: "italic", color: "var(--accent)" }}>
                 recommend you
               </em>{" "}
-              to your customers.
+              to buyers?
             </h1>
           </RevealSection>
 
@@ -53,20 +52,15 @@ export default function Home() {
             >
               I’m Hami Tahm, an independent{" "}
               <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)" }}>
-                AI visibility consultant in Toronto, Canada
-              </Link>. I test the questions your buyers ask, show who gets recommended
-              and give your team a prioritized action plan.
+                AI visibility consultant in Toronto
+              </Link>. I test what AI search tells buyers in Canada and the{" "}
+              <Link href="/ai-visibility/ai-visibility-consultant-us/" style={{ color: "var(--accent)" }}>United States</Link>.
+              You see which competitors get recommended, the sources behind each answer and what to fix first.
             </p>
           </RevealSection>
 
           <RevealSection delay={0.18}>
             <div style={{ marginTop: 30, maxWidth: 760 }}>
-              {/* Single, consistent CTA across the page (2026-09-08): the free
-                  checker is the low-commitment entry point everything else on
-                  this page points back to. No competing second action.
-                  2026-11-10: the three steps under it say what happens next
-                  (check -> written report -> 20-minute call), shared with the
-                  AEO/GEO landing pages via FreeCheckFunnel. */}
               <FreeCheckFunnel booking={false} ctaPage="home" ctaPosition="hero" />
             </div>
           </RevealSection>
@@ -92,8 +86,13 @@ export default function Home() {
                 lineHeight: 1.65,
               }}
             >
-              I&rsquo;m Hami Tahm. I help businesses get cited and
-              recommended when buyers ask AI engines instead of Google.
+              I run each audit myself. Businesses get a plan their team can implement.
+              Agencies can present the findings under their own brand.
+            </p>
+            <p style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px", marginTop: 18, color: "var(--accent)" }}>
+              <Link {...cta("home", "sample-report", "proof")} href="/ai-visibility/sample-report/">See a sample report →</Link>
+              <Link {...cta("home", "audit", "proof")} href="/ai-visibility/ai-visibility-audit/">Explore the full audit →</Link>
+              <Link {...cta("home", "agencies", "proof")} href="/for-agencies/">White-label audits for agencies →</Link>
             </p>
             {/* Stat moved after the identity statement so it reads as proof
                 of the claim above, not a number interrupting it (2026-09-08). */}
@@ -170,7 +169,7 @@ export default function Home() {
           <RevealSection delay={0.06}>
             <div>
               <WorkItem href="https://homecalc.ca" external live="LIVE" dates="2026 → now" title="HomeCalc.ca" desc="A suite of real-estate calculators for Ontario buyers and investors, built solo, ranking, and earning AI citations." cta="homecalc.ca ↗" />
-              <WorkItem href="/ai-visibility" live="NEW" dates="2026 → now" title="AI Visibility Practice" desc="Productized AEO / GEO work that gets Canadian businesses found across AI search engines." cta="Learn more ↗" />
+              <WorkItem href="/ai-visibility" live="NEW" dates="2026 → now" title="AI Visibility Practice" desc="AI search audits and action plans for businesses and agencies across Canada and the United States." cta="Learn more ↗" />
               <WorkItem href="/hami-tahm" dates="2014 → now" title="A decade of ventures" desc="Marketplaces, service platforms, diet & health apps, and marketing tools across two markets. Some scaled, some sunset; all sharpened the system." cta="The full story ↗" />
             </div>
           </RevealSection>
@@ -204,22 +203,25 @@ export default function Home() {
         <div className="wrap about-grid">
           <RevealSection>
             <div>
-              <SectionLabel number="05" text="About" />
+              <SectionLabel number="05" text="How I work" />
               <h2 style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: "clamp(26px, 3.4vw, 40px)", lineHeight: 1.12, letterSpacing: "-.02em" }}>
-                I build, test, and ship in public,{" "}
-                <em style={{ fontStyle: "italic", color: "var(--accent)" }}>with speed and real-world validation.</em>
+                When AI names a competitor,{" "}
+                <em style={{ fontStyle: "italic", color: "var(--accent)" }}>what can you change?</em>
               </h2>
               <p style={{ marginTop: 22, fontSize: 16, color: "var(--muted)", maxWidth: "54ch", lineHeight: 1.65 }}>
-                Across roughly fourteen ventures, the method never changed. The bet now is on AI-era search and a product worth scaling.
+                I compare the answers buyers see with the sources those answers cite. You get the original questions and a list of changes ordered by priority.
+              </p>
+              <p style={{ marginTop: 20, color: "var(--accent)" }}>
+                <Link {...cta("home", "contact", "final")} href="/contact/">Discuss your market with me →</Link>
               </p>
             </div>
           </RevealSection>
           <RevealSection delay={0.06}>
             <div>
-              <Principle n="01" bold="Build fast." text="Ship the smallest real version, this week." />
-              <Principle n="02" bold="Test aggressively." text="Let the market, not the plan, decide." />
-              <Principle n="03" bold="Kill what doesn't work." text="No sunk-cost loyalty." />
-              <Principle n="04" bold="Double down on what does." text="Concentrate every resource on the winner." />
+              <Principle n="01" bold="Choose a market." text="Start with the location and questions that matter to your buyers." />
+              <Principle n="02" bold="Compare the answers." text="See which competitors get mentioned, cited or recommended." />
+              <Principle n="03" bold="Check the sources." text="Trace the claims back to the pages AI links to." />
+              <Principle n="04" bold="Plan the edits." text="Give your team the first pages to change and the questions to retest." />
             </div>
           </RevealSection>
         </div>

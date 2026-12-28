@@ -219,9 +219,9 @@ export default function CheckerForm() {
         const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({
-          event: "ai_checker_submit",
+          event: isWaitlist ? "ai_checker_waitlist" : "ai_checker_submit",
           engines,
-          country: resolvedCountry,
+          country: isWaitlist ? "Other" : resolvedCountry,
           // Keep these separable in GA4: a waitlist signup is demand for a market
           // that doesn't exist yet, not a delivered report. Counting them as one
           // number would overstate the funnel.

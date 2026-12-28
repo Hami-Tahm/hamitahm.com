@@ -143,7 +143,7 @@ export default function AboutPage() {
                   on what works.
                 </h1>
                 <p style={{ marginTop: 28, fontSize: "clamp(17px, 2vw, 20px)", color: "var(--muted)", maxWidth: "54ch", lineHeight: 1.65 }}>
-                  Hami Tahm is an independent <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)", fontWeight: 500 }}>AI visibility consultant in Canada</Link> and the founder of HomeCalc.ca. He runs GEO and AEO audits from Toronto and publishes his <Link href="/research/" style={{ color: "var(--accent)", fontWeight: 500 }}>research data and methods</Link>. He works with <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses across Toronto and the GTA</Link>, and explains <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>how SEO and AI search fit together</Link> for buyers who still search for an SEO expert. He does not sell SEO delivery or implementation. Every result he publishes is traceable to a <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case study</Link>.
+                  Hami Tahm is an independent <Link href="/ai-visibility/ai-visibility-consultant-canada/" style={{ color: "var(--accent)", fontWeight: 500 }}>AI visibility consultant in Canada</Link> and the founder of HomeCalc.ca. Based in Toronto, he conducts AI search research, runs GEO and AEO audits for businesses and agencies across Canada and the United States and publishes his <Link href="/research/" style={{ color: "var(--accent)", fontWeight: 500 }}>research data and methods</Link>. He works with <Link href="/ai-visibility/ai-visibility-consultant-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>businesses across Toronto and the GTA</Link>, and explains <Link href="/seo-expert-toronto/" style={{ color: "var(--accent)", fontWeight: 500 }}>how SEO and AI search fit together</Link> for buyers who still search for an SEO expert. He does not sell SEO delivery or implementation. Every result he publishes is traceable to a <Link href="/case-studies/" style={{ color: "var(--accent)", fontWeight: 500 }}>case study</Link>.
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22 }}>
                   <Link href="/media-kit/" className="btn btn-ghost">Media kit →</Link>
@@ -496,13 +496,13 @@ export default function AboutPage() {
               <p style={{ color: "var(--ink)", maxWidth: "68ch", lineHeight: 1.7, margin: 0 }}>
                 <strong style={{ fontWeight: 600 }}>Hami Tahm</strong> is an AI Visibility
                 Consultant based in Toronto, Canada. He specialises in Answer Engine
-                Optimization (AEO) and Generative Engine Optimization (GEO), helping Canadian
-                trust-based local businesses (dental clinics, mortgage brokers, realtors
+                Optimization (AEO) and Generative Engine Optimization (GEO), helping Canadian and US
+                local businesses (dental clinics, mortgage brokers, realtors
                 and law firms) get cited and recommended in AI-generated answers from
                 Google AI Overviews, ChatGPT, Perplexity and Gemini. He is the founder
                 of HomeCalc.ca, which he grew from near-zero to{" "}
                 {HOMECALC_CLAIMS.appearancesInTimeframe} ({HOMECALC_PROOF.window}), and a co-founder of Houmse.com. He works
-                solo, on flat-fee, fixed-scope engagements rather than open-ended retainers.
+                independently, with scope and price agreed after a free call.
               </p>
             </div>
           </RevealSection>

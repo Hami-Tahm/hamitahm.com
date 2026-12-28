@@ -123,6 +123,7 @@ const nextConfig: NextConfig = {
        * report hasn't surfaced yet, including /category/unicorn-🦄/, which is
        * percent-encoded in the wild and would be miserable to enumerate by hand.
        */
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/page/:n", destination: "/blog/", permanent: true },
       { source: "/category/:slug*", destination: "/blog/", permanent: true },
     ];

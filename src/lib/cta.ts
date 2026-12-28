@@ -11,7 +11,7 @@
  *   - An ID must be unique on its page. If you add a second CTA with the same
  *     page + destination + position, give it a new position ("final-2").
  *   - cta_click is a SECONDARY engagement event. It is not a lead, not a GA4
- *     key event and not a Google Ads conversion. Leads stay qualified_lead_submit
+ *     key event and not a Google Ads conversion. Inquiries use contact_form_submit
  *     and the checker's "Free check request".
  *   - Never put user input, emails or query strings in an ID.
  */

@@ -193,6 +193,20 @@ export default function ResearchPage() {
         </div>
       </header>
 
+      <section aria-labelledby="bot-log-study" style={{ padding: "32px 0" }}>
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <div style={eyebrow}><span style={eyebrowLine} />Toronto · December 28, 2026</div>
+          <h2 id="bot-log-study" style={{ ...h2Style, scrollMarginTop: 110 }}>Which pages did AI bots visit, and which did Copilot cite?</h2>
+          <p style={pStyle}>I compared 17,574 AI bot requests on my site with citations reported by Microsoft Clarity. The eight most requested pages received no recorded citations from Copilot and its partners. All 726 recorded citations in the November 9 to December 28 window went to one essay. The newest days may be incomplete.</p>
+          <p style={pStyle}>This compares all AI bot operators with one citation network on a single site. It cannot establish what caused a citation.</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
+            <Link href="/blog/ai-bot-activity-vs-citations/" style={linkStyle}>Study and methods →</Link>
+            <a download href="/research/bot-citations-pages-2026-12-28.csv" style={linkStyle}>Page data (CSV)</a>
+            <a download href="/research/bot-citations-weeks-2026-12-28.csv" style={linkStyle}>Weekly data (CSV)</a>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby={decemberId} style={{ padding: "32px 0 56px" }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
           <div style={eyebrow}><span style={eyebrowLine} />Canada · December 18, 2026</div>

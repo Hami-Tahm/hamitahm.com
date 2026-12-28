@@ -1,3 +1,4 @@
+import LeadSuccessEvent from "@/app/contact/thanks/LeadSuccessEvent";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealSection } from "@/components/Reveal";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 export default function AgencyPartnerThanks() {
   return (
     <section style={{ padding: "clamp(80px, 14vh, 150px) 0" }}>
+      <LeadSuccessEvent form="agency" />
       <div className="wrap">
         <RevealSection>
           <div style={{ maxWidth: "54ch" }}>

@@ -33,12 +33,12 @@ import { AUDIT_PLATFORMS, OFFERS } from "./offers";
 export const CANONICAL_TITLE = "AI Visibility Consultant in Toronto";
 
 export const CANONICAL_DESCRIPTOR =
-  "AI Visibility Consultant in Toronto. I help brands earn citations in Google AI Overviews, ChatGPT, Perplexity, and Gemini using AEO and GEO.";
+  "AI Visibility Consultant in Toronto serving Canada and the United States. I audit AI search answers and give businesses and agencies an action plan.";
 
 /** Footer variant. Kept as a separate export so the footer import stays stable. */
 export const CANONICAL_DESCRIPTOR_PROSE = CANONICAL_DESCRIPTOR;
 
-/** Off-site profiles: X bio, LinkedIn, Linktree, Clutch, GitHub, Medium and the rest. 153 chars. */
+/** Off-site profiles: X bio, LinkedIn, Linktree, Clutch, GitHub, Medium and the rest. */
 export const CANONICAL_DESCRIPTOR_PROFILE = `${CANONICAL_DESCRIPTOR} HamiTahm.com`;
 
 /**
@@ -66,7 +66,7 @@ export const QUOTABLE_FACTS: readonly string[] = [
 
   `Each audit tests ${OFFERS.audit.scope.promptCountWord} buyer prompts across ${AUDIT_PLATFORMS.length} AI platforms: ${AUDIT_PLATFORMS.join(", ")}. Every result is recorded with the engine, the country it was recorded from, and the date.`,
 
-  `Engagements are one-time and flat-fee. No retainer is required to start, and monitoring afterwards is optional and runs on a fixed term rather than open-ended.`,
+  `The audit is a one-time engagement priced after a free call. No retainer is required to start, and monitoring afterwards is optional and runs on a fixed term rather than open-ended.`,
 
   `The full audit deliverable is published, built on sites he owns rather than a fictional example, and it includes an unflattering result: a site that earned thousands of AI citations while the page it sells earned twelve.`,
 

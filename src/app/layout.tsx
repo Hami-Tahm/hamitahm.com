@@ -10,7 +10,7 @@ import { CalBookingEmbed } from "@/components/CalBookingEmbed";
 import { StickyCheckerCta } from "@/components/StickyCheckerCta";
 import { CANONICAL_DESCRIPTOR } from "@/lib/identity";
 
-const GA_ID = "G-Z1L4M2SD14";
+
 const GTM_ID = "GTM-P3HNG5HQ";
 const GOOGLE_ADS_ID = "AW-18546533331";
 /*
@@ -235,7 +235,7 @@ const siteStructuredData = {
         "@type": "ContactPoint",
         email: "hami@hamitahm.com",
         contactType: "sales",
-        areaServed: "CA",
+        areaServed: ["CA", "US"],
       },
       // Mirrors the Person node's knowsAbout: same practice, same expertise,
       // worth declaring on both nodes since a consumer may only read one.
@@ -261,7 +261,7 @@ const siteStructuredData = {
        */
       image: "https://hamitahm.com/images/hami-tahm/hami-tahm-portrait.png",
       founder: { "@id": "https://hamitahm.com/#hami-tahm" },
-      areaServed: { "@type": "Country", name: "Canada" },
+      areaServed: ["Canada", "United States"].map(name => ({ "@type": "Country", name })),
       foundingDate: "2024",
       /*
        * The working space is a dedicated desk in an incubator at this address. Hami

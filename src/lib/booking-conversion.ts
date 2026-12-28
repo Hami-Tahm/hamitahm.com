@@ -1,19 +1,8 @@
-/**
- * One place that records "a call was booked" (2026-11-16).
- *
- * Fires, once per browser session:
- *   1. dataLayer `call_booked` (GA4 via GTM), and
- *   2. the Google Ads conversion "Submit lead form". That action counts ONE per ad
- *      click, so a visitor who both submits the contact form and books is counted once.
- *
- * Called from two places:
- *   - src/components/CalBookingEmbed.tsx, when the Cal.com embed reports a completed
- *     booking (the live path: Cal.com's free plan has no "Redirect on booking").
- *   - src/app/contact/booked/BookedEvent.tsx, kept for the day the redirect exists.
- *
- * PRIVACY: nothing about the booking (name, email, time) is read or sent. Only the
- * fact that a booking happened, the tool and the page path.
- */
+import { trackFunnelEvent } from "./funnel-events";
+
+// Cal can deliver both callback versions. Count the first confirmation only,
+// including when browser storage is unavailable. A referral alone cannot book.
+let recorded = false;
 const SESSION_KEY = "ht_call_booked_sent";
 export const GOOGLE_ADS_LEAD_DESTINATION = "AW-18546533331/fNHOCPDV_64dENPH1otF";
 
@@ -23,7 +12,9 @@ type Win = Window & {
 };
 
 /** Returns true if it fired, false if this session already recorded a booking. */
-export function recordCallBooked(surface: "embed" | "redirect"): boolean {
+export function recordCallBooked(surface: "embed"): boolean {
+  if (recorded) return false;
+  recorded = true;
   try {
     if (window.sessionStorage.getItem(SESSION_KEY)) return false;
     window.sessionStorage.setItem(SESSION_KEY, "1");
@@ -33,13 +24,7 @@ export function recordCallBooked(surface: "embed" | "redirect"): boolean {
 
   const w = window as Win;
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({
-    event: "call_booked",
-    booking_tool: "cal.com",
-    booking_surface: surface,
-    page_path: window.location.pathname,
-  });
-
+  trackFunnelEvent("call_booked", { booking_tool: "cal.com", booking_surface: surface });
   w.gtag =
     w.gtag ||
     function () {

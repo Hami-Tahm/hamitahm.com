@@ -179,11 +179,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // `priority` and `changeFrequency` are kept for other consumers (Bing/IndexNow),
   // but note Google ignores both; they are not worth arguing about.
   const LAST_MODIFIED: Record<string, string> = {
-    "/hami-tahm/": "2026-12-19",
-    "/media-kit/": "2026-12-19",
-    "/speaker/": "2026-12-19",
+    "/hami-tahm/": "2026-12-28",
+    "/media-kit/": "2026-12-28",
+    "/contact/": "2026-12-28",
+    "/for-agencies/": "2026-12-28",
+    "/speaker/": "2026-12-28",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.
-    "/": "2026-08-31",
+    "/": "2026-12-28",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.
     // Hub stat now reads LATEST_QUARTER (Jul-Sep 2026), 2026-10-03.
     "/ai-visibility/": "2026-10-03",
@@ -219,11 +221,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies/homecalc-ai-benchmark-canada/": "2026-10-20",
     "/case-studies/home-services-google-ai-features/": "2026-11-16",
     "/case-studies/nutrition-site-google-ai-features/": "2026-11-17",
-    "/research/": "2026-12-18",
+    "/research/": "2026-12-28",
     "/methodology/": "2026-08-09",
     // Metadata switched from a hardcoded CAD title to generateMetadata() so
     // it matches the visitor's real currency, same as the body already did.
-    "/ai-visibility/ai-visibility-audit/": "2026-12-24",
+    "/ai-visibility/ai-visibility-audit/": "2026-12-28",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
     "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-24",
     "/ai-visibility/ai-visibility-consultant-us/": "2026-12-19",

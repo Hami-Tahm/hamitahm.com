@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   // Buyers search this deliverable as "ChatGPT visibility audit", "AI search audit"
   // and "AEO audit" as often as "AI visibility audit"; title/description carry the
   // aliases so one page ranks for the whole cluster.
-  title: "One-Time AI Visibility Audit in Canada | GEO & AEO",
+  title: "One-Time AI Visibility Audit for Canada & the US | GEO & AEO",
   description: META_DESCRIPTION,
   alternates: {
     canonical: "https://hamitahm.com/ai-visibility/ai-visibility-audit/",
@@ -195,7 +195,7 @@ function buildStructuredData(faqItems: ReturnType<typeof buildFaqItems>) {
         "@type": "Service",
         name: "AI Visibility Audit",
         serviceType: "AI Visibility Consulting",
-        areaServed: "Canada",
+        areaServed: ["Canada", "United States"],
         provider: { "@id": "https://hamitahm.com/#hami-tahm" },
         offers: {
           "@type": "Offer",
@@ -285,8 +285,8 @@ export default async function AIVisibilityAudit() {
               Claude, Microsoft Copilot and Perplexity, compare your brand with up to
               three competitors and show your team what to fix first. You get a written
               report, a prioritized action plan, a 60-minute walkthrough and 14 days for
-              follow-up questions. Your team handles implementation. We agree on the fee
-              after a free scoping call.
+              follow-up questions. Your team handles implementation. I work with teams across
+              Canada and the United States.
             </p>
           </RevealSection>
 

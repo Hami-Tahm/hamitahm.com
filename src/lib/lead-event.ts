@@ -1,85 +1,37 @@
-/**
- * qualified_lead_submit: the conversion event for the contact lead form.
- *
- * The form stores a PENDING record in sessionStorage only after the server confirms
- * delivery ({ ok: true, lead: true }) and then loads /contact/thanks/. The thanks page
- * pushes the event once and deletes the record, so:
- *   - a button click or a failed submit never produces the event,
- *   - a refresh or a direct visit to /contact/thanks/ does not either,
- *   - it fires on a full page where GTM has loaded, not during an unload.
- *
- * NO PII: the record and the event carry campaign fields and form metadata only.
- * Name, email, company, website and message never enter it.
- */
+import { trackFunnelEvent } from "./funnel-events";
 
-import { ATTRIBUTION_KEYS, type FirstTouch } from "./attribution";
+// Keep the visitor's text, email, campaign parameters and website out of GA4.
+// A random receipt links an accepted inquiry to its row in the private inbox.
+// Only an operator reviewing that row can later qualify it.
+export type Form = "contact" | "agency";
+const pendingKey = (form: Form) => "ht_received_" + form;
+const receipt = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-export const LEAD_PENDING_KEY = "ht_lead_pending";
-export const LEAD_EVENT = "qualified_lead_submit";
-const GOOGLE_ADS_LEAD_DESTINATION = "AW-18546533331/fNHOCPDV_64dENPH1otF";
-
-export type LeadEvent = {
-  event: typeof LEAD_EVENT;
-  form_name: string;
-  lead_type: string;
-  page_path: string;
-  utm_source?: string;
-  utm_medium?: string;
-  utm_campaign?: string;
-  utm_term?: string;
-  utm_content?: string;
-  gclid?: string;
-  landing_path?: string;
-};
-
-/** Pure: builds the dataLayer payload from an allow-list only. Exported for tests. */
-export function buildLeadEvent(
-  meta: { form_name: string; lead_type: string; page_path: string },
-  firstTouch: FirstTouch | null,
-): LeadEvent {
-  const ev: LeadEvent = {
-    event: LEAD_EVENT,
-    form_name: meta.form_name,
-    lead_type: meta.lead_type,
-    page_path: meta.page_path,
-  };
-  if (firstTouch) {
-    for (const k of ATTRIBUTION_KEYS) {
-      const v = firstTouch[k];
-      if (v) ev[k] = v;
-    }
-    if (firstTouch.landing_path) ev.landing_path = firstTouch.landing_path;
-  }
-  return ev;
+function record(form: Form, id: string) {
+  if (form === "contact") trackFunnelEvent("contact_form_submit", { form_name: form, inquiry_id: id });
+  else trackFunnelEvent("agency_partner_submit", { form_name: form, inquiry_id: id });
 }
 
-/** Called on /contact/thanks/. Pushes the pending event once, then clears it. */
-export function flushPendingLeadEvent(): boolean {
+export function queueInquiry(form: Form, id: unknown) {
+  if (typeof id !== "string" || !receipt.test(id)) return;
   try {
-    const raw = window.sessionStorage.getItem(LEAD_PENDING_KEY);
-    if (!raw) return false;
-    window.sessionStorage.removeItem(LEAD_PENDING_KEY);
-    const ev = JSON.parse(raw) as LeadEvent;
-    if (ev?.event !== LEAD_EVENT) return false;
-    const w = window as unknown as {
-      dataLayer?: Record<string, unknown>[];
-      gtag?: (...args: unknown[]) => void;
-    };
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push(ev as unknown as Record<string, unknown>);
-    // Google Ads receives the same confirmed, once-only lead signal. No PII is sent.
-    w.gtag = w.gtag || function () {
-      // gtag.js expects its queued commands as the function's special
-      // `arguments` object, not as a normal array.
-      w.dataLayer?.push(arguments as unknown as Record<string, unknown>);
-    };
-    w.gtag("event", "conversion", {
-      send_to: GOOGLE_ADS_LEAD_DESTINATION,
-      value: 1,
-      currency: "CAD",
-    });
-    return true;
+    window.sessionStorage.setItem(pendingKey(form), JSON.stringify({ id, time: Date.now() }));
   } catch {
-    return false;
+    // Best effort before navigating if storage is disabled.
+    try { record(form, id); } catch { /* analytics must not affect delivery */ }
   }
+}
+
+export function flushPendingLeadEvent(form: Form): boolean {
+  try {
+    const key = pendingKey(form);
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return false;
+    window.sessionStorage.removeItem(key);
+    const { id, time } = JSON.parse(raw);
+    if (typeof id !== "string" || !receipt.test(id) || !Number.isFinite(time)
+        || time > Date.now() || Date.now() - time > 300000) return false;
+    record(form, id);
+    return true;
+  } catch { return false; }
 }

@@ -85,15 +85,14 @@ const BOT_KINDS = [
 
 /**
  * Clarity, Bot activity, request status with status codes, 90-day view (logs from
- * Nov 9), re-read later on Dec 28, 2026 than the totals above, so the sum is a few
- * requests higher. Redirected = 308 (3,539) + 304 (52). Unsuccessful = 404 (857),
+ * Nov 9), read Dec 28, 2026. Redirected = 308 (3,534) + 304 (52). Unsuccessful = 404 (856),
  * 403 (350), 499 (67), 400 (4), 522 (2).
  */
 const STATUS_ROWS = [
-  { status: "Successful (200, 206)", requests: "12,715", share: "72.3%" },
-  { status: "Redirected (308)", requests: "3,539", share: "20.1%" },
+  { status: "Successful (200, 206)", requests: "12,709", share: "72.3%" },
+  { status: "Redirected (308)", requests: "3,534", share: "20.1%" },
   { status: "Not modified (304)", requests: "52", share: "0.3%" },
-  { status: "Not found (404)", requests: "857", share: "4.9%" },
+  { status: "Not found (404)", requests: "856", share: "4.9%" },
   { status: "Refused (403)", requests: "350", share: "2.0%" },
   { status: "Other errors", requests: "73", share: "0.4%" },
 ] as const;
@@ -378,7 +377,7 @@ export default function HowToIncreaseAiBotActivityPost() {
               training crawler 2.9 times after August 2025.
             </p>
             <p style={{ marginBottom: 26 }}>
-              So if you only want a bigger number, wait. It will grow without you.
+              So if you only want a bigger number, wait. A single crawler can raise it without any changes on your site.
               The question worth asking is how to raise the part that can end in an
               answer.
             </p>
@@ -390,7 +389,7 @@ export default function HowToIncreaseAiBotActivityPost() {
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
-              Microsoft Clarity logged 17,570 AI bot requests to this site in about
+              Microsoft Clarity logged 17,574 AI bot requests to this site in about
               seven weeks. 76.9% came from crawlers, 16.0% from search bots and
               7.0% from assistants fetching for a user.
             </p>
@@ -398,7 +397,7 @@ export default function HowToIncreaseAiBotActivityPost() {
               From November to December the weekly total rose 28%. One operator
               did it: Meta&rsquo;s crawler went from about 80 requests a week to
               about 1,330. Every other operator combined fell 30%. Search and
-              assistant requests stayed flat, between 416 and 786 a week.
+              assistant requests averaged 588 a week in the first period and 550 in the second.
             </p>
             <p style={{ marginBottom: 26 }}>
               In the same data, the eight pages bots requested most got no Copilot
@@ -487,10 +486,10 @@ export default function HowToIncreaseAiBotActivityPost() {
             <p style={{ marginBottom: 22 }}>
               About one request in four ended in a redirect or an error. Not all of
               that is waste. The 52 responses with code 304 mean the bot&rsquo;s saved
-              copy is still current, which is the system working well. The 3,539
-              permanent redirects and the 857 not-found responses are the real
-              waste. The causes are ordinary, and I could see them in the path
-              list:
+              copy is still current, which is the system working well. The 3,534
+              permanent redirects and 856 missing-page responses merit a closer look.
+              Start with internal links to old addresses. Here are three patterns
+              I saw in the path list.
             </p>
             <ul style={{ marginBottom: 22, paddingLeft: 24 }}>
               <li style={{ marginBottom: 10 }}>
@@ -502,14 +501,14 @@ export default function HowToIncreaseAiBotActivityPost() {
                 The same page requested with and without a trailing slash.
               </li>
               <li>
-                Addresses from an old version of the site. One old category URL
-                that no longer exists still got 60 requests.
+                The old sitemap address, <code>/sitemap_index.xml</code>, returned 404 on
+                54 requests. I mapped that address to the current sitemap.
               </li>
             </ul>
             <p style={{ marginBottom: 22 }}>
-              The 350 responses with code 403 are a different problem. Something
-              refused the bot before it reached a page. If you see these, find out
-              which bots were refused and whether you meant to refuse them.
+              I also checked the paths behind the 350 refusals (403). Some requests
+              were for private configuration files that should stay blocked. Check
+              public pages separately before you change any firewall rule.
             </p>
             <p style={{ marginBottom: 22 }}>
               What to do:

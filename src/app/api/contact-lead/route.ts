@@ -5,7 +5,7 @@ import { heardFromLine } from "@/lib/heard-from";
 /**
  * POST /api/contact-lead
  *
- * The qualified-lead form on /contact/ (Google Ads pilot, 2026-10-30). Validates the
+ * The contact form on /contact/ (Google Ads pilot, 2026-10-30). Validates the
  * lead and forwards it to the SAME Apps Script webhook the /for-agencies/ form already
  * uses (env AGENCY_SHEET_WEBHOOK), which appends a row to the Leads sheet and emails
  * hami@hamitahm.com. Reusing it means no new secret, provider or script: the delivery
@@ -15,7 +15,7 @@ import { heardFromLine } from "@/lib/heard-from";
  * The webhook URL is server-only (Vercel env), never sent to the browser.
  *
  * Response contract the client relies on:
- *   200 { ok: true, lead: true }  -> delivered; the client may record a conversion
+ *   200 { ok: true, lead: true }  -> delivered; record form receipt only
  *   200 { ok: true }              -> honeypot hit; looks fine to a bot, NOT a lead
  *   400 / 500 / 502 { ok: false } -> not delivered; the client shows an error
  */
@@ -84,6 +84,7 @@ export async function POST(req: Request) {
   // 2026-11-21: optional self-reported source ("How did you hear about me?").
   const heardFrom = heardFromLine(body.heard_from, body.heard_from_other);
 
+  const inquiryId = crypto.randomUUID();
   const payload = {
     submittedAt: new Date().toISOString(),
     formType: "contact-lead",
@@ -92,10 +93,11 @@ export async function POST(req: Request) {
     website,
     email,
     message: [
+      `Inquiry ID: ${inquiryId} (pending review)`,
       need,
       "",
       "---",
-      "Lead type: qualified contact lead (hamitahm.com contact form)",
+      "Type: contact inquiry (hamitahm.com)",
       `Form page: ${pagePath}`,
       `How they heard about me (self-reported): ${heardFrom || "(not answered)"}`,
       "",
@@ -125,5 +127,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "delivery failed" }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true, lead: true });
+  return NextResponse.json({ ok: true, lead: true, inquiryId });
 }

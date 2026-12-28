@@ -227,7 +227,7 @@ export default function ForAgencies() {
                 lineHeight: 1.65,
               }}
             >
-              I’m Hami Tahm, an independent consultant in Toronto. I run white-label GEO and AEO
+              I’m Hami Tahm, an independent AI visibility consultant in Toronto serving agencies in Canada and the United States. I run white-label GEO and AEO
               audits across {AUDIT_PLATFORM_COUNT_WORD} AI platforms. Start with one client. You get a report
               under your brand and a prioritized action plan. Your team presents the findings
               and handles implementation.

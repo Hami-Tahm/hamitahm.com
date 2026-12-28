@@ -10,8 +10,7 @@ import BookedEvent from "./BookedEvent";
  * (src/components/CalBookingEmbed.tsx), which records the conversion itself. This
  * page is kept for the day the redirect is available.
  *
- * NOINDEX and absent from sitemap.ts. If reached from Cal.com, fires `call_booked`
- * and the Google Ads lead conversion once per session (see BookedEvent).
+ * NOINDEX and absent from sitemap.ts. Redirects alone never count as bookings.
  */
 export const metadata: Metadata = {
   title: "You're booked",

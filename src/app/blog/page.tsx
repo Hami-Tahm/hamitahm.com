@@ -32,7 +32,7 @@ const posts = [
   {
     href: "/blog/ai-bot-activity-vs-citations/",
     cat: "Original research",
-    title: "AI Bot Activity Did Not Predict AI Citations on My Site: 17,500 Requests Measured",
+    title: "17,574 AI Bot Requests on One Site. Which Pages Did Copilot Cite?",
     excerpt:
       "Seven weeks of server logs set against Copilot citations. The eight most requested pages got none, one training crawler moved the whole total, and a narrower number to watch instead.",
   },

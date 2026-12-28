@@ -33,6 +33,9 @@ export default function MediaKit() {
       <section className={s.row}>
         <h2>Story ideas</h2>
         <div>
+          <h3>What drove a 28% rise in AI bot traffic?</h3>
+          <p>On my site, one operator accounted for the entire increase. I can show how splitting the logs by operator changed the conclusion.</p>
+          <Link className={s.link} href="/blog/ai-bot-activity-vs-citations/">Study, chart and data →</Link>
           <h3>Can AI cite a company without naming it?</h3>
           <p>In a December 2026 test of five questions from Canadian mortgage brokers, ChatGPT linked to HomeCalc in three answers and named it in two. One link appeared on a source card alone. I own HomeCalc. This was a single day of testing.</p>
           <div className={s.links}>

@@ -87,7 +87,7 @@ const AGENT_KINDS = [
 const FAQ_ITEMS = [
   {
     q: "How do I get AI agents to visit my website?",
-    a: "You cannot trigger agent visits yourself. An agent visits when a person asks an AI system something and the system chooses your page. What you control is five things: being in the search index the agent uses, not blocking it at your firewall or in robots.txt, serving complete HTML it can read, making forms and buttons usable by a browser agent, and publishing pages that answer the questions people ask. Then measure visits in server logs, because normal analytics miss most of them.",
+    a: "You can test a direct URL yourself. Unprompted discovery is a different test. An agent visits when a person asks an AI system something and the system chooses your page. What you control is five things: being in the search index the agent uses, not blocking it at your firewall or in robots.txt, serving complete HTML it can read, making forms and buttons usable by a browser agent, and publishing pages that answer the questions people ask. Then measure visits in server logs, because normal analytics miss most of them.",
   },
   {
     q: "Do AI agents obey robots.txt?",
@@ -312,7 +312,7 @@ export default function HowToGetMoreAiAgentVisitsPost() {
                 </li>
                 <li>
                   Measure first. On my own site Clarity detected 1 agent session in
-                  90 days, next to 1,235 assistant fetches and 17,570 AI bot
+                  90 days, next to 1,235 assistant fetches and 17,574 AI bot
                   requests. Know your baseline before you plan.
                 </li>
               </ul>
@@ -376,8 +376,8 @@ export default function HowToGetMoreAiAgentVisitsPost() {
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
               When someone asks ChatGPT a question, it does not browse the whole
-              web. It searches an index and opens a few results. If your page is
-              not in that index, the agent never sees a reason to visit.
+              web. It searches an index and opens a few results. An indexed page can surface in those results. A user can also give
+              the agent a URL directly.
             </p>
             <ul style={{ marginBottom: 22, paddingLeft: 24 }}>
               <li style={{ marginBottom: 10 }}>
@@ -421,8 +421,7 @@ export default function HowToGetMoreAiAgentVisitsPost() {
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
-              This is where most lost agent visits happen, and the site owner
-              usually does not know. The block is at the firewall or CDN, not in{" "}
+              A firewall or CDN can still challenge an agent that you allow in{" "}
               <span style={codeStyle}>robots.txt</span>.
             </p>
             <ul style={{ marginBottom: 22, paddingLeft: 24 }}>
@@ -456,7 +455,7 @@ export default function HowToGetMoreAiAgentVisitsPost() {
               <li>
                 <strong>Mind the CAPTCHA.</strong> Anthropic says its bots will not
                 try to get past CAPTCHAs. A challenge page in front of your content
-                means no visit, and no error you will ever see.
+                can block the task. Check your CDN logs for the requested URL and response status.
               </li>
             </ul>
             <p style={{ marginBottom: 26 }}>
@@ -549,6 +548,13 @@ export default function HowToGetMoreAiAgentVisitsPost() {
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
+              Try two checks in separate new chats. First, supply your URL and
+              ask the agent to find a public fact, such as your service area. Then ask
+              it to recommend providers in that city without naming your business.
+              Save the answer, sources and date for each. Passing the first test shows
+              access. The second tests discovery for that query.
+            </p>
+            <p style={{ marginBottom: 22 }}>
               Steps 1 to 4 remove blockers. They do not create demand. An agent
               opens your page when a person asks something your page answers and
               the AI system picks your URL from its results.
@@ -557,7 +563,7 @@ export default function HowToGetMoreAiAgentVisitsPost() {
               My own logs show how separate these are. Over seven weeks, total AI
               bot requests on this site moved between 1,442 and 3,314 a week.
               Assistant fetches, the ones a user&rsquo;s request starts, stayed
-              between 91 and 277. More crawling did not bring more people. The
+              between 91 and 277. Those requests do not tell me how many people visited. The
               full numbers are in{" "}
               <Link href={DATA_POST_URL} style={linkStyle}>
                 AI bot activity vs AI citations

@@ -1,5 +1,6 @@
 "use client";
 
+import { queueInquiry } from "@/lib/lead-event";
 import { useState } from "react";
 import { readLeadAttribution } from "@/lib/attribution";
 import { HeardFromField } from "@/components/HeardFromField";
@@ -18,13 +19,10 @@ import { HeardFromField } from "@/components/HeardFromField";
  * no rate card, so a cold calendar asks for commitment at exactly the moment the open
  * question is loudest.
  *
- * On success the browser goes to /for-agencies/thanks/, a URL reached no other way.
- * That page load is the conversion. A page view is a far steadier signal than a click
- * handler: it survives the user's network being slow, it cannot fire twice from one
- * submission, and it is verifiable by visiting the URL.
+ * A receipt on the thanks page records a delivered inquiry once in GA4.
  */
 
-type Status = "idle" | "sending" | "error";
+type Status = "ignored" | "idle" | "sending" | "error";
 
 export default function AgencyPartnerForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -50,51 +48,26 @@ export default function AgencyPartnerForm() {
     };
 
     try {
-      const res = await fetch("/api/agency-partner", {
+      const res = await fetch("/api/agency-partner/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(String(res.status));
-
-      /*
-       * GTM is loaded with `lazyOnload`, so `dataLayer` may not exist yet. Initialising
-       * it ourselves means the event queues and is picked up when the container loads,
-       * rather than throwing and losing the record of a submission that did happen.
-       *
-       * This event is a convenience for GA4 segmentation. It is NOT what the Microsoft
-       * Ads conversion fires on: that is the thanks-page URL, because a conversion that
-       * depends on a script running correctly on the client is a conversion that
-       * quietly under-reports and gives nobody a reason to look.
-       */
-      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
-      w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({ event: "agency_partner_submit" });
-
-      /*
-       * A FULL page load, deliberately not router.push (changed 2026-10-02).
-       *
-       * router.push is a client-side navigation: the URL changes but no page loads.
-       * The ad tags' page-view hits fire on page load, so with router.push a visit to
-       * the thanks page reaches Microsoft and Google only if each platform's SPA
-       * tracking is configured and working. UET has that switched on in GTM
-       * (enableAutoSpaTracking), but this conversion is the one signal the whole ads
-       * setup depends on, and it should not hinge on a client-side mechanism behaving
-       * correctly in two separate platforms. A real page load is seen by every tag
-       * with no configuration at all.
-       *
-       * The cost is a full reload onto a static thank-you page, which nobody notices.
-       *
-       * Trade-off accepted: the dataLayer event above is best-effort. If the page
-       * unloads before GTM has processed it, the GA4 event can be lost. That is fine
-       * because it is a segmentation convenience; the conversion is the thanks URL.
-       */
+      const out = await res.json();
+      if (!res.ok || out?.ok !== true) throw new Error(String(res.status));
+      if (out.lead !== true) {
+        // Honeypot. Never visit the conversion page.
+        setStatus("ignored");
+        return;
+      }
+      queueInquiry("agency", out.inquiryId);
       window.location.assign("/for-agencies/thanks/");
     } catch {
       setStatus("error");
     }
   }
 
+  if (status === "ignored") return <p>Thank you.</p>;
   return (
     <form onSubmit={handleSubmit} style={{ marginTop: 30, textAlign: "left", position: "relative" }}>
       <div style={{ display: "grid", gap: 14 }}>

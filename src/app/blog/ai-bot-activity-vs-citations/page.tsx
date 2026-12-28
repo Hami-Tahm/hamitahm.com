@@ -29,17 +29,12 @@ import { OFFERS } from "@/lib/offers";
  *   They are different systems; the post says so wherever they sit side by side.
  * - The page table shows citations for two windows: the log window (Nov 9 to
  *   Dec 28, custom range, read Dec 28) and the full 90 days. In the log window
- *   every recorded citation (698) was on the 10,000-hour essay.
- * - The title says "did not ... on my site" on purpose (changed 2026-12-28 after
- *   review). One site and seven weeks cannot support "does not predict".
+ *   every recorded citation (726) was on the 10,000-hour essay.
  * - Page requests add the URL variants (http, www, no trailing slash) that appear
  *   in Clarity's 100 most requested paths. Rarer variants are not visible there.
  * - "User-initiated" is the vendors' word for assistant fetches. It covers custom
  *   GPTs and GPT Actions too, so never write that a person is behind every fetch.
- * - The weekly correlation (r = -0.73, six weeks) is shown and then explicitly
- *   NOT treated as a finding. Do not promote it to a headline.
- * - Citation 7-day blocks are differences between "last N days" totals. They are
- *   counted back from the read date and do not line up exactly with calendar weeks.
+ * - Weekly citation counts use matching Monday to Sunday UTC ranges.
  * - "Assistant fetch rate" is a CANDIDATE indicator with a test plan. It is not
  *   validated. Do not rewrite it as "the metric that predicts citations".
  * - These Clarity citation counts are NOT the same instrument as the Bing Webmaster
@@ -47,9 +42,9 @@ import { OFFERS } from "@/lib/offers";
  */
 
 const SLUG = "ai-bot-activity-vs-citations";
-const ARTICLE_TITLE = "AI Bot Activity Did Not Predict AI Citations on My Site: 17,500 Requests Measured";
+const ARTICLE_TITLE = "17,574 AI Bot Requests on One Site. Which Pages Did Copilot Cite?";
 const ARTICLE_DESCRIPTION =
-  "Seven weeks of server logs from Microsoft Clarity: 17,570 AI bot requests to one site, set against Copilot citations page by page and week by week. The most requested pages got no citations, one training crawler moved the total, and a narrower number is worth tracking instead.";
+  "Seven weeks of server logs from Microsoft Clarity: 17,574 AI bot requests to one site, set against Copilot citations page by page and week by week. The most requested pages got no citations, one training crawler moved the total, and a narrower number is worth tracking instead.";
 const DATE_PUBLISHED = "2026-12-28";
 const DATA_READ = "December 28, 2026";
 
@@ -80,16 +75,16 @@ const PAGE_ROWS = [
   { page: "/blog/", requests: "590", inWindow: "0", in90: "0" },
   { page: "/ai-visibility/", requests: "466", inWindow: "0", in90: "0" },
   { page: "/ai-visibility/ai-visibility-checker/", requests: "445", inWindow: "0", in90: "0" },
-  { page: "/hami-tahm/", requests: "382", inWindow: "0", in90: "0" },
+  { page: "/hami-tahm/", requests: "408", inWindow: "0", in90: "0" },
   { page: "/pricing/", requests: "371", inWindow: "0", in90: "0" },
   { page: "/case-studies/", requests: "330", inWindow: "0", in90: "0" },
   { page: "/for-agencies/", requests: "302", inWindow: "0", in90: "0" },
-  { page: "/the-10000-hour-rule/", requests: "258", inWindow: "698", in90: "2,042" },
+  { page: "/the-10000-hour-rule/", requests: "258", inWindow: "726", in90: "2,074" },
   { page: "/blog/peec-vs-profound-vs-airops/", requests: "115", inWindow: "0", in90: "9" },
-  { page: "/ai-visibility/ai-visibility-consultant-canada/", requests: "103", inWindow: "0", in90: "8" },
+  { page: "/ai-visibility/ai-visibility-consultant-canada/", requests: "129", inWindow: "0", in90: "8" },
   { page: "/blog/track-perplexity-citations/", requests: "100", inWindow: "0", in90: "9" },
   { page: "/blog/scrunch-vs-otterly/", requests: "69", inWindow: "0", in90: "33" },
-  { page: "/blog/ai-visibility-tool-accuracy/", requests: "60", inWindow: "0", in90: "30" },
+  { page: "/blog/ai-visibility-tool-accuracy/", requests: "60", inWindow: "0", in90: "31" },
   { page: "/blog/ai-visibility-audit-checklist/", requests: "37", inWindow: "0", in90: "20" },
 ] as const;
 
@@ -104,15 +99,14 @@ const WEEK_ROWS = [
   { week: "Dec 21", total: "3,314", meta: "1,570", other: "1,744", useful: "649" },
 ] as const;
 
-/** Differences between Clarity "last N days" citation totals, oldest first. */
 const CITATION_BLOCKS = [
-  { block: "43 to 49 days back", mine: "146", share: "20.7%" },
-  { block: "36 to 42 days back", mine: "100", share: "21.9%" },
-  { block: "29 to 35 days back", mine: "106", share: "21.3%" },
-  { block: "22 to 28 days back", mine: "176", share: "22.4%" },
-  { block: "15 to 21 days back", mine: "88", share: "19.9%" },
-  { block: "8 to 14 days back", mine: "46", share: "23.0%" },
-  { block: "Last 7 days (incomplete)", mine: "26", share: "21.0%" },
+  { block: "Nov 9 to 15", mine: "142", share: "21.85%" },
+  { block: "Nov 16 to 22", mine: "109", share: "21.71%" },
+  { block: "Nov 23 to 29", mine: "90", share: "20.64%" },
+  { block: "Nov 30 to Dec 6", mine: "174", share: "21.17%" },
+  { block: "Dec 7 to 13", mine: "123", share: "21.39%" },
+  { block: "Dec 14 to 20", mine: "47", share: "24.10%" },
+  { block: "Dec 21 to 27 (incomplete)", mine: "41", share: "20.60%" },
 ] as const;
 
 const FAQ_ITEMS = [
@@ -134,7 +128,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Is a correlation between crawls and citations proof of cause?",
-    a: "No. In this data the weekly correlation between total AI bot requests and Copilot citations was negative, about -0.73 over six weeks. That does not mean bots reduce citations. Six points is too few, the two numbers come from different systems, and one operator moved the total. A causal claim needs matched vendors, per-page data, a time lag and many more weeks.",
+    a: "No. One crawler can move the weekly total even if buyers never see your site in an answer. Here we have six complete weeks of citation data, one site and different vendors on either side of the comparison. That is too little evidence to establish a causal relationship.",
   },
 ] as const;
 
@@ -162,7 +156,7 @@ const structuredData = {
 
 // Search snippet (<=158 chars).
 const META_DESCRIPTION =
-  "17,570 AI bot requests in seven weeks, set against Copilot citations. The most requested pages got none. What bot logs show, and what to track instead.";
+  "17,574 AI bot requests in seven weeks, set against Copilot citations. The most requested pages got none. What bot logs show, and what to track instead.";
 // Under ~48 chars so the " | Hami Tahm" suffix still fits a Google title.
 const META_TITLE = "AI Bot Activity vs AI Citations: Log Data";
 
@@ -263,9 +257,9 @@ export default function AiBotActivityVsCitationsPost() {
                 maxWidth: "22ch",
               }}
             >
-              AI bots requested my site 17,500 times.{" "}
+              AI bots requested my site 17,574 times.{" "}
               <em style={{ fontStyle: "italic", color: "var(--accent)" }}>
-                The citations went somewhere else.
+                Copilot cited one essay.
               </em>
             </h1>
           </RevealSection>
@@ -323,7 +317,7 @@ export default function AiBotActivityVsCitationsPost() {
               </div>
               <ul style={{ fontFamily: "var(--sans)", fontSize: 16, color: "var(--ink)", lineHeight: 1.55, margin: 0, paddingLeft: 20 }}>
                 <li style={{ marginBottom: 8 }}>
-                  Microsoft Clarity logged 17,570 AI bot requests to hamitahm.com in
+                  Microsoft Clarity logged 17,574 AI bot requests to hamitahm.com in
                   about seven weeks. That was 7.9% of all requests to the site.
                 </li>
                 <li style={{ marginBottom: 8 }}>
@@ -443,31 +437,37 @@ export default function AiBotActivityVsCitationsPost() {
               same page (http, www, no trailing slash) are added where they appear
               in Clarity&rsquo;s 100 most requested paths. Citations: Microsoft
               Copilot and partners, for the same weeks and for the full 90 days. The
-              seven cited pages are the complete list.
+              seven cited pages are the complete list. I used inclusive UTC dates for
+              the citation export, November 9 to December 28 and September 30 to
+              December 28, 2026. Clarity showed a December 26 update at extraction,
+              so the newest dates may be incomplete. The first day alone accounts
+              for 28 citations. Starting November 10 would give 698.
+            </p>
+            <p style={{ marginBottom: 26 }}>
+              <a style={linkStyle} download href="/research/bot-citations-pages-2026-12-28.csv">Download page counts (CSV)</a>
             </p>
             <p style={{ marginBottom: 22 }}>
               The eight pages bots requested most are the home page, the blog index,
               the service and pricing pages, and the about page. Together they got
-              more than 3,800 requests and no citations at all.
+              3,865 requests and no citations at all.
             </p>
             <p style={{ marginBottom: 22 }}>
               The cited page is an old essay about the 10,000-hour rule. It got 258
               bot requests, about 1.5% of the total. In the seven weeks where I
-              have logs, it got all 698 citations Clarity recorded for this site.
-              Over the full 90 days it got 2,042 of 2,151, about 95%.
+              have logs, it got all 726 citations Clarity recorded for this site.
+              Over the full 90 days it got 2,074 of 2,184, about 95%.
             </p>
             <p style={{ marginBottom: 22 }}>
-              The other six cited pages got 484 bot requests in the log weeks and
-              no citations in those weeks. Their 109 citations all came earlier,
+              The other six cited pages got 510 bot requests in the log weeks and
+              no citations in those weeks. Their 110 citations all came earlier,
               before the logs start.
             </p>
             <p style={{ marginBottom: 26 }}>
               Two limits. The bot numbers cover every AI operator, and the citation
               numbers cover Copilot only, so this is not one system watched from
               both ends. And a page with zero Copilot citations may still be used by
-              ChatGPT or Perplexity, which report nothing to site owners. Even so,
-              if crawl attention pointed at citations, some of the top eight would
-              show up. None do.
+              ChatGPT or Perplexity, which report nothing to site owners. The top eight are a descriptive
+              comparison on one site. Other sites may have a different mix.
             </p>
           </RevealSection>
 
@@ -506,10 +506,31 @@ export default function AiBotActivityVsCitationsPost() {
               </table>
             </div>
             <p style={noteStyle}>
-              Clarity weekly trend points, 2026. &ldquo;Everyone else&rdquo; is the
+              Clarity weekly trend points, 2026. The seven complete weeks through December 27
+              total 17,264 requests. The site total also includes the partial December 28. &ldquo;Everyone else&rdquo; is the
               total minus Meta. &ldquo;Search + assistant&rdquo; adds Clarity&rsquo;s
               AI Search and AI Assistant types.
             </p>
+            <figure style={{ margin: "22px 0 30px", padding: "20px 16px", border: "1px solid var(--line)", borderRadius: 14 }}>
+              <figcaption style={{ fontSize: 18, fontWeight: 600, marginBottom: 12 }}>
+                Meta accounted for the increase in weekly requests
+              </figcaption>
+              <div style={{ fontSize: 14, marginBottom: 14 }}>
+                <span style={{color:"var(--accent)"}}>■ Meta</span>　■ All other operators
+              </div>
+              {WEEK_ROWS.map(row => (
+                <div key={row.week} style={{ display: "grid", gridTemplateColumns: "55px 1fr 48px", gap: 8, alignItems: "center", fontSize: 14, marginBottom: 8 }}>
+                  <span>{row.week}</span>
+                  <div aria-hidden="true" style={{ display: "flex", height: 16 }}>
+                    {[row.meta, row.other].map((count, i) => (
+                      <span key={i} style={{ width: Number(count.replace(",", "")) / 3500 * 100 + "%", background: i ? "var(--ink)" : "var(--accent)" }} />
+                    ))}
+                  </div>
+                  <span style={{textAlign:"right"}}>{row.total}</span>
+                </div>
+              ))}
+              <a href="/research/bot-citations-weeks-2026-12-28.csv" style={linkStyle} download>Download the seven weeks (CSV)</a>
+            </figure>
             <p style={{ marginBottom: 22 }}>
               Split it by operator and the story changes. Meta went from about 80
               requests a week to about 1,330. Everyone else went from 2,122 a week
@@ -519,8 +540,8 @@ export default function AiBotActivityVsCitationsPost() {
             <p style={{ marginBottom: 26 }}>
               The requests that could feed an answer, search and assistant, stayed
               in a narrow band the whole time: 416 to 786 a week. Their share of all
-              bot requests fell from about 27% to about 19.5%, only because the
-              training crawler grew around them. A dashboard showing &ldquo;AI bot
+              bot requests fell from about 27% to about 19.5%, as Meta grew and search plus
+              assistant volume dipped from 588 to 550 per week on average. A dashboard showing &ldquo;AI bot
               traffic up 28%&rdquo; would have been true and useless.
             </p>
           </RevealSection>
@@ -531,9 +552,9 @@ export default function AiBotActivityVsCitationsPost() {
 
           <RevealSection delay={0.06}>
             <p style={{ marginBottom: 22 }}>
-              Clarity&rsquo;s citation report gives totals for the last 7, 14, 21 days
-              and so on. Subtracting one from the next gives citations for each
-              7-day block:
+              I pulled Clarity citation counts for the same Monday to Sunday dates
+              as the bot logs. The last column shows my site&rsquo;s share of the
+              citations Clarity tracked for those queries.
             </p>
             <div style={{ overflowX: "auto", margin: "0 0 12px" }}>
               <table style={tableStyle}>
@@ -541,7 +562,7 @@ export default function AiBotActivityVsCitationsPost() {
                   <tr>
                     <th style={thStyle}>7-day block</th>
                     <th style={numHead}>My citations</th>
-                    <th style={numHead}>My share of all citations</th>
+                    <th style={numHead}>My share for tracked queries</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -557,43 +578,24 @@ export default function AiBotActivityVsCitationsPost() {
             </div>
             <p style={noteStyle}>
               Clarity, Citation, Microsoft Copilot and partners, read {DATA_READ}.
-              Blocks are counted back from the read date and do not line up exactly
-              with calendar weeks. Clarity noted its data was current through
-              December 25, so the newest block is short.
+              Dates are UTC. The latest citation update was December 26. I exclude
+              the incomplete last row when comparing weeks.
             </p>
             <p style={{ marginBottom: 22 }}>
-              Citations fell while total bot requests rose. If I line the blocks up
-              with the nearest calendar weeks and leave out the short last one, the
-              correlation between total AI bot requests and citations is about
-              &minus;0.73.
+              Look at the weeks of November 30 and December 14. Bot requests rose
+              from 1,442 to 2,537. Citations for my site fell from 174 to 47.
+              Yet my share rose from 21.17% to 24.10%. How can both be true?
             </p>
             <p style={{ marginBottom: 22 }}>
-              I would not publish that as a finding, and you should distrust anyone
-              who would. Three reasons:
+              The denominator changed. Clarity counted 822 citations across sites
+              for those queries in the first week and 195 in the second. The data
+              cannot tell me whether demand, the query mix or reporting changed.
             </p>
-            <ul style={{ marginBottom: 22, paddingLeft: 24 }}>
-              <li style={{ marginBottom: 10 }}>
-                <strong>Six points.</strong> With six weeks, one odd week decides
-                the sign.
-              </li>
-              <li style={{ marginBottom: 10 }}>
-                <strong>Different systems.</strong> Meta&rsquo;s crawler has nothing
-                to do with what Copilot cites. The fair pair for Copilot is
-                Microsoft&rsquo;s own bots, and in this sample their requests did
-                not rise and fall with citations either.
-              </li>
-              <li>
-                <strong>A third cause.</strong> My share of citations for the same
-                queries stayed between 19.9% and 23.0% in every block. What fell was
-                the number of citations Copilot recorded for those questions overall.
-                That is demand, or reporting, and neither is caused by a crawler.
-              </li>
-            </ul>
             <p style={{ marginBottom: 26 }}>
-              So the weekly data says one thing with confidence: total bot requests
-              and citations can move in opposite directions for weeks. It does not
-              say why. A causal claim would need the same vendor on both sides,
-              data per page, a time lag, and many more weeks than six.
+              Six complete weeks on one site are too few for a prediction.
+              A more useful test would match each assistant to its own requests
+              and compare individual pages over a longer period, allowing time
+              between a fetch and a citation.
             </p>
           </RevealSection>
 
@@ -629,16 +631,15 @@ export default function AiBotActivityVsCitationsPost() {
               does not crawl the web automatically. It visits a page when a user
               asks ChatGPT something. Anthropic and Perplexity
               describe Claude-User and Perplexity-User the same way. A training
-              crawler comes on its own schedule. An assistant fetch happens because
-              a user asked for something and the assistant picked your URL out of
-              its search results. The vendors call this user-initiated. That also
+              crawler comes on its own schedule. A user may supply a link directly or an assistant may
+              select it during a search. A server log alone cannot distinguish the two. The vendors call this user-initiated. That also
               covers custom GPTs and automated actions a user set up, so not every
               fetch is a person typing a question. It is still the bot request
               closest to one.
             </p>
             <p style={{ marginBottom: 22 }}>
               My baseline: 1,235 assistant requests in seven weeks, between 91 and
-              277 a week, 7% of AI bot requests. Downstream of that, Clarity counted
+              277 a week, 7% of AI bot requests. Separately, Clarity counted
               6 AI-referred sessions in 90 days and 1 agent session. Those are small
               numbers, and I am showing them because they are the real ones.
             </p>
@@ -729,7 +730,7 @@ export default function AiBotActivityVsCitationsPost() {
               <li style={{ marginBottom: 10 }}>One small site, about seven weeks of logs.</li>
               <li style={{ marginBottom: 10 }}>
                 Citations come from Microsoft Copilot and partners only. ChatGPT,
-                Perplexity, Gemini and Claude give site owners no citation report.
+                Perplexity, Gemini and Claude are outside this citation dataset.
               </li>
               <li style={{ marginBottom: 10 }}>
                 The bot logs start on November 9, so the page table shows citations

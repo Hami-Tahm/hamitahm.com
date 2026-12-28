@@ -36,7 +36,7 @@ const talks = [
 export default function SpeakerPage() {
   return (
     <article className={`wrap ${s.page}`}>
-      <PressHero speaker lead="I’m a Toronto-based AI visibility consultant and the founder of HomeCalc.ca. In talks, workshops and podcast interviews, I show which businesses appear in AI answers and how to check the evidence behind a recommendation." />
+      <PressHero speaker lead="I’m a Toronto-based AI visibility consultant and researcher working with businesses in Canada and the United States. I founded HomeCalc.ca. In talks, workshops and podcast interviews, I show which businesses appear in AI answers and how to check the evidence behind a recommendation." />
       <section className={s.row}>
         <h2>Talks and workshops</h2>
         <div>

@@ -22,8 +22,8 @@ export function pressMetadata(path: string, title: string, description: string):
   };
 }
 
-export const shortBio = "Hami Tahm is an independent AI visibility consultant in Toronto and the founder of HomeCalc.ca. He studies which businesses AI search tools recommend and which sources they cite.";
+export const shortBio = "Hami Tahm is an independent AI visibility consultant and researcher based in Toronto. He studies how AI search engines recommend businesses and advises companies and agencies across Canada and the United States.";
 
-export const fullBio = "Hami Tahm is a Toronto-based AI visibility consultant and the founder of HomeCalc.ca, a Canadian mortgage and real estate calculator site. He tests the questions buyers ask in ChatGPT, Google AI Overviews, Gemini and other AI search tools. His audits show businesses and agencies which competitors appear, where the answers draw their information from and what to change first. He publishes the questions, data and limitations behind his studies, including results from his own sites.";
+export const fullBio = "Hami Tahm is a Toronto-based AI visibility consultant, AI search researcher and the founder of HomeCalc.ca, a Canadian mortgage and real estate calculator site. He tests the questions buyers ask in ChatGPT, Google AI Overviews, Gemini and other AI search tools. His audits show businesses and agencies in Canada and the United States which competitors appear, where the answers draw their information from and what to change first. He publishes the questions, data and limitations behind his studies, including results from his own sites.";
 
-export const hostIntro = "Our guest is Hami Tahm, an AI visibility consultant based in Toronto. He built HomeCalc.ca and used it to investigate a question many businesses face. When AI links to your website, does it actually recommend you to a buyer?";
+export const hostIntro = "Our guest is Hami Tahm, a Toronto-based AI search researcher and consultant serving Canada and the United States. He built HomeCalc.ca and used it to investigate a question many businesses face. When AI links to your website, does it actually recommend you to a buyer?";
