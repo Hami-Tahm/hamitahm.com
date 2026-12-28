@@ -230,9 +230,9 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "AI Visibility Consulting in Canada",
+  title: "AI Visibility: Audits, Guides and Research",
   description:
-    "AI visibility consulting in Canada: from ChatGPT citations to Google AI Overviews. Hami Tahm, Toronto-based consultant with a public case study. Not an agency.",
+    "What AI visibility is, how to measure it and what to fix first. Audits, guides and original research from Hami Tahm, an independent consultant in Toronto.",
   alternates: {
     canonical: "https://hamitahm.com/ai-visibility/",
   },

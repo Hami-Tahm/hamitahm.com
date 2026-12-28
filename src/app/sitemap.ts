@@ -227,7 +227,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // it matches the visitor's real currency, same as the body already did.
     "/ai-visibility/ai-visibility-audit/": "2026-12-28",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
-    "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-24",
+    "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-28",
     "/ai-visibility/ai-visibility-consultant-us/": "2026-12-28",
     "/ai-visibility/ai-visibility-consultant-toronto/": "2026-12-28",
     // Softened an overclaiming sentence ("it works faster") that implied a

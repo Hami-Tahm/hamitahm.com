@@ -149,7 +149,7 @@ const META_DESCRIPTION =
 export const metadata: Metadata = {
   // "AI search optimization" is the phrasing Canada-wide buyers use most; carrying it
   // in the title lets this page cover that synonym without a separate thin page.
-  title: "AI Visibility & AI Search Optimization in Canada",
+  title: "AI Visibility Consultant in Canada",
   description: META_DESCRIPTION,
   alternates: {
     canonical: "https://hamitahm.com/ai-visibility/ai-visibility-consultant-canada/",
