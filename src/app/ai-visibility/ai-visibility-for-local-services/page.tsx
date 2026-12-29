@@ -6,7 +6,7 @@ import styles from "../ai-visibility-consultant-us/us.module.css";
 
 const url = "https://hamitahm.com/ai-visibility/ai-visibility-for-local-services/";
 const title = "AI visibility audits for local service businesses";
-const description = "Compare where AI cites your service business across neighbourhoods. See 12 Toronto cleaning questions, the sources and a practical way to test one change.";
+const description = "See how often a Toronto cleaning company appeared as a source in 12 simulated answers. Compare four areas and download the questions and results.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: url },
   openGraph: { title, description, url, type: "website" },
@@ -31,22 +31,22 @@ export default function LocalServices() {
       <header className={styles.hero}>
         <div>
           <h1>{title}</h1>
-          <p>Where can a customer find your business when they ask for a specific service? I compare the areas your crews cover, inspect the sources behind each answer and check whether the booking link leads to the service the buyer asked for.</p>
+          <p>When someone asks for a cleaner in their neighbourhood, which businesses come up? I test the same buying questions across your service areas, review the sources available and check where your booking links take customers.</p>
           <div className={styles.actions}>
             <a {...cta("local-services","contact","hero")} className="btn btn-primary" href={BOOKING_URL}>Book a free call →</a>
             <a className="btn btn-ghost" href="#test">See all 12 results ↓</a>
           </div>
         </div>
         <aside className={styles.example}>
-          <span>Toronto · December 29, 2026</span>
+          <span>Toronto · Clarity simulation · December 29, 2026</span>
           <blockquote>“Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?”</blockquote>
-          <p>The simulated answer cited Houmse when the question named Toronto. It did not cite the site for Etobicoke, North York or Scarborough.</p>
+          <p>Only the Toronto version of this question cited Houmse. The answers for Etobicoke, North York and Scarborough left houmse.com out of their sources.</p>
           <small>I co-founded <a href="https://houmse.com/">Houmse</a>. This is a test on my own business.</small>
         </aside>
       </header>
       <section id="test">
         <h2>Three cleaning questions across four areas</h2>
-        <p>In Microsoft Clarity Topic Insights I tested three buying questions. Within each column I changed only the place name. Each cell represents one simulated answer. “Yes” means the answer cited houmse.com at least once.</p>
+        <p>I used Microsoft Clarity Topic Insights to simulate one answer per question on December 29, 2026. Within each column, I changed only the place name. “Yes” means the answer cited houmse.com at least once.</p>
         <div role="region" aria-label="Citation results by service and area" tabIndex={0} style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", minWidth: 530, textAlign: "left", borderCollapse: "collapse" }}>
             <caption style={{ textAlign: "left", paddingBlock: 14 }}>Houmse citations · 7 of 12 answers · December 29, 2026</caption>
@@ -57,13 +57,14 @@ export default function LocalServices() {
           </table>
         </div>
         <p><a href="/research/houmse-service-areas-2026-12-29.csv" download>Download the exact questions and citation results (CSV)</a></p>
-        <p>Three of the four answers about keeping the same cleaner cited Houmse. So did three deep-clean answers. Just one move-out answer cited the site. These are small samples. The places were words in a prompt. The test did not verify the searcher’s location, measure recommendations or track bookings.</p>
+        <p><strong>Houmse appeared as a source in three of four answers about keeping the same cleaner, three of four about deep cleaning and one of four about move-out cleaning.</strong> I’d investigate the move-out booking path first.</p>
+        <p><strong>What this test can tell us.</strong> Each cell records a single simulation. Another run could give a different answer. The locations came from the questions. I didn’t test from devices in those areas or compare consumer AI apps. A citation alone tells us nothing about which company the assistant recommended or whether anyone booked.</p>
       </section>
       <section>
         <h2>Would I create three more location pages?</h2>
-        <p>I’d first check where customers land. On the test date, the <a href="https://houmse.com/move-in-out/toronto">Toronto move-out page</a> offered a written estimate. The equivalent Etobicoke and Scarborough URLs redirected to the <a href="https://houmse.com/move-in-out">general move-out page</a>. Those redirects are worth checking, but they cannot explain the result by themselves.</p>
+        <p>I’d first check where customers land. On the test date, the <a href="https://houmse.com/move-in-out/toronto">Toronto move-out page</a> offered a written estimate. The equivalent Etobicoke and Scarborough URLs redirected to the <a href="https://houmse.com/move-in-out">general move-out page</a>. The test can’t tell us whether those redirects affected the answers.</p>
         <p>For example, the site earned citations for deep cleans in Etobicoke and North York even though neither had a dedicated deep-clean URL in the sitemap. Clarity reported the cited domain per question. I inspected the website separately and cannot tie a particular URL to each answer.</p>
-        <p>My first experiment would be to make the move-out estimate easier to find from the <a href="https://houmse.com/standard-cleaning/etobicoke">Etobicoke service page</a>. Verify coverage with dispatch, link to the matching service and check that the form preserves the area. Repeat the same questions across several dates before and after the edit. Track confirmed bookings separately.</p>
+        <p>I’d repeat the 12 questions on two more dates before changing anything. If the pattern holds, I’d test one change on the <a href="https://houmse.com/standard-cleaning/etobicoke">Etobicoke service page</a>. After confirming coverage with dispatch, I’d add a direct link to the move-out estimate and check that the form keeps Etobicoke selected. Once the updated page is indexed, I’d repeat the same questions and track confirmed bookings separately.</p>
       </section>
       <section>
         <h2>Bring two areas and one service</h2>

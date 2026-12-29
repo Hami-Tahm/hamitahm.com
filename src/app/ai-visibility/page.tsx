@@ -193,6 +193,14 @@ const structuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
+              name: "AI Visibility for Local Service Businesses",
+              url: "https://hamitahm.com/ai-visibility/ai-visibility-for-local-services/",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
               name: "AI Visibility for Healthcare Clinics",
               url: "https://hamitahm.com/ai-visibility/ai-visibility-for-healthcare-clinics/",
             },
@@ -2025,7 +2033,7 @@ export default function AIVisibilityPage() {
                     lineHeight: 1.55,
                   }}
                 >
-                  Check how the service and area a buyer asks about change which sites AI cites.
+                  Compare citations across service areas with 12 simulated Toronto cleaning questions.
                 </p>
               </Link>
             </div>
