@@ -55,7 +55,7 @@ const newsreader = Newsreader({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "variable",
   display: "swap",
 });
 
