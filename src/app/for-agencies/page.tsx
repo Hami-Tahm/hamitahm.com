@@ -262,6 +262,10 @@ export default function ForAgencies() {
           </RevealSection>
           <RevealSection delay={0.22}>
             <PageFit current="agencies" />
+            <p style={{ ...proseStyle, marginTop: 20 }}>
+              Choosing between a reporting platform, a branded export and a managed audit?{" "}
+              <Link href="/for-agencies/white-label-report-checklist/" style={linkStyle}>Use the six-point white-label report checklist</Link> to review a sample with your account team.
+            </p>
           </RevealSection>
         </div>
       </header>

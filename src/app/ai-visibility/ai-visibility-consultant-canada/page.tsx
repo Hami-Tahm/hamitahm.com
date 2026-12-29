@@ -283,6 +283,11 @@ export default function AIVisibilityConsultantCanada() {
           </RevealSection>
           <RevealSection delay={0.22}>
             <PageFit current="canada" />
+            <p style={{ marginTop: 20, lineHeight: 1.65, color: "var(--muted)" }}>
+              For Canadian agencies evaluating a partner, my{" "}
+              <Link href="/for-agencies/white-label-report-checklist/" style={{ color: "var(--accent-dark)", textDecoration: "underline" }}>white-label report checklist</Link>{" "}
+              shows how to check a citation count against the original answers using a Canadian mortgage calculator I own.
+            </p>
           </RevealSection>
         </div>
       </header>

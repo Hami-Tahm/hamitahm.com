@@ -320,6 +320,19 @@ export default function AIVisibilitySaaSCompanies() {
         </div>
       </header>
 
+      <section id="shortlist" style={{ padding: "42px 0", background: "var(--panel)" }}>
+        <div className="wrap" style={{ maxWidth: 740, lineHeight: 1.65 }}>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.15 }}>Why does AI cite our software but leave it off the shortlist?</h2>
+          <p style={{ marginTop: 18 }}>A help article can answer a technical question without showing that a plan meets a buyer’s requirements. Take this hypothetical example for a Canadian sales team.</p>
+          <ol style={{ listStyle: "decimal", paddingLeft: 24, marginBlock: 18 }}>
+            <li><strong>Start broad.</strong> “Which CRMs suit a ten-person Canadian sales team?” Save the recommended products and cited pages separately.</li>
+            <li><strong>Add one requirement.</strong> “Which of those CRMs support two-way HubSpot sync on the entry plan?” In a separate test, ask the full question from scratch to check whether the previous answer influenced the list.</li>
+            <li><strong>Verify the claim.</strong> Compare the integration guide, plan limits and any cited third-party listing. A one-way export fails this requirement even when the product page says “integrates with HubSpot”.</li>
+          </ol>
+          <p>If the plan qualifies and the documentation is ambiguous, publish the sync direction, eligible tier and setup link together. If the feature requires an upgrade, say so. Repeat the same tests and record both correct exclusions and missed recommendations.</p>
+        </div>
+      </section>
+
       {/* Section 2: How Buyers Research Software */}
       <section style={{ padding: "60px 0" }}>
         <div className="wrap" style={{ maxWidth: 740 }}>

@@ -16,6 +16,7 @@ Hami does not take execution work. He does not implement changes on client sites
 - [AI Visibility Action Plan](https://hamitahm.com/ai-visibility/implementation/): An optional step after the audit: a detailed page-by-page roadmap the client's own team can ship, grounded in their Search Console and Bing data.
 - [Pricing](https://hamitahm.com/pricing/): How the free checker, audit, action plan and optional monitoring are scoped and quoted.
 - [For agencies](https://hamitahm.com/for-agencies/): White-label AI visibility audits delivered under an agency's brand.
+- [White-label report checklist](https://hamitahm.com/for-agencies/white-label-report-checklist/): Six checks for agency buyers, with a sample, original API data and a downloadable worksheet.
 
 ## Service variants
 

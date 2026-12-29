@@ -10,8 +10,33 @@ const SLUG = "ai-visibility-consultant-vs-agency-vs-tool";
 const ARTICLE_TITLE = "AI Visibility Consultant vs Agency vs Tool";
 const ARTICLE_DESCRIPTION =
   "Three ways to get AI visibility work done: software you run yourself, an agency retainer, or an independent consultant. What each one is built for, who makes the changes, and how to tell which one fits your situation.";
+// Snapshot of the linked service pages. Keep unknowns explicit when rechecking.
+const auditExamples = [
+  {
+    name: "Paul Maplesden", url: "https://www.paulmaplesden.com/services/ai-search-audit",
+    sample: "Example report linked. Appendices include questions, results and scores. Full verbatim answers not stated.",
+    platforms: "ChatGPT, Gemini, Google AI Overviews",
+    delivery: "Consultant provides a strategy, action plan and walkthrough. Implementation owner not stated.",
+    terms: "Fixed project fee. Monthly requirement and white-label terms not stated.",
+  },
+  {
+    name: "Sillage Data", url: "https://sillagedata.com/",
+    sample: "Public Moz example and individual test answers. Full answer export for every client run not stated.",
+    platforms: "ChatGPT, Claude, Gemini, Perplexity",
+    delivery: "Report and three suggested actions for the agency. Implementation owner not stated.",
+    terms: "One-time report available. Optional monthly monitoring. Agency branding included.",
+  },
+  {
+    name: "Verticality", url: "https://www.verticality.co/ai-visibility-audit/",
+    sample: "Public anonymized CRM example. Includes full answers and sources for each question.",
+    platforms: "ChatGPT, Google AI Overviews, Perplexity",
+    delivery: "Agency delivers a work plan. The buyer can keep it and decide who implements it.",
+    terms: "No ongoing hire required for this audit. White-label terms not stated.",
+  },
+];
+
 const DATE_PUBLISHED = "2026-08-26";
-const DATE_MODIFIED = "2026-12-28";
+const DATE_MODIFIED = "2026-12-29";
 const SAMPLE_REPORT_URL = "/ai-visibility/sample-report/";
 const AGENCIES_URL = "/for-agencies/";
 const US_URL = "/ai-visibility/ai-visibility-consultant-us/";
@@ -252,7 +277,11 @@ export default function ConsultantVsAgencyVsToolPost() {
           </RevealSection>
 
           <RevealSection delay={0.18}>
-            <AuthorByline date="Updated December 28, 2026" readTime="10 min read" />
+            <AuthorByline date="Updated December 29, 2026" readTime="11 min read" />
+            <p style={{ marginTop: 18, maxWidth: "70ch", color: "var(--muted)" }}>
+              I sell one of these services. I’m an independent consultant who delivers one-time audits.
+              You can <a href="#compare-audits" style={linkStyle}>compare three other providers’ public offers</a> below.
+            </p>
           </RevealSection>
         </div>
       </header>
@@ -544,6 +573,32 @@ export default function ConsultantVsAgencyVsToolPost() {
             <InlineAuditCTA />
           </RevealSection>
 
+          <RevealSection>
+            <section id="compare-audits" style={{ scrollMarginTop: 104 }}>
+              <h2 style={{ fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.16 }}>How to compare AI visibility audit services</h2>
+              <p style={{ marginBlock: 18 }}>
+                I selected three examples with a public sample, named platforms and a description of the deliverable.
+                Each represents a different buying situation. The rows are alphabetical. I reviewed the linked pages on December 29, 2026.
+                I did not buy or test these services. “Not stated” means I could not verify that detail on the page I reviewed.
+              </p>
+              <div role="region" aria-label="Audit provider comparison" tabIndex={0} style={{ overflowX: "auto", border: "1px solid var(--line-strong)", borderRadius: 10 }}>
+                <table style={{ width: "100%", minWidth: 710, borderCollapse: "collapse", fontFamily: "var(--sans)", fontSize: 14.5, lineHeight: 1.5 }}>
+                  <caption style={{ textAlign: "left", padding: 12 }}>Published audit offers · Each provider name links to the source for its row.</caption>
+                  <thead><tr style={{ background: "var(--panel)" }}>
+                    {["Provider", "Sample and raw answers", "Platforms", "Delivery and implementation", "Commitment and branding"].map(h =>
+                      <th key={h} scope="col" style={{ padding: 10, textAlign: "left" }}>{h}</th>)}
+                  </tr></thead>
+                  <tbody>{auditExamples.map(row => (
+                    <tr key={row.name} style={{ borderTop: "1px solid var(--line)", verticalAlign: "top" }}>
+                      <th scope="row" style={{ textAlign: "left", padding: 10 }}><a href={row.url} style={linkStyle}>{row.name}</a></th>
+                      {[row.sample, row.platforms, row.delivery, row.terms].map(text => <td key={text} style={{ padding: 10 }}>{text}</td>)}
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+              <p style={{ marginBlock: 20 }}>If a client disputes a finding, will you be able to show the answer and its source? Ask for one complete example before signing. Use the <Link href="/for-agencies/white-label-report-checklist/" style={linkStyle}>six-point report checklist</Link> to verify it. To correct a row, <Link href="/contact/" style={linkStyle}>send the public source and the detail that changed</Link>.</p>
+            </section>
+          </RevealSection>
           <RevealSection>
             <SectionLabel number="05" text="Frequently asked questions" />
           </RevealSection>

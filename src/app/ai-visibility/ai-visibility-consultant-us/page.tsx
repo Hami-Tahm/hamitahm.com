@@ -97,7 +97,7 @@ export default function USConsulting() {
       </header>
       <section>
         <h2>What goes into a US GEO and AEO audit?</h2>
-        <p>We start with buyer questions from your sales calls. For a local provider, I separate service areas. For a national software company, I compare use cases, integrations and the alternatives buyers ask about.</p>
+        <p>We start with a buyer question from a sale you lost. For a local provider, bring the service area and the branch that should have received the call. For a <Link href="/ai-visibility/ai-visibility-for-saas-companies/#shortlist">software shortlist</Link>, bring the integration the buyer required.</p>
         <ol className={styles.steps}>
           <li><h3>01 · Test the questions</h3><p>I record the date, market and answers across {AUDIT_PLATFORMS.join(", ")}. If Google shows no AI Overview, I record that separately.</p></li>
           <li><h3>02 · Follow the links</h3><p>I separate a brand mention, a link to your domain and an actual recommendation. You see which of up to three competitors appear for each question, and you can open the pages the answer cited.</p></li>
@@ -126,12 +126,12 @@ export default function USConsulting() {
       <section>
         <h2>Is this AI SEO consulting?</h2>
         <p>It covers the same problem. Some teams call it AI SEO, others AEO or GEO. Search still matters here: Google says its AI features draw on pages from its Search index, so I check whether the pages you need can be found and cited.</p>
-        <p>What I sell is the audit and the plan. I don’t sell link building, content production or a monthly SEO retainer. If you want one team to do the work as well, read <Link href="/blog/ai-visibility-consultant-vs-agency-vs-tool/#hire-an-agency">when to hire an AI SEO agency instead</Link>.</p>
+        <p>You can book a standalone audit for one US market. I walk your team through the findings and the written plan. You do not need a software subscription or an ongoing contract. I don’t sell link building, content production or a monthly SEO retainer. If you want one team to do the work as well, read <Link href="/blog/ai-visibility-consultant-vs-agency-vs-tool/#hire-an-agency">when to hire an AI SEO agency instead</Link>.</p>
       </section>
       <section id="faq">
         <h2>Before we start</h2>
         {questions.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-        <p><Link {...cta("us", "agencies", "faq")} href="/for-agencies/">Explore the white-label pilot</Link> or <Link {...cta("us", "checker", "faq")} href={OFFERS.checker.href}>request a free check for your US market</Link>.</p>
+        <p><Link {...cta("us", "agencies", "faq")} href="/for-agencies/">Explore the white-label pilot</Link>, <Link href="/for-agencies/white-label-report-checklist/">review a sample with your agency</Link> or <Link {...cta("us", "checker", "faq")} href={OFFERS.checker.href}>request a free check for your US market</Link>.</p>
       </section>
       <section>
         <h2>Bring one question from a recent sales call.</h2>

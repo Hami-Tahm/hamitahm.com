@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // query set ("white label AEO partner"), and this is the only page that
     // answers it.
     { path: "/for-agencies/", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/for-agencies/white-label-report-checklist/", priority: 0.75, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-consultant-canada/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-consultant-us/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-consultant-toronto/", priority: 0.9, changeFrequency: "monthly" },
@@ -182,7 +183,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hami-tahm/": "2026-12-28",
     "/media-kit/": "2026-12-28",
     "/contact/": "2026-12-28",
-    "/for-agencies/": "2026-12-28",
+    "/for-agencies/": "2026-12-29",
+    "/for-agencies/white-label-report-checklist/": "2026-12-29",
     "/speaker/": "2026-12-28",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.
     "/": "2026-12-28",
@@ -214,7 +216,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/aeo-vs-geo-vs-seo/": "2026-11-23",
     "/blog/ai-visibility-audit-checklist/": "2026-08-26",
     "/blog/ai-visibility-tool-accuracy/": "2026-11-13",
-    "/blog/ai-visibility-consultant-vs-agency-vs-tool/": "2026-12-28",
+    "/blog/ai-visibility-consultant-vs-agency-vs-tool/": "2026-12-29",
     "/blog/what-is-answer-engine-optimization/": "2026-11-23",
     "/blog/which-ai-platform-matters-most/": "2026-08-10",
     "/case-studies/homecalc-ai-visibility/": "2026-08-10",
@@ -227,15 +229,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // it matches the visitor's real currency, same as the body already did.
     "/ai-visibility/ai-visibility-audit/": "2026-12-28",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
-    "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-28",
-    "/ai-visibility/ai-visibility-consultant-us/": "2026-12-28",
+    "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-29",
+    "/ai-visibility/ai-visibility-consultant-us/": "2026-12-29",
     "/ai-visibility/ai-visibility-consultant-toronto/": "2026-12-28",
     // Softened an overclaiming sentence ("it works faster") that implied a
     // proven industry-specific result when only HomeCalc (a mortgage site)
     // has actually been measured. 2026-08-31.
     "/ai-visibility/ai-visibility-for-dental-clinics/": "2026-12-24",
     "/ai-visibility/ai-visibility-for-mortgage-brokers/": "2026-12-24",
-    "/ai-visibility/ai-visibility-for-saas-companies/": "2026-12-24",
+    "/ai-visibility/ai-visibility-for-saas-companies/": "2026-12-29",
     "/ai-visibility/ai-visibility-for-healthcare-clinics/": "2026-12-24",
   };
 
