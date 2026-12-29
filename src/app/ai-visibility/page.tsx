@@ -1992,7 +1992,7 @@ export default function AIVisibilityPage() {
               </Link>
 
               <Link
-                href="/ai-visibility/ai-visibility-for-saas-companies/"
+                href="/ai-visibility/ai-visibility-for-local-services/"
                 className="vert"
               >
                 <div
@@ -2015,7 +2015,7 @@ export default function AIVisibilityPage() {
                     lineHeight: 1.25,
                   }}
                 >
-                  SaaS &amp; Startups
+                  Local services
                 </h3>
                 <p
                   style={{
@@ -2025,8 +2025,7 @@ export default function AIVisibilityPage() {
                     lineHeight: 1.55,
                   }}
                 >
-                  Software companies and early-stage products that want to be
-                  the name AI recommends in their category.
+                  Check how the service and area a buyer asks about change which sites AI cites.
                 </p>
               </Link>
             </div>

@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/ai-visibility/ai-visibility-for-dental-clinics/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-for-mortgage-brokers/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-for-saas-companies/", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/ai-visibility/ai-visibility-for-local-services/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-for-healthcare-clinics/", priority: 0.8, changeFrequency: "monthly" },
 
     // ── Case studies ─────────────────────────────────────────────────────
@@ -190,7 +191,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/": "2026-12-28",
     // Added a link to the new hamitahm-ai-visibility-benchmark post, 2026-08-31.
     // Hub stat now reads LATEST_QUARTER (Jul-Sep 2026), 2026-10-03.
-    "/ai-visibility/": "2026-12-28",
+    "/ai-visibility/": "2026-12-29",
     "/ai-visibility/answer-engine-optimization-consultant-canada/": "2026-12-28",
     "/ai-visibility/generative-engine-optimization-consultant-canada/": "2026-12-24",
     // Full pricing re-verification and accuracy-claim removals, 2026-10-02.
@@ -238,6 +239,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ai-visibility/ai-visibility-for-dental-clinics/": "2026-12-24",
     "/ai-visibility/ai-visibility-for-mortgage-brokers/": "2026-12-24",
     "/ai-visibility/ai-visibility-for-saas-companies/": "2026-12-29",
+    "/ai-visibility/ai-visibility-for-local-services/": "2026-12-29",
     "/ai-visibility/ai-visibility-for-healthcare-clinics/": "2026-12-24",
   };
 

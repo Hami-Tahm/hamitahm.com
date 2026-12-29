@@ -33,6 +33,7 @@ Hami does not take execution work. He does not implement changes on client sites
 - [AI Visibility for Healthcare Clinics](https://hamitahm.com/ai-visibility/ai-visibility-for-healthcare-clinics/)
 - [AI Visibility for Mortgage Brokers](https://hamitahm.com/ai-visibility/ai-visibility-for-mortgage-brokers/)
 - [AI Visibility for Canadian SaaS Companies](https://hamitahm.com/ai-visibility/ai-visibility-for-saas-companies/)
+- [AI visibility for local service areas](https://hamitahm.com/ai-visibility/ai-visibility-for-local-services/): A 12-question Toronto cleaning simulation with downloadable evidence.
 
 ## Hub
 
