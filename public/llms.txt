@@ -41,7 +41,9 @@ Hami does not take execution work. He does not implement changes on client sites
 
 ## Research and open data
 
-- [Research & Data](https://hamitahm.com/research/): Open dataset (CC BY 4.0) of 21,700 AI citations across two sites under common ownership, measured April 25 to July 25, 2026 in Bing Webmaster Tools' AI Performance report, with CSVs, a data dictionary, the method and six stated limitations.
+- [AI Visibility Research Hub](https://hamitahm.com/research/): Hami Tahm’s original studies, methods, limitations and downloadable data on AI search, citations, and mentions.
+- [Toronto cleaning services](https://hamitahm.com/ai-visibility/ai-visibility-for-local-services/): Houmse was cited in 7 of 12 Microsoft Clarity simulations on December 29, 2026. Recommendations and bookings were not measured.
+- [Two-site citation study](https://hamitahm.com/research/#citation-study): Open dataset (CC BY 4.0) of 21,700 AI citations across two sites under common ownership, measured April 25 to July 25, 2026 in Bing Webmaster Tools' AI Performance report, with CSVs, a data dictionary, the method and six stated limitations.
 - [Methodology](https://hamitahm.com/methodology/): How every audit is measured, and what the numbers cannot prove.
 - [What 21,700+ AI Citations Actually Taught Me](https://hamitahm.com/blog/ai-citation-study/): The study write-up.
 - [Your Search Console Queries Include AI Tracker Prompts](https://hamitahm.com/blog/search-console-ai-tracker-prompts/): AI visibility tools' scripted prompts appearing in Search Console as fake queries, with a regex to filter them.

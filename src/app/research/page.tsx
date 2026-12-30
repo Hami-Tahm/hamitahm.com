@@ -4,6 +4,7 @@ import { RevealSection } from "@/components/Reveal";
 import { BOT_CHART, RESEARCH, RESEARCH_FILES, RESEARCH_LIMITS } from "@/lib/research";
 import { STUDY, SITES } from "@/lib/citation-study";
 import { API_BENCHMARK as AB } from "@/lib/ai-answer-benchmark-2026-10";
+import styles from "./index.module.css";
 import { cta } from "@/lib/cta";
 import { ZoomableImage } from "@/components/ZoomableImage";
 
@@ -29,10 +30,10 @@ const SLUG = "/research/";
 // Search snippet (<=158 chars). Kept separate from any long on-page/schema
 // description, which can stay longer. Added 2026-10-03.
 const META_DESCRIPTION =
-  "The open dataset behind the AI citation study: 21,700 citations across two Canadian sites in three months. Files, method and limitations, CC BY 4.0.";
+  "Explore Hami Tahm’s AI visibility research on brand mentions, citations and bot traffic. Read each study, check its limits and download the data.";
 
 export const metadata: Metadata = {
-  title: "Research & Data: AI Citation Dataset",
+  title: "AI Visibility Research Hub and Open Data",
   description: META_DESCRIPTION,
   alternates: { canonical: `https://hamitahm.com${SLUG}` },
 };
@@ -43,9 +44,55 @@ const decemberTitle = "Which Canadian mortgage calculators did ChatGPT and Googl
 
 const isPublished = RESEARCH.doi !== null && RESEARCH.zenodoUrl !== null;
 
+const studies = [
+  { date: "Dec 29", method: "Clarity simulation", title: "Does changing the neighbourhood change who gets cited?",
+    finding: "Houmse appeared in 7 of 12 simulated answers across four Toronto locations. Only one of four move-out cleaning answers cited it.",
+    href: "/ai-visibility/ai-visibility-for-local-services/", csv: "/research/houmse-service-areas-2026-12-29.csv" },
+  { date: "Dec 28", method: "Server logs and Clarity", title: "Do AI bots visit the pages Copilot cites?",
+    finding: "Across 17,574 bot requests, the eight busiest pages received zero recorded citations from Copilot and its partners.",
+    href: "#bot-log-study", csv: "/research/bot-citations-pages-2026-12-28.csv" },
+  { date: "Dec 18", method: "ChatGPT and Google AI Overviews", title: decemberTitle,
+    finding: "For the same ten questions, ChatGPT linked to HomeCalc three times. Google AI Overviews never linked to it.",
+    href: "#" + decemberId, csv: decemberCsv },
+  { date: "Oct 13", method: "OpenAI and Perplexity APIs", title: "When an answer cites a tool, does it name it?",
+    finding: `Across ${AB.totals.valid} valid answers, Perplexity cited HomeCalc in ${AB.engines.perplexity.cited} and named it in ${AB.engines.perplexity.named}. OpenAI did neither. Six failed attempts are excluded.`,
+    href: "#ai-answer-benchmark", csv: AB.csv },
+  { date: "Oct 2", method: "Google Search Console", title: "Can tracking tools inflate apparent search demand?",
+    finding: "I flagged 118 queries resembling automated prompts. They accounted for 805 impressions on this site.",
+    href: "/blog/search-console-ai-tracker-prompts/" },
+  { date: "Sep 7", method: "Scrunch", title: "Which mortgage tools did AI name most often?",
+    finding: "HomeCalc led the citation table in this sample. Ratehub and WOWA both earned more brand mentions.",
+    href: "/blog/homecalc-scrunch-citation-mention-gap/" },
+  { date: "Aug 31", method: "Otterly.AI", title: "Who shows up when Canadians ask about AI consultants?",
+    finding: "Otterly counted 188 citations to this site but recorded my name on only one of 39 prompts.",
+    href: "/blog/hamitahm-ai-visibility-benchmark/" },
+  { date: "Aug 31", method: "Otterly.AI", title: "How did HomeCalc compare with Canadian banks?",
+    finding: "In a panel of 50 calculator questions, HomeCalc ranked sixth among the brands Otterly tracked.",
+    href: "/blog/homecalc-ai-search-mortgage-ranking/" },
+  { date: "Jul 27", method: "Bing Webmaster Tools", title: "How did two sites earn " + STUDY.totalCitations + " citations?",
+    finding: "One essay drew most of this site’s citations. HomeCalc earned citations across " + SITES.homecalc.pagesCited + " pages in the same three months.",
+    href: "#citation-study", csv: RESEARCH.csvPath },
+];
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://hamitahm.com/research/#hub",
+      url: "https://hamitahm.com/research/",
+      name: "AI Visibility Research Hub",
+      description: META_DESCRIPTION,
+      author: { "@id": "https://hamitahm.com/#hami-tahm" },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: studies.length,
+        itemListElement: studies.map((study, i) => ({
+          "@type": "ListItem", position: i + 1, name: study.title,
+          url: new URL(study.href, "https://hamitahm.com/research/").href,
+        })),
+      },
+    },
     {
       "@type": "Dataset",
       "@id": `https://hamitahm.com/research/#${decemberId}-data`,
@@ -128,71 +175,45 @@ export default function ResearchPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      {/* ── Hero ── */}
-      <header style={{ padding: "72px 0 44px" }}>
-        <div className="wrap" style={{ maxWidth: 820 }}>
-          <RevealSection>
-            <div style={eyebrow}>
-              <span style={eyebrowLine} />
-              Research &amp; Data
-            </div>
-          </RevealSection>
-
-          <RevealSection delay={0.06}>
-            <h1
-              style={{
-                fontFamily: "var(--serif)",
-                fontWeight: 500,
-                fontSize: "clamp(38px, 5.6vw, 60px)",
-                lineHeight: 1.05,
-                letterSpacing: "-.03em",
-                marginTop: 26,
-              }}
-            >
-              An open dataset on what AI engines actually cite:{" "}
-              <em style={{ fontStyle: "italic", color: "var(--accent)" }}>
-                including the parts that don&rsquo;t flatter me.
-              </em>
-            </h1>
-          </RevealSection>
-
-          <RevealSection delay={0.12}>
-            <p
-              style={{
-                marginTop: 26,
-                fontSize: "clamp(17px, 2vw, 20px)",
-                color: "var(--muted)",
-                maxWidth: "62ch",
-                lineHeight: 1.65,
-              }}
-            >
-              I’m Hami Tahm, the owner of HomeCalc.ca and HamiTahm.com.
-              Two websites. The same {STUDY.windowLabel.toLowerCase()},
-              measured the same way. {STUDY.totalCitations} AI citations between
-              them, and completely opposite results. Everything below is
-              free to download, re-use and check, under {RESEARCH.license}.
-            </p>
-            <p style={pStyle}>
-              See the <a href={`#${decemberId}`} style={linkStyle}>December mortgage calculator study</a> and the October dataset of{" "}
-              <a href="#ai-answer-benchmark" style={linkStyle}>
-                {AB.totals.valid} answers about Canadian real estate tools
-              </a>. For consultant selection, see my separate{" "}
-              <Link href="/blog/hamitahm-ai-visibility-benchmark/" style={linkStyle}>39-question study</Link>.
-            </p>
-          </RevealSection>
-
-          <RevealSection delay={0.18}>
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 30 }}>
-              <a href={RESEARCH.csvPath} download className="btn btn-primary">
-                Download the data (CSV) <span className="arr">&darr;</span>
-              </a>
-              <Link href={RESEARCH.writeUpPath} className="btn btn-ghost">
-                Read the full write-up
-              </Link>
-            </div>
-          </RevealSection>
+      <header className={`wrap ${styles.intro}`}>
+        <div style={eyebrow}><span style={eyebrowLine} />Hami Tahm · Toronto</div>
+        <h1>AI Visibility <em>Research Hub</em></h1>
+        <p>I study which sources AI systems cite and which businesses they recommend.
+          I’m <Link href="/hami-tahm/">Hami Tahm</Link>, an independent AI visibility consultant
+          and researcher serving Canada and the United States.</p>
+        <div className={styles.links}>
+          <a href="#studies" className="btn btn-primary">Browse the studies ↓</a>
+          <Link className="btn btn-ghost" href={RESEARCH.methodologyPath}>How I measure visibility</Link>
         </div>
       </header>
+
+      <section id="studies" aria-labelledby="index-title" className={`wrap ${styles.index}`}>
+        <h2 id="index-title">Original studies <span>2026</span></h2>
+        <p>Each study has its own sample and method. I own HomeCalc and HamiTahm.com
+          and co-founded Houmse. A citation does not establish a recommendation or a booking.</p>
+        <ol>
+          {studies.map((study) => (
+            <li key={study.href}>
+              <div className={styles.label}>{study.date}<span>{study.method}</span></div>
+              <div>
+                <h3><Link href={study.href}>{study.title} <span aria-hidden="true">→</span></Link></h3>
+                <p>{study.finding}</p>
+                {study.csv && <a className={styles.csv} href={study.csv} download
+                  aria-label={`Download CSV for ${study.title}`}>
+                  {study.csv === RESEARCH.csvPath ? "Sample CSV" : "Download CSV"} ↓
+                </a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside className={styles.press}>
+          <h2>For journalists and researchers</h2>
+          <p>Link to the individual study and include its date, sample size and source.
+            The two-site dataset has a <a href="#dataset-record">permanent identifier and licence</a>.
+            For a chart, interview or correction, email <a href={`mailto:${RESEARCH.contactEmail}`}>{RESEARCH.contactEmail}</a>.</p>
+          <Link href="/media-kit/">Media kit →</Link>
+        </aside>
+      </section>
 
       <section aria-labelledby="bot-log-study" style={{ padding: "32px 0" }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
@@ -291,18 +312,17 @@ export default function ResearchPage() {
       </section>
 
       {/* 01. The headline numbers */}
-      <section style={{ padding: "40px 0" }}>
+      <section id="citation-study" style={{ padding: "40px 0", scrollMarginTop: 100 }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
           <RevealSection>
-            <SectionLabel number="01" text="What the dataset contains" />
+            <SectionLabel number="01" text="Two sites · April 25 to July 25, 2026" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
             <h2 style={h2Style}>Same owner, same window, opposite outcomes.</h2>
             <p style={pStyle}>
-              This is the finding, and it is the reason the dataset is worth
-              publishing rather than just the total. Both sites were read from the
-              same console on the same day, on the same trailing window.
+              I recorded {STUDY.totalCitations} citations across my two sites in Bing Webmaster
+              Tools over the same three months. <Link href={RESEARCH.writeUpPath} style={linkStyle}>Read the full study →</Link>
             </p>
           </RevealSection>
 
@@ -493,10 +513,10 @@ export default function ResearchPage() {
       </section>
 
       {/* 03. Files */}
-      <section style={{ padding: "40px 0" }}>
+      <section id="dataset-record" style={{ padding: "40px 0", scrollMarginTop: 100 }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
           <RevealSection>
-            <SectionLabel number="03" text="Files in the package" />
+            <SectionLabel number="03" text="Two-site citation study · Files and licence" />
           </RevealSection>
 
           <RevealSection delay={0.06}>
@@ -527,17 +547,11 @@ export default function ResearchPage() {
 
           <RevealSection delay={0.1}>
             <p style={pStyle}>
-              The selected-sample CSV is served directly from this domain and will
-              always resolve:{" "}
-              <a href={RESEARCH.csvPath} download style={linkStyle}>
-                download it here
-              </a>
-              . For the complete per-page export, or the underlying console
-              screenshots, email{" "}
+              <a href={RESEARCH.csvPath} download style={linkStyle}>Download the sample CSV</a>.
+              For the full page export or the original console screenshots, email{" "}
               <a href={`mailto:${RESEARCH.contactEmail}`} style={linkStyle}>
                 {RESEARCH.contactEmail}
-              </a>
-              : I send them.
+              </a>.
             </p>
           </RevealSection>
         </div>
@@ -554,7 +568,7 @@ export default function ResearchPage() {
               <div style={{ ...card, borderLeftColor: "var(--accent)" }}>
                 <p style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.7, margin: 0 }}>
                   Tahm, H. (2026). <i>{RESEARCH.title}</i> [Data set]. Zenodo.{" "}
-                  <a href={`https://doi.org/${RESEARCH.doi}`} style={linkStyle}>
+                  <a href={`https://doi.org/${RESEARCH.doi}`} style={{ ...linkStyle, overflowWrap: "anywhere" }}>
                     https://doi.org/{RESEARCH.doi}
                   </a>
                 </p>
@@ -658,13 +672,10 @@ export default function ResearchPage() {
               }}
             >
               <p style={{ marginTop: 0, marginBottom: 10 }}>
-                <b style={{ color: "var(--ink)" }}>Use this data. Please.</b> If you
-                are writing about AI search and want real numbers instead of
-                speculation, take them: charts, tables, figures. The licence is{" "}
+                The two-site citation dataset is available under{" "}
                 <a href={RESEARCH.licenseUrl} style={linkStyle}>
                   {RESEARCH.license}
-                </a>
-                : commercial use included, attribution the only condition.
+                </a>. Please credit the source and describe any changes.
               </p>
               <p style={{ margin: 0, color: "var(--muted)" }}>
                 Credit &ldquo;Hami Tahm&rdquo; and link back to this page so readers can

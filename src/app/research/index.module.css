@@ -1,0 +1,23 @@
+.intro, .index { max-width: 884px; }
+.intro { padding-block: clamp(40px, 6vw, 76px) 44px; }
+.intro h1 { text-wrap: balance; font: 500 clamp(42px, 6vw, 70px)/1.05 var(--serif); letter-spacing: -.04em; margin: 22px 0 16px; }
+.intro em, .intro p a, .index h3 span, .index h3 a:hover, .press a, .csv { color: var(--accent); }
+.intro p, .index p { color: var(--muted); max-width: 68ch; line-height: 1.55; }
+.intro p { font-size: clamp(17px, 2vw, 20px); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.index { scroll-margin-top: 100px; }
+.index h2 { font: 500 32px/1.18 var(--serif); margin-bottom: 8px; }
+.index h2 span, .label, .csv { font: 500 12px/1.6 var(--mono); color: var(--accent); }
+.index h2 span { padding-left: 6px; vertical-align: middle; }
+.index ol { margin: 24px 0; border-top: 1px solid var(--ink); }
+.index li { display: grid; grid-template-columns: 156px 1fr; gap: 24px; padding-block: 25px; border-bottom: 1px solid var(--line-strong); }
+.label span { display: block; margin-top: 4px; color: var(--muted); }
+.index h3 { font: 500 25px/1.18 var(--serif); letter-spacing: -.02em; margin-bottom: 6px; }
+.csv { display: inline-block; margin-top: 10px; }
+.csv:hover, .press a:hover, .intro p a:hover { text-decoration: underline; }
+.press { background: var(--accent-soft); padding: clamp(20px, 4vw, 32px); border-radius: 14px; overflow-wrap: anywhere; }
+.press p { margin-bottom: 12px; color: var(--ink); }
+@media (max-width: 600px) {
+  .index li { grid-template-columns: 1fr; gap: 8px; }
+  .label span { display: inline; margin-left: 12px; }
+}
