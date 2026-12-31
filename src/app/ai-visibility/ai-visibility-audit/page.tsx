@@ -313,7 +313,8 @@ export default async function AIVisibilityAudit() {
               <Link
                 href={BOOKING_URL}
                 className="btn btn-primary"
-                data-gtm="audit-book-call-hero"
+                data-gtm="cta-audit-book-call-hero"
+                data-cta-position="hero"
               >
                 {AUDIT_CTA_LABEL} <span className="arr">&rarr;</span>
               </Link>
@@ -1095,7 +1096,8 @@ export default async function AIVisibilityAudit() {
                 href={BOOKING_URL}
                 className="btn btn-primary"
                 style={{ marginTop: 36, position: "relative" }}
-                data-gtm="audit-book-call-included"
+                data-gtm="cta-audit-book-call-included"
+                data-cta-position="included"
               >
                 {AUDIT_CTA_LABEL} <span className="arr">&rarr;</span>
               </Link>
@@ -1296,7 +1298,8 @@ export default async function AIVisibilityAudit() {
                 href={BOOKING_URL}
                 className="btn btn-primary"
                 style={{ marginTop: 30, position: "relative" }}
-                data-gtm="audit-book-call-final"
+                data-gtm="cta-audit-book-call-final"
+                data-cta-position="final"
               >
                 {AUDIT_CTA_LABEL} <span className="arr">&rarr;</span>
               </Link>
