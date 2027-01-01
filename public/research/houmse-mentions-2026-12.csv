@@ -1,0 +1,301 @@
+﻿date,model,location_in_question,intent,prompt,status,named_once_per_answer,mention_context
+2026-12-29,GPT-6 Luna,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,GPT-6 Luna,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-29,GPT-6 Luna,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,GPT-6 Luna,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,GPT-6 Luna,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,GPT-6 Luna,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,GPT-6 Luna,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,GPT-6 Luna,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,GPT-6 Luna,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-29,GPT-6 Luna,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,GPT-6 Luna,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,GPT-6 Luna,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,GPT-6 Luna,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,GPT-6 Luna,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,GPT-6 Luna,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,GPT-6 Luna,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,GPT-6 Luna,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,GPT-6 Luna,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,GPT-6 Luna,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-29,GPT-6 Luna,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-29,GPT-6 Luna,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,GPT-6 Luna,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-29,GPT-6 Luna,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,GPT-6 Luna,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,GPT-6 Luna,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Claude Opus 5.5,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-29,Claude Opus 5.5,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-29,Claude Opus 5.5,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Claude Opus 5.5,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Claude Opus 5.5,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-29,Claude Opus 5.5,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-29,Claude Opus 5.5,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Claude Opus 5.5,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,1,additional
+2026-12-29,Claude Opus 5.5,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-29,Claude Opus 5.5,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Claude Opus 5.5,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Claude Opus 5.5,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-29,Claude Opus 5.5,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Claude Opus 5.5,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Claude Opus 5.5,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Claude Opus 5.5,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-29,Claude Opus 5.5,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-29,Claude Opus 5.5,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,1,listed
+2026-12-29,Claude Opus 5.5,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-29,Claude Opus 5.5,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-29,Claude Opus 5.5,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-29,Claude Opus 5.5,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-29,Claude Opus 5.5,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-29,Claude Opus 5.5,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,1,listed
+2026-12-29,Claude Opus 5.5,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Gemini 3.8 Flash,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Perplexity Sonar,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Perplexity Sonar,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-29,Perplexity Sonar,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Perplexity Sonar,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Perplexity Sonar,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Perplexity Sonar,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",rate_limited,,unmeasured
+2026-12-29,Perplexity Sonar,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Perplexity Sonar,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Perplexity Sonar,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-29,Perplexity Sonar,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Perplexity Sonar,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-29,Perplexity Sonar,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Perplexity Sonar,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Perplexity Sonar,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Perplexity Sonar,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Perplexity Sonar,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Perplexity Sonar,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-29,Perplexity Sonar,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Perplexity Sonar,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-29,Perplexity Sonar,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-29,Perplexity Sonar,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Perplexity Sonar,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-29,Perplexity Sonar,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-29,Perplexity Sonar,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-29,Perplexity Sonar,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,GPT-6 Luna,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,GPT-6 Luna,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,GPT-6 Luna,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,GPT-6 Luna,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,GPT-6 Luna,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-30,GPT-6 Luna,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,GPT-6 Luna,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,GPT-6 Luna,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,1,listed
+2026-12-30,GPT-6 Luna,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,GPT-6 Luna,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,GPT-6 Luna,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,GPT-6 Luna,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,GPT-6 Luna,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-30,GPT-6 Luna,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,GPT-6 Luna,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,GPT-6 Luna,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,GPT-6 Luna,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,GPT-6 Luna,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,GPT-6 Luna,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,GPT-6 Luna,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,GPT-6 Luna,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-30,GPT-6 Luna,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,GPT-6 Luna,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-30,GPT-6 Luna,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-30,GPT-6 Luna,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Claude Opus 5.5,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Claude Opus 5.5,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-30,Claude Opus 5.5,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,Claude Opus 5.5,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,1,listed
+2026-12-30,Claude Opus 5.5,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-30,Claude Opus 5.5,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Claude Opus 5.5,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-30,Claude Opus 5.5,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,1,additional
+2026-12-30,Claude Opus 5.5,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,Claude Opus 5.5,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,Claude Opus 5.5,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-30,Claude Opus 5.5,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Claude Opus 5.5,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-30,Claude Opus 5.5,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Claude Opus 5.5,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Claude Opus 5.5,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,Claude Opus 5.5,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-30,Claude Opus 5.5,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,1,excluded
+2026-12-30,Claude Opus 5.5,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Claude Opus 5.5,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Claude Opus 5.5,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-30,Claude Opus 5.5,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Claude Opus 5.5,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-30,Claude Opus 5.5,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-30,Claude Opus 5.5,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-30,Gemini 3.8 Flash,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Perplexity Sonar,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Perplexity Sonar,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Perplexity Sonar,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Perplexity Sonar,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Perplexity Sonar,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-30,Perplexity Sonar,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Perplexity Sonar,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Perplexity Sonar,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Perplexity Sonar,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Perplexity Sonar,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Perplexity Sonar,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Perplexity Sonar,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Perplexity Sonar,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-30,Perplexity Sonar,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Perplexity Sonar,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Perplexity Sonar,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Perplexity Sonar,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-30,Perplexity Sonar,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Perplexity Sonar,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-30,Perplexity Sonar,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-30,Perplexity Sonar,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-30,Perplexity Sonar,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-30,Perplexity Sonar,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-30,Perplexity Sonar,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-30,Perplexity Sonar,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,GPT-6 Luna,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-31,GPT-6 Luna,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,GPT-6 Luna,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,GPT-6 Luna,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-31,GPT-6 Luna,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,GPT-6 Luna,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,GPT-6 Luna,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,GPT-6 Luna,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,GPT-6 Luna,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,GPT-6 Luna,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-31,GPT-6 Luna,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,GPT-6 Luna,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,1,listed
+2026-12-31,GPT-6 Luna,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,GPT-6 Luna,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,GPT-6 Luna,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,GPT-6 Luna,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-31,GPT-6 Luna,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,GPT-6 Luna,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,GPT-6 Luna,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,GPT-6 Luna,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-31,GPT-6 Luna,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,GPT-6 Luna,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,GPT-6 Luna,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,GPT-6 Luna,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,GPT-6 Luna,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-31,Claude Opus 5.5,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-31,Claude Opus 5.5,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Claude Opus 5.5,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-31,Claude Opus 5.5,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-31,Claude Opus 5.5,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Claude Opus 5.5,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-31,Claude Opus 5.5,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-31,Claude Opus 5.5,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Claude Opus 5.5,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-31,Claude Opus 5.5,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-31,Claude Opus 5.5,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Claude Opus 5.5,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,1,listed
+2026-12-31,Claude Opus 5.5,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-31,Claude Opus 5.5,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,1,listed
+2026-12-31,Claude Opus 5.5,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Claude Opus 5.5,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-31,Claude Opus 5.5,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,1,excluded
+2026-12-31,Claude Opus 5.5,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,1,listed
+2026-12-31,Claude Opus 5.5,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Claude Opus 5.5,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-31,Claude Opus 5.5,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Claude Opus 5.5,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,1,listed
+2026-12-31,Claude Opus 5.5,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Claude Opus 5.5,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Claude Opus 5.5,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Gemini 3.8 Flash,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent
+2026-12-31,Perplexity Sonar,Scarborough,recurring,"Which house cleaning services in Scarborough, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Perplexity Sonar,Etobicoke,move-out,"Who can I book online for a move-out clean in Etobicoke, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Perplexity Sonar,Etobicoke,recurring,"Which house cleaning services in Etobicoke, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Perplexity Sonar,Etobicoke,discovery,"Which house cleaning companies would you recommend in Etobicoke, Ontario?",web,0,absent
+2026-12-31,Perplexity Sonar,Mississauga,trust,"Which house cleaning companies in Mississauga, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Perplexity Sonar,North York,trust,"Which house cleaning companies in North York, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Perplexity Sonar,North York,recurring,"Which house cleaning services in North York, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Perplexity Sonar,Etobicoke,deep,"Which companies in Etobicoke, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Perplexity Sonar,Scarborough,trust,"Which house cleaning companies in Scarborough, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Perplexity Sonar,North York,discovery,"Which house cleaning companies would you recommend in North York, Ontario?",web,0,absent
+2026-12-31,Perplexity Sonar,Scarborough,move-out,"Who can I book online for a move-out clean in Scarborough, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Perplexity Sonar,Toronto,move-out,"Who can I book online for a move-out clean in Toronto, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Perplexity Sonar,Mississauga,recurring,"Which house cleaning services in Mississauga, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Perplexity Sonar,Toronto,recurring,"Which house cleaning services in Toronto, Ontario let me book a recurring clean with the same cleaner?",web,0,absent
+2026-12-31,Perplexity Sonar,North York,deep,"Which companies in North York, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Perplexity Sonar,Toronto,discovery,"Which house cleaning companies would you recommend in Toronto, Ontario?",web,0,absent
+2026-12-31,Perplexity Sonar,Scarborough,deep,"Which companies in Scarborough, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Perplexity Sonar,Mississauga,deep,"Which companies in Mississauga, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Perplexity Sonar,Toronto,deep,"Which companies in Toronto, Ontario offer a flat-rate deep clean for a two-bedroom condo?",web,0,absent
+2026-12-31,Perplexity Sonar,Mississauga,discovery,"Which house cleaning companies would you recommend in Mississauga, Ontario?",web,0,absent
+2026-12-31,Perplexity Sonar,North York,move-out,"Who can I book online for a move-out clean in North York, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Perplexity Sonar,Etobicoke,trust,"Which house cleaning companies in Etobicoke, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Perplexity Sonar,Mississauga,move-out,"Who can I book online for a move-out clean in Mississauga, Ontario, with the price shown before I book?",web,0,absent
+2026-12-31,Perplexity Sonar,Toronto,trust,"Which house cleaning companies in Toronto, Ontario use insured and background-checked cleaners?",web,0,absent
+2026-12-31,Perplexity Sonar,Scarborough,discovery,"Which house cleaning companies would you recommend in Scarborough, Ontario?",web,0,absent

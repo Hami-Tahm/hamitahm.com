@@ -1,0 +1,86 @@
+[
+  {
+    "day": "28",
+    "api": "Gemini",
+    "earlier": [
+      "chicagopianotuner.com",
+      "floatingpianochicago.com",
+      "chicago-piano-tuning.com"
+    ],
+    "later": [
+      "chicagopianotuner.com",
+      "dvpianoworkschicago.com",
+      "floatingpianochicago.com"
+    ]
+  },
+  {
+    "day": "28",
+    "api": "OpenAI",
+    "earlier": [
+      "chicagopianotuners.com",
+      "ronkoval.com",
+      "steinwaychicago.com"
+    ],
+    "later": [
+      "chicagopianotuner.com",
+      "dvpianoworkschicago.com",
+      "picklepiano.com"
+    ]
+  },
+  {
+    "day": "29",
+    "api": "Gemini",
+    "earlier": [
+      "chicagopianotuner.com",
+      "dvpianoworkschicago.com",
+      "chicago-piano-tuning.com"
+    ],
+    "later": [
+      "chicagopianotuner.com",
+      "dvpianoworks.com",
+      "floatingpianofactory.com"
+    ]
+  },
+  {
+    "day": "29",
+    "api": "OpenAI",
+    "earlier": [
+      "petersonpianoservice.com",
+      "chicagopianotuners.com",
+      "picklepiano.com"
+    ],
+    "later": [
+      "chicagopianotuner.com",
+      "dvpianoworkschicago.com",
+      "chicagopianoservice.com"
+    ]
+  },
+  {
+    "day": "30",
+    "api": "Gemini",
+    "earlier": [
+      "chicagopianotuner.com",
+      "youngerpianoservice.com",
+      "dvpianoworks.com"
+    ],
+    "later": [
+      "chicagopianotuner.com",
+      "dvpianoworks.com",
+      "floatingpianofactory.com"
+    ]
+  },
+  {
+    "day": "30",
+    "api": "OpenAI",
+    "earlier": [
+      "chicagopianotuners.com",
+      "dvpianoworkschicago.com",
+      "picklepiano.com"
+    ],
+    "later": [
+      "chicagopianotuner.com",
+      "petersonpianoservice.com",
+      "kaialexander.com"
+    ]
+  }
+]

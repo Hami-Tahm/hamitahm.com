@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/methodology/", priority: 0.85, changeFrequency: "monthly" },
     // The citable front door for the original dataset: the asset every off-site
     // pitch, DOI record and journalist link is meant to point at.
+    { path: "/research/houmse-ai-mentions/", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/research/chicago-piano-tuning/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/research/", priority: 0.85, changeFrequency: "monthly" },
     { path: "/ai-visibility/implementation/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ai-visibility/ai-visibility-checker/", priority: 0.9, changeFrequency: "weekly" },
@@ -224,14 +226,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies/homecalc-ai-benchmark-canada/": "2026-10-20",
     "/case-studies/home-services-google-ai-features/": "2026-11-16",
     "/case-studies/nutrition-site-google-ai-features/": "2026-11-17",
-    "/research/": "2026-12-30",
+    "/research/": "2027-01-01",
+    "/research/houmse-ai-mentions/": "2027-01-01",
+    "/research/chicago-piano-tuning/": "2027-01-01",
     "/methodology/": "2026-12-28",
     // Metadata switched from a hardcoded CAD title to generateMetadata() so
     // it matches the visitor's real currency, same as the body already did.
     "/ai-visibility/ai-visibility-audit/": "2026-12-28",
     // Added the "Why businesses shortlist Hami Tahm" block, 2026-08-31.
     "/ai-visibility/ai-visibility-consultant-canada/": "2026-12-29",
-    "/ai-visibility/ai-visibility-consultant-us/": "2026-12-29",
+    "/ai-visibility/ai-visibility-consultant-us/": "2027-01-01",
     "/ai-visibility/ai-visibility-consultant-toronto/": "2026-12-28",
     // Softened an overclaiming sentence ("it works faster") that implied a
     // proven industry-specific result when only HomeCalc (a mortgage site)
@@ -239,7 +243,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ai-visibility/ai-visibility-for-dental-clinics/": "2026-12-24",
     "/ai-visibility/ai-visibility-for-mortgage-brokers/": "2026-12-24",
     "/ai-visibility/ai-visibility-for-saas-companies/": "2026-12-29",
-    "/ai-visibility/ai-visibility-for-local-services/": "2026-12-29",
+    "/ai-visibility/ai-visibility-for-local-services/": "2027-01-01",
     "/ai-visibility/ai-visibility-for-healthcare-clinics/": "2026-12-24",
   };
 

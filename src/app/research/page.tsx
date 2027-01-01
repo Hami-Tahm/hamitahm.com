@@ -45,6 +45,12 @@ const decemberTitle = "Which Canadian mortgage calculators did ChatGPT and Googl
 const isPublished = RESEARCH.doi !== null && RESEARCH.zenodoUrl !== null;
 
 const studies = [
+  { date: "Dec 31", method: "Four AI APIs", title: "Did Houmse make the list, or did the AI just mention it?",
+    finding: "38 of 299 usable answers named Houmse. Two of those answers explicitly excluded the company.",
+    href: "/research/houmse-ai-mentions/", csv: "/research/houmse-mentions-2026-12.csv" },
+  { date: "Dec 30", method: "Two AI APIs", title: "How stable was the shortlist for piano tuning in Chicago?",
+    finding: "At least one linked domain changed in all six pairs. The first domain stayed the same in three.",
+    href: "/research/chicago-piano-tuning/", csv: "/research/toronto-chicago-repeat-2026-12.csv" },
   { date: "Dec 29", method: "Clarity simulation", title: "Does changing the neighbourhood change who gets cited?",
     finding: "Houmse appeared in 7 of 12 simulated answers across four Toronto locations. Only one of four move-out cleaning answers cited it.",
     href: "/ai-visibility/ai-visibility-for-local-services/", csv: "/research/houmse-service-areas-2026-12-29.csv" },

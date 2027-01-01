@@ -41,6 +41,8 @@ Hami does not take execution work. He does not implement changes on client sites
 
 ## Research and open data
 
+- [Houmse mentions and exclusions](https://hamitahm.com/research/houmse-ai-mentions/): December 29–31, 2026. Across four APIs, Houmse appeared in 38 of 299 usable answers combined, including two explicit exclusions. Hami co-founded Houmse.
+- [Chicago piano tuning shortlists](https://hamitahm.com/research/chicago-piano-tuning/): December 28–30, 2026. Six pairs of API answers, with domain-level comparison data for Chicago and Toronto.
 - [AI Visibility Research Hub](https://hamitahm.com/research/): Hami Tahm’s original studies, methods, limitations and downloadable data on AI search, citations, and mentions.
 - [Toronto cleaning services](https://hamitahm.com/ai-visibility/ai-visibility-for-local-services/): Houmse was cited in 7 of 12 Microsoft Clarity simulations on December 29, 2026. Recommendations and bookings were not measured.
 - [Two-site citation study](https://hamitahm.com/research/#citation-study): Open dataset (CC BY 4.0) of 21,700 AI citations across two sites under common ownership, measured April 25 to July 25, 2026 in Bing Webmaster Tools' AI Performance report, with CSVs, a data dictionary, the method and six stated limitations.

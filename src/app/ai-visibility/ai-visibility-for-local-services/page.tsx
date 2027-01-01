@@ -62,6 +62,7 @@ export default function LocalServices() {
       </section>
       <section>
         <h2>Would I create three more location pages?</h2>
+        <p>In a separate <Link href="/research/houmse-ai-mentions/">three-day study of Houmse across four AI APIs</Link>, two answers named the company to explain why it was excluded. That is why I check the wording around each mention.</p>
         <p>I’d first check where customers land. On the test date, the <a href="https://houmse.com/move-in-out/toronto">Toronto move-out page</a> offered a written estimate. The equivalent Etobicoke and Scarborough URLs redirected to the <a href="https://houmse.com/move-in-out">general move-out page</a>. The test can’t tell us whether those redirects affected the answers.</p>
         <p>For example, the site earned citations for deep cleans in Etobicoke and North York even though neither had a dedicated deep-clean URL in the sitemap. Clarity reported the cited domain per question. I inspected the website separately and cannot tie a particular URL to each answer.</p>
         <p>I’d repeat the 12 questions on two more dates before changing anything. If the pattern holds, I’d test one change on the <a href="https://houmse.com/standard-cleaning/etobicoke">Etobicoke service page</a>. After confirming coverage with dispatch, I’d add a direct link to the move-out estimate and check that the form keeps Etobicoke selected. Once the updated page is indexed, I’d repeat the same questions and track confirmed bookings separately.</p>

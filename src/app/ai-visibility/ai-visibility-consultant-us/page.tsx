@@ -86,6 +86,7 @@ export default function USConsulting() {
             <a {...cta("us", "contact", "hero")} href={BOOKING_URL} className="btn btn-primary">Book a free call →</a>
             <Link {...cta("us", "sample-report", "hero")} href="/ai-visibility/sample-report/" className="btn btn-ghost">Read a sample audit</Link>
           </div>
+          <p><strong>Chicago field test.</strong> When I repeated a piano tuning question, the linked domains changed in all six pairs. The first domain held its place in three. <Link href="/research/chicago-piano-tuning/">Compare the six pairs →</Link></p>
         </div>
         <aside className={styles.example}>
           <span>Illustrative · Home services</span>
