@@ -375,6 +375,10 @@ export default function ForAgencies() {
                 body="You own the meeting and the follow-on work. If a technical question comes up, message me and I will help you prepare the answer."
               />
             </div>
+            <p style={{ ...proseStyle, marginTop: 24 }}>
+              <strong>Preparing for a US client call?</strong> If your client asks why a competitor appeared yesterday and disappeared today, start by checking whether the same question returns a consistent list. My{" "}
+              <Link href="/ai-visibility/ai-visibility-consultant-us/#chicago" style={linkStyle}>Chicago research and downloadable data</Link> show how to check that before crediting a website change.
+            </p>
           </RevealSection>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cta } from "@/lib/cta";
-import { AUDIT_PLATFORMS, BOOKING_URL, OFFERS } from "@/lib/offers";
+import { AUDIT_PLATFORMS, AUDIT_PLATFORM_COUNT_WORD, BOOKING_URL, OFFERS } from "@/lib/offers";
 import { API_BENCHMARK } from "@/lib/ai-answer-benchmark-2026-10";
 import styles from "./us.module.css";
 
@@ -30,6 +30,10 @@ const trail = [
 ] as const;
 
 const questions = [
+  {
+    q: "What can my US team review before hiring you?",
+    a: "The Chicago study shows the questions, dates and linked domains for repeat tests. The sample audit shows how I document findings and recommend fixes. The study is my own research. No Chicago business commissioned it.",
+  },
   {
     q: "What do I see about my competitors?",
     a: "We agree on up to three competitors before the audit. For each buyer question, the report shows whether an answer named them, recommended them or cited their site, and which other pages it used as sources.",
@@ -81,19 +85,18 @@ export default function USConsulting() {
       <header className={styles.hero}>
         <div>
           <h1>AI visibility consultant for <em>US businesses and agencies.</em></h1>
-          <p>I’m <Link href="/hami-tahm/">Hami Tahm</Link>, an independent AI visibility and AEO consultant based in Toronto. I work remotely with teams in the United States. I test the questions your buyers ask, trace each recommendation back to its sources and show your team what to fix first.</p>
+          <p>I’m <Link href="/hami-tahm/">Hami Tahm</Link>, an independent AI visibility consultant and researcher based in Toronto. I work remotely with US businesses and agencies. For a one-time AEO and GEO audit, I test 30 buyer questions across {AUDIT_PLATFORM_COUNT_WORD} AI platforms. You get the answers, the URLs they cite and a prioritized action plan your team can carry out.</p>
           <div className={styles.actions}>
             <a {...cta("us", "contact", "hero")} href={BOOKING_URL} className="btn btn-primary">Book a free call →</a>
             <Link {...cta("us", "sample-report", "hero")} href="/ai-visibility/sample-report/" className="btn btn-ghost">Read a sample audit</Link>
           </div>
-          <p><strong>Chicago field test.</strong> When I repeated a piano tuning question, the linked domains changed in all six pairs. The first domain held its place in three. <Link href="/research/chicago-piano-tuning/">Compare the six pairs →</Link></p>
         </div>
         <aside className={styles.example}>
-          <span>Illustrative · Home services</span>
-          <blockquote>“Who repairs heat pumps in Austin on a Sunday?”</blockquote>
-          <p>A buyer needs a company that covers their ZIP code and takes weekend calls. An AI answer might cite your repair guide while recommending a competitor for the job.</p>
-          <p><strong>First check:</strong> can a visitor confirm coverage, Sunday hours and the next available appointment on the page the answer links to?</p>
-          <small>Illustrative example, not a client or a test result. <a href="#worked-example">Follow it to a retest ↓</a></small>
+          <span>Chicago · Original research</span>
+          <h2>Same first link. Two new alternatives.</h2>
+          <p>I asked Gemini twice where to get a dog’s nails trimmed in Chicago without buying a grooming package. The first domain stayed put. <strong>Both other domains dropped out.</strong></p>
+          <p>If you were tracking only the first link, those answers would look identical.</p>
+          <small><a href="#chicago">See all 18 Chicago comparisons ↓</a> · <Link href="/research/chicago-piano-tuning/">View the piano study →</Link></small>
         </aside>
       </header>
       <section>
@@ -105,9 +108,26 @@ export default function USConsulting() {
           <li><h3>03 · Pick the first fix</h3><p>The <Link {...cta("us", "audit", "steps")} href={OFFERS.audit.href}>audit</Link> includes a prioritized action plan: what to change first, why, and how to retest it. Your team or your developer makes the changes. If they want page-by-page instructions, a <Link href={OFFERS.actionPlan.href}>detailed roadmap</Link> is optional.</p></li>
         </ol>
       </section>
+      <section id="chicago">
+        <h2>What a US team could miss by tracking only first place</h2>
+        <p>In Chicago, the set of linked domains changed in <strong>16 of 18</strong> repeat tests. In seven of those 16, the first domain stayed the same. For a business trying to get onto the shortlist, those seven changes matter.</p>
+        <table className={styles.results}>
+          <caption>Chicago · December 28–30, 2026 · Six pairs per service</caption>
+          <thead><tr><th scope="col">Service</th><th scope="col">Pairs with a different set of domains</th><th scope="col">Of those, same first domain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bike flat repair</th><td>5 of 6</td><td>3 of 5</td></tr>
+            <tr><th scope="row">Dog nail trim</th><td>5 of 6</td><td>1 of 5</td></tr>
+            <tr><th scope="row">Piano tuning</th><td>6 of 6</td><td>3 of 6</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">All three</th><td>16 of 18</td><td>7 of 16</td></tr></tfoot>
+        </table>
+        <p>Each evening, I asked each question twice on OpenAI’s API and twice on Gemini’s API, with web search enabled. Each pair compares answers from the same API. Chicago was in the prompt. These 36 answers measure linked domains, which can differ from business names. They cannot establish what a typical Chicago customer sees.</p>
+        <p><strong>What I’d check for a groomer.</strong> Can a buyer confirm on the cited page that they can book a nail trim on its own? If the page only lists full packages, verify the policy with the shop before changing the copy. Then retest the same question and count appearances anywhere in the list separately from first place.</p>
+        <p><Link href="/research/chicago-piano-tuning/">Compare the piano answers side by side</Link> · <a href="/research/toronto-chicago-repeat-2026-12.csv" download>Download the two-city CSV</a> and filter the city to Chicago.</p>
+      </section>
       <section id="worked-example">
         <h2>From one buyer question to a retest</h2>
-        <p>Here is how the Austin question would move through an audit. It is an illustration: I haven’t run this test, so there is no answer or result to quote.</p>
+        <p>This example illustrates how I would audit an Austin repair business. I haven’t tested this question.</p>
         <dl className={styles.trail}>
           {trail.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
         </dl>

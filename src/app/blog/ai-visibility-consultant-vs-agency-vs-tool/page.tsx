@@ -560,11 +560,12 @@ export default function ConsultantVsAgencyVsToolPost() {
               </p>
             ))}
             <p style={{ marginBottom: 26 }}>
-              These are typical situations, not clients. To see what the
-              consultant option produces, read{" "}
-              <Link href={SAMPLE_REPORT_URL} style={linkStyle}>a full sample report</Link>. For how
-              it works in a specific market, see the{" "}
-              <Link href={US_URL} style={linkStyle}>US audit page</Link>. Agencies can read about{" "}
+              These examples are illustrative. You can also read{" "}
+              <Link href={SAMPLE_REPORT_URL} style={linkStyle}>a full sample report</Link>.
+            </p>
+            <p style={{ marginBottom: 26 }}>
+              <strong style={labelStyle}>One test for a US audit provider.</strong> Ask to see two answers to the same local question. If the first link stays the same, will the report show which other businesses appeared or disappeared? In my{" "}
+              <Link href={US_URL + "#chicago"} style={linkStyle}>18 Chicago comparisons</Link>, tracking only the first domain would have missed seven changes to the set of links. Agencies can also review my{" "}
               <Link href={AGENCIES_URL} style={linkStyle}>white-label audits</Link>.
             </p>
           </RevealSection>

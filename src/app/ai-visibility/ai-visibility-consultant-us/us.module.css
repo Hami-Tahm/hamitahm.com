@@ -3,7 +3,7 @@
 .page nav a, .page p a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
 .hero, .steps { display: grid; gap: clamp(24px, 4vw, 64px); }
 .hero { grid-template-columns: 1.45fr 1fr; align-items: center; padding-block: clamp(36px, 6vw, 78px); }
-.page h1, .page h2, .page h3, .example blockquote { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.page h1, .page h2, .page h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .page h1 { font-size: clamp(40px, 5vw, 66px); }
 .page em, .example span { color: var(--accent); }
 .page p { margin-block: 16px; max-width: 68ch; color: var(--muted); }
@@ -12,7 +12,7 @@
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .example { border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel); padding: clamp(22px, 3vw, 38px); }
 .example span { letter-spacing: .09em; text-transform: uppercase; }
-.example blockquote { margin-block: 22px; font-size: clamp(28px, 2.6vw, 36px); }
+.example h2 { margin-block: 22px; font-size: clamp(28px, 2.6vw, 36px); }
 .page section { padding-block: clamp(35px, 5vw, 58px); border-top: 1px solid var(--line-strong); }
 .page h2 { font-size: clamp(31px, 3.6vw, 44px); margin-bottom: 22px; }
 .steps { grid-template-columns: repeat(3, 1fr); list-style: none; margin-top: 32px; }
@@ -26,6 +26,11 @@
 .trail div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 28px; padding-block: 16px; border-top: 1px solid var(--line); }
 .trail dt { font-weight: 600; }
 .trail dd { color: var(--muted); max-width: 64ch; }
+.results { border-collapse: collapse; width: 100%; max-width: 780px; margin: 26px 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.results caption { text-align: left; color: var(--muted); font: 13px/1.6 var(--mono); padding-bottom: 12px; }
+.results th, .results td { text-align: left; padding: 14px clamp(6px, 1.6vw, 18px); border-bottom: 1px solid var(--line-strong); font-size: clamp(14px, 1.6vw, 17px); line-height: 1.4; }
+.results thead, .results tfoot { background: var(--panel); }
+.results tfoot { color: var(--accent-dark); font-weight: 600; }
 @media (max-width: 820px) {
   .trail div { grid-template-columns: 1fr; }
   .hero, .steps { grid-template-columns: 1fr; }
